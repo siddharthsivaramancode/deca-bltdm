@@ -1,0 +1,329 @@
+"use client";
+
+import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+import type { PracticeCase } from "@/lib/data/cases";
+import { piTitle } from "@/lib/data/pis";
+import { grade, heardSoFar, type Grade, type Line, type Part, type Who } from "@/lib/grader";
+import { hush, isMuted, setMuted, speak, useListener } from "@/lib/speech";
+import { send, useTeamEvent, type Seat } from "@/lib/team";
+import { BTN } from "./RoomShell";
+
+/* The fifteen minutes in front of the judge, for real: you talk, it writes down what you say and
+   who said it, the indicators light up as the judge would hear them, and when you're finished the
+   judge asks two questions out loud. Then the script grader fills in the form from the transcript. */
+
+export interface RoundResult {
+  lines: Line[];
+  grade: Grade;
+  minutes: number;
+}
+
+const MS = 15 * 60_000;
+const fmt = (ms: number) => {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+};
+
+export function LiveRound({
+  c,
+  names,
+  plan,
+  questions,
+  autoStart,
+  startAt,
+  pair: pairAtStart,
+  onJudge,
+  onPart,
+  onDone,
+}: {
+  /** skip the start screen (the Courtroom already has a "Start presenting" button) */
+  autoStart?: boolean;
+  /** a shared start time, so two devices run the same clock */
+  startAt?: number;
+  /** presenting from two devices: your seat. Your mic is you; your partner's lines arrive from theirs. */
+  pair?: Seat | null;
+  c: PracticeCase;
+  names: Record<Who, string>;
+  plan?: Record<string, Who>;
+  questions: string[];
+  /** what the judge is saying right now, for a speech bubble (null = listening) */
+  onJudge?: (text: string | null) => void;
+  onPart?: (p: Part) => void;
+  onDone: (r: RoundResult) => void;
+}) {
+  const [stage, setStage] = useState<"ready" | "talk" | "asking" | "done">("ready");
+  const [part, setPart] = useState<Part>("present");
+  // once a two-device round starts it stays one, even if the connection blips
+  const [pair] = useState(pairAtStart ?? null);
+  const [whoPicked, setWho] = useState<Who>("a");
+  const who: Who = pair ?? whoPicked;
+  const [lines, setLines] = useState<Line[]>([]);
+  const [startedAt, setStartedAt] = useState(0);
+  const [now, setNow] = useState(0);
+  const [typed, setTyped] = useState("");
+  const [manual, setManual] = useState<Set<string>>(new Set());
+  const [micOn, setMicOn] = useState(true);
+  const [muted, setMute] = useState(isMuted);
+  const box = useRef<HTMLDivElement>(null);
+  const live = useRef({ who, part, startedAt });
+  useEffect(() => {
+    live.current = { who, part, startedAt };
+  }, [who, part, startedAt]);
+
+  const put = (l: Line) => setLines((ls) => [...ls, l].sort((x, y) => x.at - y.at));
+  const add = useCallback(
+    (text: string) => {
+      const l = live.current;
+      const line: Line = { who: l.who, part: l.part, text, at: Date.now() - l.startedAt };
+      setLines((ls) => [...ls, line]);
+      if (pair) send("round:line", line);
+    },
+    [pair],
+  );
+  const mic = useListener(add);
+
+  // the mic is on whenever it's your turn to talk (never while the judge speaks); this survives
+  // React mounting things twice in development, which used to kill it at the start
+  const wantMic = stage === "talk" && micOn;
+  const { start: micStart, stop: micStop } = mic;
+  useEffect(() => {
+    if (!wantMic) return;
+    micStart();
+    return () => micStop();
+  }, [wantMic, micStart, micStop]);
+
+  const heard = useMemo(() => new Set([...heardSoFar(c, lines), ...manual]), [c, lines, manual]);
+  const left = startedAt ? MS - (now - startedAt) : MS;
+
+  // keys 1 and 2 hand the floor to a partner (unless you're typing)
+  useEffect(() => {
+    const down = (e: KeyboardEvent) => {
+      if (pair || (e.target instanceof HTMLElement && e.target.closest("input, textarea"))) return;
+      if (e.key === "1") setWho("a");
+      if (e.key === "2") setWho("b");
+    };
+    window.addEventListener("keydown", down);
+    return () => window.removeEventListener("keydown", down);
+  }, [pair]);
+  useEffect(() => {
+    box.current?.scrollTo({ top: box.current.scrollHeight });
+  }, [lines, mic.interim]);
+
+  const ended = useRef(false);
+  const finish = useCallback((fromPartner = false) => {
+    if (ended.current) return;
+    ended.current = true;
+    if (pair && !fromPartner) send("round:go", { kind: "finish" });
+    hush();
+    onJudge?.("Thank you both for your work today.");
+    setStage("done");
+    const minutes = (Date.now() - live.current.startedAt) / 60000;
+    setLines((ls) => {
+      const g = grade(c, ls, { minutes, plan });
+      // ticks you made by hand count as covered for the cap rules, even if the mic missed them
+      g.covered = [...new Set([...g.covered, ...manual])];
+      setTimeout(() => onDone({ lines: ls, grade: g, minutes }), 0);
+      return ls;
+    });
+  }, [c, plan, manual, onDone, onJudge, pair]);
+
+  const tick = useEffectEvent(() => {
+    const t = Date.now();
+    setNow(t);
+    if (t - startedAt >= MS) finish();
+  });
+  useEffect(() => {
+    if (stage !== "talk" && stage !== "asking") return;
+    const t = setInterval(tick, 500);
+    return () => clearInterval(t);
+  }, [stage]);
+
+  // the judge opens the meeting, like the case says, then the floor is yours
+  const begin = async () => {
+    const t = startAt ?? Date.now();
+    setStartedAt(t);
+    setNow(t);
+    setStage("asking");
+    const hello = `Hello, thank you both for coming in. I'm the ${c.judge}. I'd like to hear your ideas.`;
+    onJudge?.(hello);
+    await speak(hello);
+    onJudge?.(null);
+    setStage("talk");
+  };
+
+  const started = useRef(false);
+  useEffect(() => {
+    if (!autoStart || started.current) return;
+    started.current = true;
+    begin(); // start the clock as soon as the round opens
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once
+  }, []);
+
+  const ask = async (i: number, fromPartner = false) => {
+    if (pair && !fromPartner) send("round:go", { kind: "ask", i });
+    const p: Part = i === 0 ? "q1" : "q2";
+    setPart(p);
+    onPart?.(p);
+    setStage("asking"); // the mic turns off while the judge talks
+    onJudge?.(questions[i]);
+    await speak(questions[i]);
+    setStage("talk");
+  };
+  // your partner's words, their ticks, and their "next" presses
+  useTeamEvent<Line>("round:line", (l) => pair && stage !== "ready" && put(l));
+  useTeamEvent<string[]>("round:ticks", (codes) => pair && setManual(new Set(codes)));
+  useTeamEvent<{ kind: "ask" | "finish"; i?: number }>("round:go", (m) => {
+    if (!pair || stage === "done") return;
+    if (m.kind === "ask") ask(m.i ?? 0, true);
+    else setTimeout(() => finish(true), 600); // let their last words land first
+  });
+
+  const next = () => {
+    if (part === "present") ask(0);
+    else if (part === "q1" && questions.length > 1) ask(1);
+    else finish();
+  };
+  const toggleTick = (code: string) =>
+    setManual((s) => {
+      const n = new Set(s);
+      if (n.has(code)) n.delete(code);
+      else n.add(code);
+      if (pair) send("round:ticks", [...n]);
+      return n;
+    });
+
+  const addTyped = () => {
+    if (!typed.trim()) return;
+    add(typed.trim());
+    setTyped("");
+  };
+
+  const nameFor = (w: Who) => names[w];
+  const color = (w: Who) => (w === "a" ? "bg-butter" : "bg-lilac");
+
+  if (stage === "ready")
+    return (
+      <div>
+        <p className="text-[15px] leading-snug text-ink/75">
+          Press start and talk to the judge like it&apos;s the real thing. Your words show up as you speak. Tap a name (or press <b>1</b> / <b>2</b>) whenever you hand over to your partner.
+        </p>
+        {pair && (
+          <p className="mt-2 rounded-xl border-2 border-ink bg-mint px-3 py-2 text-[13px] font-[650]">
+            You&apos;re presenting from two devices: each mic writes down its own person. In the same room? Sit apart or wear headphones so one mic doesn&apos;t pick up you both.
+          </p>
+        )}
+        {!mic.supported && (
+          <p className="mt-2 rounded-xl border-2 border-ink bg-blush px-3 py-2 text-[13px] font-[650]">
+            This browser can&apos;t turn speech into text. Use Chrome or Edge for that; here you can type the key lines you said, and tick indicators by hand.
+          </p>
+        )}
+        <button onClick={() => begin()} className={`${BTN} mt-4 bg-coral text-cream`}>
+          Start presenting (15:00)
+        </button>
+      </div>
+    );
+
+  const q = part === "present" ? null : questions[part === "q1" ? 0 : 1];
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex gap-1.5">
+          {(["a", "b"] as const).map((w, i) => (
+            <button
+              key={w}
+              onClick={() => setWho(w)}
+              disabled={!!pair}
+              aria-pressed={who === w}
+              className={`rounded-full border-[2.5px] border-ink px-3 py-1 text-[13.5px] font-[800] transition-transform ${who === w ? `${color(w)} -translate-y-0.5 shadow-[0_3px_0_var(--ink)]` : "bg-white opacity-60"}`}
+            >
+              {who === w && <span className="mr-1 inline-block h-2 w-2 animate-pulse rounded-full bg-coral align-middle" />}
+              {nameFor(w)} {pair ? (w === pair ? <span className="text-[11px] opacity-60">(your mic)</span> : null) : <span className="text-[11px] opacity-50">{i + 1}</span>}
+            </button>
+          ))}
+        </div>
+        <span className="flex items-center gap-1.5">
+        <button
+          onClick={() => {
+            setMuted(!muted);
+            setMute(!muted);
+          }}
+          aria-pressed={muted}
+          className="rounded-full border-2 border-ink bg-white px-2.5 py-1 text-[12.5px] font-[800]"
+        >
+          {muted ? "Judge muted" : "Mute judge"}
+        </button>
+        <span className={`rounded-full border-[2.5px] border-ink px-3 py-1 text-[15px] font-[820] tabular-nums ${left < 120_000 ? "bg-coral text-cream" : "bg-white"}`}>{fmt(left)}</span>
+        </span>
+      </div>
+
+      {q && (
+        <div className="mt-3 rounded-2xl border-[2.5px] border-ink bg-blush p-3">
+          <div className="text-[12px] font-bold text-ink/55">The judge asks ({part === "q1" ? "1" : "2"} of {questions.length})</div>
+          <p className="text-[15.5px] font-[800] leading-snug">&ldquo;{q}&rdquo;</p>
+        </div>
+      )}
+
+      {part === "present" && (
+        <ul className="mt-3 flex flex-wrap gap-1.5">
+          {c.pis.map((code) => {
+            const on = heard.has(code);
+            return (
+              <li key={code}>
+                <button
+                  onClick={() => toggleTick(code)}
+                  title="Lights up when the judge would hear it. Tap to tick by hand."
+                  className={`rounded-xl border-2 border-ink px-2 py-1 text-left text-[12px] font-[700] leading-tight ${on ? "bg-mint" : "bg-white"}`}
+                >
+                  {on ? "✓ " : ""}
+                  {piTitle(code)}
+                  {plan?.[code] && <span className="ml-1 text-ink/45">({nameFor(plan[code])})</span>}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      <div ref={box} className="mt-3 max-h-40 min-h-16 overflow-y-auto rounded-2xl border-[2.5px] border-ink bg-white p-2.5 text-[13.5px] leading-snug">
+        {lines.length === 0 && !mic.interim && <p className="text-ink/40">{stage === "asking" ? "The judge is speaking…" : mic.listening ? "Listening… start talking." : "Your words will appear here."}</p>}
+        {lines.map((l, i) => (
+          <p key={i} className="mb-1">
+            <span className={`mr-1.5 rounded-md border border-ink/30 px-1 text-[11px] font-[800] ${color(l.who)}`}>{nameFor(l.who)}</span>
+            {l.text}
+          </p>
+        ))}
+        {mic.interim && <p className="italic text-ink/45">{mic.interim}</p>}
+      </div>
+
+      {(!mic.supported || mic.error || !mic.listening) && (
+        <div className="mt-2 flex gap-2">
+          <input
+            value={typed}
+            onChange={(e) => setTyped(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && addTyped()}
+            placeholder={`${nameFor(who)} said…`}
+            className="flex-1 rounded-xl border-2 border-ink px-2.5 py-1.5 text-[14px] outline-none focus:bg-mint/20"
+          />
+          <button onClick={addTyped} className="rounded-xl border-2 border-ink bg-cream px-3 text-[13px] font-[800]">
+            Add
+          </button>
+        </div>
+      )}
+      {pair && <p className="mt-1.5 text-[12px] text-ink/55">Two devices: your partner&apos;s words come from their mic. Same room? Sit apart or use headphones.</p>}
+      {mic.error === "blocked" && <p className="mt-1.5 text-[12.5px] font-[700] text-coral">The microphone is blocked. Allow it in the address bar to talk, or type instead.</p>}
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        {mic.supported && !mic.error ? (
+          <button onClick={() => setMicOn((on) => !on)} disabled={stage === "asking"} className="text-[13px] font-[800] underline underline-offset-2 disabled:opacity-40">
+            {stage === "asking" ? "The judge is speaking…" : micOn ? "Pause the mic" : "Resume the mic"}
+          </button>
+        ) : (
+          <span />
+        )}
+        <button onClick={next} disabled={stage === "asking"} className={`${BTN} bg-coral py-2 text-[15px] text-cream disabled:opacity-50`}>
+          {part === "present" ? "We're finished. Your questions?" : part === "q1" && questions.length > 1 ? "Answered. Next question" : "Answered. That's all"}
+        </button>
+      </div>
+    </div>
+  );
+}
