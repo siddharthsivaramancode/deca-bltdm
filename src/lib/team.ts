@@ -39,8 +39,18 @@ const SHARED = "verdict.shared.v1";
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 export const ONLINE = !!(URL_ && ANON);
-// on one computer each tab plays a partner, so the team seat lives with the tab
-const seatStore = () => (ONLINE ? localStorage : sessionStorage);
+// Each tab keeps its own seat (so two tabs or accounts on one computer can be partners), and the
+// last one is also kept on the device so a fresh tab tomorrow rejoins your team.
+const readSeat = (): Saved | null => {
+  const raw = sessionStorage.getItem(KEY) ?? localStorage.getItem(KEY);
+  return raw ? (JSON.parse(raw) as Saved) : null;
+};
+const writeSeat = (t: Saved | null) => {
+  for (const st of [sessionStorage, localStorage]) {
+    if (t) st.setItem(KEY, JSON.stringify(t));
+    else st.removeItem(KEY);
+  }
+};
 
 /* ---------- transports ---------- */
 
@@ -167,7 +177,18 @@ function connect() {
   const t = state.team;
   if (!t || typeof window === "undefined") return;
   const make = ONLINE ? supabaseTransport : localTransport;
-  transport = make(t.code, meNow(), deliver, (members) => set({ members }), (ok) => {
+  transport = make(t.code, meNow(), deliver, (members) => {
+    set({ members });
+    // two of you ended up in the same seat (say, both tabs joined from one link): the newer id moves over
+    const me = state.team;
+    const clash = me && members.find((m) => m.id !== me.id && m.seat === me.seat);
+    if (me && clash && me.id > clash.id) {
+      const moved: Saved = { ...me, seat: me.seat === "a" ? "b" : "a" };
+      writeSeat(moved);
+      set({ team: moved });
+      transport?.track(meNow());
+    }
+  }, (ok) => {
     set({ connected: ok });
     if (ok) transport?.send({ t: "__hello", from: t.id });
   });
@@ -179,7 +200,7 @@ function boot() {
   booted = true;
   try {
     shared = JSON.parse(localStorage.getItem(SHARED) ?? "{}");
-    const saved = JSON.parse(seatStore().getItem(KEY) ?? "null") as Saved | null;
+    const saved = readSeat();
     if (saved) {
       state = { ...state, team: saved };
       connect();
@@ -196,7 +217,7 @@ function boot() {
 export function createTeam() {
   boot();
   const team: Saved = { code: newCode(), id: rid(), seat: "a" };
-  seatStore().setItem(KEY, JSON.stringify(team));
+  writeSeat(team);
   set({ team, members: [] });
   connect();
   return team.code;
@@ -206,14 +227,14 @@ export function joinTeam(code: string) {
   const c = code.trim().toUpperCase();
   if (state.team?.code === c) return; // already on this team (or it's your own link)
   const team: Saved = { code: c, id: rid(), seat: "b" };
-  seatStore().setItem(KEY, JSON.stringify(team));
+  writeSeat(team);
   set({ team, members: [] });
   connect();
 }
 export function leaveTeam() {
   transport?.close();
   transport = null;
-  seatStore().removeItem(KEY);
+  writeSeat(null);
   set({ team: null, members: [], connected: false });
 }
 export function send(t: string, p?: unknown) {
@@ -302,4 +323,41 @@ export function useShared<T>(key: string, fallback: T): [T, (v: T) => void] {
   const value = (entry?.v as T | undefined) ?? fallback;
   const update = useCallback((v: T) => setShared(key, v), [key]);
   return [value, update];
+}
+
+/* ---------- where your partner is standing (lobby and rooms) ---------- */
+
+export interface Pose {
+  room: string;
+  x: number;
+  z: number;
+  yaw: number;
+  moving: number;
+}
+let partnerPose: (Pose & { at: number }) | null = null;
+if (!handlers.has("pose")) handlers.set("pose", new Set());
+handlers.get("pose")!.add((p) => {
+  partnerPose = { ...(p as Pose), at: Date.now() };
+});
+
+let lastPose = 0;
+let lastKey = "";
+/** Call every frame with where you are; it sends a few times a second while you're on a team. */
+export function publishPose(room: string, x: number, z: number, yaw: number, moving: number) {
+  if (!state.team || !transport) return;
+  const now = Date.now();
+  const key = `${room}|${x.toFixed(2)}|${z.toFixed(2)}|${yaw.toFixed(1)}`;
+  if (now - lastPose < 120 || (key === lastKey && now - lastPose < 1000)) return;
+  lastPose = now;
+  lastKey = key;
+  transport.send({ t: "pose", from: state.team.id, p: { room, x, z, yaw, moving } satisfies Pose });
+}
+
+/** Your real partner, if they're in this room right now; "away" if they're online somewhere else;
+    null when there's no partner online (then the rooms show the usual stand-in). */
+export function partnerIn(room: string): Pose | "away" | null {
+  const online = !!state.team && state.members.some((m) => m.id !== state.team!.id);
+  if (!online) return null;
+  if (partnerPose && Date.now() - partnerPose.at < 3000 && partnerPose.room === room) return partnerPose;
+  return "away";
 }

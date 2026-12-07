@@ -266,6 +266,8 @@ function Cast({ talking, reaction, buzzAt, color, partnerColor, bubble }: Omit<S
       const x = (v.x * 0.5 + 0.5) * size.width;
       const y = (-v.y * 0.5 + 0.5) * size.height;
       el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
+      // first frame is positioned: reveal it (hidden until now so it never flashes at 0,0)
+      el.style.opacity = "1";
     }
   });
 

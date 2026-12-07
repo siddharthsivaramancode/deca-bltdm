@@ -106,7 +106,7 @@ export function StageShell({
 /** The judge's speech bubble. JudgeStage moves `slot` every frame to sit over the judge's head. */
 export function StageBubble({ slot, children }: { slot: React.RefObject<HTMLDivElement | null>; children: React.ReactNode }) {
   return (
-    <div ref={slot} className="pointer-events-none absolute left-0 top-0 z-[5] w-[min(86vw,440px)] will-change-transform">
+    <div ref={slot} className="pointer-events-none absolute left-0 top-0 z-[5] w-[min(86vw,440px)] opacity-0 will-change-transform">
       <div className="relative mb-4 rounded-[22px] border-[3px] border-ink bg-cream px-4 py-3 shadow-[0_5px_0_var(--ink)]">
         {children}
         <span className="absolute -bottom-[13px] left-1/2 h-6 w-6 -translate-x-1/2 rotate-45 border-b-[3px] border-r-[3px] border-ink bg-cream" />

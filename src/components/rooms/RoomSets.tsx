@@ -42,6 +42,8 @@ function Plant({ x, z, s = 1 }: { x: number; z: number; s?: number }) {
 
 export const NOOK_BOARD = -3.6; // indicator board x
 export const NOOK_WALL = 3.6; // word wall x
+/** the Common Roles easel: free-standing on the right, angled toward the room (x, z, turn) */
+export const NOOK_ROLES: [number, number, number] = [5.6, -1.4, -0.5];
 
 const CARD_COLORS = ["#f7d774", "#f5a9b8", "#a6dcc8", "#9fd6e8", "#c4bdf2", "#ffb27a"];
 
@@ -133,6 +135,44 @@ export function NookSet() {
         </P>
       </group>
       <Plant x={-6.9} z={-3.5} />
+      {/* the Common Roles easel: twelve judge cards, one per role */}
+      <group position={[NOOK_ROLES[0], 0, NOOK_ROLES[1]]} rotation={[0, NOOK_ROLES[2], 0]}>
+        {[-0.68, 0.68].map((x) => (
+          <P key={x} color="#8f5f40" position={[x, 1.1, 0.12]} rotation={[-0.1, 0, x > 0 ? -0.06 : 0.06]} line={0.02}>
+            <cylinderGeometry args={[0.045, 0.055, 2.25, 8]} />
+          </P>
+        ))}
+        <P color="#8f5f40" position={[0, 1.0, -0.42]} rotation={[0.38, 0, 0]} line={0.02}>
+          <cylinderGeometry args={[0.04, 0.05, 2.1, 8]} />
+        </P>
+        <group position={[0, 1.6, 0.08]} rotation={[-0.1, 0, 0]}>
+          <P color="#fff6e9" line={0.04}>
+            <boxGeometry args={[1.7, 1.25, 0.07]} />
+          </P>
+          {Array.from({ length: 12 }, (_, i) => {
+            const c = i % 4;
+            const r = Math.floor(i / 4);
+            return (
+              <group key={i} position={[-0.6 + c * 0.4, 0.36 - r * 0.36, 0.05]} rotation={[0, 0, ((i * 41) % 9) / 70 - 0.06]}>
+                <P color={CARD_COLORS[i % CARD_COLORS.length]} line={0.01}>
+                  <boxGeometry args={[0.32, 0.28, 0.01]} />
+                </P>
+                {/* a little head-and-shoulders on each card: it's a person, a role */}
+                <mesh position={[0, 0.04, 0.01]} material={toon("#2b2440")}>
+                  <circleGeometry args={[0.045, 12]} />
+                </mesh>
+                <mesh position={[0, -0.06, 0.01]} material={toon("#2b2440")}>
+                  <circleGeometry args={[0.075, 12, 0, Math.PI]} />
+                </mesh>
+              </group>
+            );
+          })}
+          <Sign text="Common roles" w={1.5} h={0.36} position={[0, 0.85, 0.04]} />
+        </group>
+        <P color="#b98560" position={[0, 0.9, 0.22]} line={0.02}>
+          <boxGeometry args={[1.6, 0.06, 0.16]} />
+        </P>
+      </group>
     </group>
   );
 }
@@ -224,8 +264,6 @@ export function PrepSet() {
         </P>
         <Sign text="Courtroom" w={1.5} h={0.36} position={[0, 2.85, 0.07]} />
       </group>
-      <Plant x={-7.0} z={2.6} />
-      <Plant x={7.0} z={2.6} s={0.8} />
     </group>
   );
 }

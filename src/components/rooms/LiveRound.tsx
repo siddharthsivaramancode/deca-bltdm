@@ -58,6 +58,10 @@ export function LiveRound({
   const [whoPicked, setWho] = useState<Who>("a");
   const who: Who = pair ?? whoPicked;
   const [lines, setLines] = useState<Line[]>([]);
+  const linesRef = useRef<Line[]>([]);
+  useEffect(() => {
+    linesRef.current = lines;
+  }, [lines]);
   const [startedAt, setStartedAt] = useState(0);
   const [now, setNow] = useState(0);
   const [typed, setTyped] = useState("");
@@ -110,22 +114,48 @@ export function LiveRound({
   }, [lines, mic.interim]);
 
   const ended = useRef(false);
-  const finish = useCallback((fromPartner = false) => {
-    if (ended.current) return;
-    ended.current = true;
-    if (pair && !fromPartner) send("round:go", { kind: "finish" });
-    hush();
-    onJudge?.("Thank you both for your work today.");
-    setStage("done");
-    const minutes = (Date.now() - live.current.startedAt) / 60000;
-    setLines((ls) => {
-      const g = grade(c, ls, { minutes, plan });
+  const finish = useCallback(
+    async (fromPartner = false) => {
+      if (ended.current) return;
+      ended.current = true;
+      if (pair && !fromPartner) send("round:go", { kind: "finish" });
+      hush();
+      onJudge?.("Thank you both for your work today.");
+      setStage("done");
+      const minutes = (Date.now() - live.current.startedAt) / 60000;
+      const ls = linesRef.current;
+      const local = grade(c, ls, { minutes, plan });
       // ticks you made by hand count as covered for the cap rules, even if the mic missed them
-      g.covered = [...new Set([...g.covered, ...manual])];
-      setTimeout(() => onDone({ lines: ls, grade: g, minutes }), 0);
-      return ls;
-    });
-  }, [c, plan, manual, onDone, onJudge, pair]);
+      local.covered = [...new Set([...local.covered, ...manual])];
+
+      // The judge's form comes from the AI when it is configured. If the request fails or the
+      // response is malformed, the script grade already in hand fills the form instead.
+      let final = local;
+      try {
+        const res = await fetch("/api/grade", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ caseId: c.id, lines: ls, minutes, plan, names }),
+          signal: AbortSignal.timeout(40_000),
+        });
+        if (res.ok) {
+          const data = (await res.json()) as { ok?: boolean; grade?: Grade };
+          if (data?.ok && data.grade?.rows) {
+            final = {
+              ...local,
+              rows: data.grade.rows,
+              total: data.grade.total,
+              covered: [...new Set([...local.covered, ...(data.grade.covered ?? [])])],
+            };
+          }
+        }
+      } catch {
+        // offline, timed out, or the route was unreachable: keep the script grade
+      }
+      onDone({ lines: ls, grade: final, minutes });
+    },
+    [c, plan, manual, onDone, onJudge, pair, names],
+  );
 
   const tick = useEffectEvent(() => {
     const t = Date.now();
@@ -220,6 +250,14 @@ export function LiveRound({
         <button onClick={() => begin()} className={`${BTN} mt-4 bg-coral text-cream`}>
           Start presenting (15:00)
         </button>
+      </div>
+    );
+
+  if (stage === "done")
+    return (
+      <div className="py-8 text-center">
+        <div className="text-[15px] font-[800]">The judge is filling in the form…</div>
+        <p className="mt-1 text-[13px] text-ink/60">Reading your transcript against the rubric.</p>
       </div>
     );
 

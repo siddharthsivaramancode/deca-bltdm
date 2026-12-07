@@ -9,6 +9,8 @@ import { AREAS, VOCAB } from "@/lib/data/vocab";
 import type { InstructionalAreaId } from "@/lib/types";
 import { BTN } from "./RoomShell";
 import { WalkShell } from "./WalkShell";
+import { RoleCards } from "./RoleCards";
+import { COMMON_ROLES, ROLE_GROUPS, type RoleGroup } from "@/lib/data/commonRoles";
 
 type Card = { id: string; area: string; front: string; sub?: string; back: string[]; kind: "pi" | "word" };
 
@@ -93,8 +95,10 @@ export function Learn() {
   const backLines = card ? (showWordFirst ? [card.front] : card.back) : [];
   const color = card ? areaInfo(card.area).color : "#fff6e9";
 
+  const [roles, setRoles] = useState<RoleGroup | "All" | null>(null);
   const LINES: Record<string, string> = {
-    none: "Cosy, right? The indicator board's on the left, the word wall's on the right. Go pick a deck.",
+    none: "Cosy, right? The indicator board's on the left, the word wall's on the right, and the roles board is by the window. Go pick a deck.",
+    roles: "Your judge is always \"the something\" of a company. These are the twelve you'll meet most. Learn what each one cares about.",
     pi: "Every indicator, with what to actually say to the judge on the back. Pick a pile.",
     words: "Every word on the BMA exam, sorted by area. Pick a pile and say each one out loud.",
   };
@@ -106,9 +110,33 @@ export function Learn() {
         says={<p className="text-[16px] font-[750] leading-snug">{LINES[spot ?? "none"]}</p>}
         onArrive={setSpot}
         onLeave={() => setSpot(null)}
-        hint={<p className="text-[15px] font-[800]">Walk to the indicator board or the word wall to pick a deck.</p>}
+        hint={<p className="text-[15px] font-[800]">Walk to the indicator board, the word wall or the roles board to pick a deck.</p>}
       >
         {(at, leave) => {
+          if (at === "roles")
+            return (
+              <div>
+                <div className="flex items-start justify-between gap-3">
+                  <h2 className="text-[19px] font-[820]">The roles board</h2>
+                  <button onClick={leave} className="text-[13px] font-[750] underline underline-offset-2">
+                    Step back
+                  </button>
+                </div>
+                <p className="mt-1 text-[14px] text-ink/65">Front: who the judge is. Back: their priorities, the numbers they watch, the traps, and how to open.</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {(["All", ...ROLE_GROUPS] as const).map((g) => (
+                    <button
+                      key={g}
+                      onClick={() => setRoles(g)}
+                      className="flex items-center gap-2 rounded-2xl border-[2.5px] border-ink bg-white py-1.5 pl-1.5 pr-3 text-[14px] font-[750] shadow-[0_3px_0_var(--ink)] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none"
+                    >
+                      <span className="h-6 w-6 rounded-lg border-2 border-ink" style={{ background: g === "All" ? "#fff6e9" : COMMON_ROLES.find((r) => r.group === g)?.color }} />
+                      {g === "All" ? "All 12 roles" : g} <span className="opacity-55 tabular-nums">{g === "All" ? COMMON_ROLES.length : COMMON_ROLES.filter((r) => r.group === g).length}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
           const g = DECKS[at === "pi" ? 0 : 1];
           return (
             <div>
@@ -142,6 +170,7 @@ export function Learn() {
         }}
       </WalkShell>
 
+      <RoleCards key={roles ?? "closed"} open={roles !== null} start={roles ?? "All"} onClose={() => setRoles(null)} />
       <AnimatePresence>
         {studying && (
           <motion.div

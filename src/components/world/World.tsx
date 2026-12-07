@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { LevelPicker } from "../LevelPicker";
 import { TeamPill } from "../TeamPill";
+import { useTeam } from "@/lib/team";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ROOMS, roomById, type RoomId } from "@/lib/rooms";
@@ -105,6 +106,7 @@ export function World() {
   );
   const onNear = useCallback((id: RoomId | null) => setNear(id), []);
 
+  const { partner: teamMate } = useTeam();
   const partnerColor = useMemo(() => {
     if (!profile) return COLORS[3];
     return COLORS[(COLORS.indexOf(profile.color) + 3) % COLORS.length];
@@ -152,7 +154,7 @@ export function World() {
             </div>
             <div ref={(el) => void (labels.current.partner = el)} className="absolute left-0 top-0" style={{ opacity: 0 }}>
               <span className="rounded-full border-2 border-ink bg-cream px-2 py-0.5 text-[11px] font-bold text-ink">
-                {profile.partner || "Partner"}
+                {teamMate?.name || profile.partner || "Partner"}
               </span>
             </div>
           </>

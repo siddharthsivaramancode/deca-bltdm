@@ -1,5 +1,6 @@
 "use client";
 
+import { partnerIn, publishPose } from "@/lib/team";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
@@ -268,8 +269,8 @@ function Decor() {
           <cylinderGeometry args={[0.45, 0.45, 0.1, 32]} />
         </P>
       </group>
-      {/* plants at each end and between doors */}
-      {[-12, 12, -5.1, 5.1].map((x, i) => (
+      {/* plants centered in the wall gaps at each end and between doors */}
+      {[-12.7, 12.7, -6.6, 6.6].map((x, i) => (
         <group key={x} position={[x, 0, i < 2 ? -4.2 : -4.4]}>
           <P color={i % 2 ? "#f2a65a" : "#c4bdf2"} position={[0, 0.3, 0]}>
             <cylinderGeometry args={[0.32, 0.26, 0.6, 14]} />
@@ -304,10 +305,10 @@ function Decor() {
 const OBSTACLES = [
   { x: -11.4, z: 2.6, r: 1.0 },
   { x: 11.4, z: 2.6, r: 1.0 },
-  { x: -12, z: -4.2, r: 0.8 },
-  { x: 12, z: -4.2, r: 0.8 },
-  { x: -5.1, z: -4.4, r: 0.7 },
-  { x: 5.1, z: -4.4, r: 0.7 },
+  { x: -12.7, z: -4.2, r: 0.8 },
+  { x: 12.7, z: -4.2, r: 0.8 },
+  { x: -6.6, z: -4.4, r: 0.7 },
+  { x: 6.6, z: -4.4, r: 0.7 },
   { x: 12.2, z: -0.6, r: 0.75 },
 ];
 
@@ -431,7 +432,24 @@ function Controller({
       me.current.root.rotation.y = s.yaw;
       me.current.pose(phase.current, s.moving, t);
     }
-    if (partner.current) {
+    publishPose("lobby", s.x, s.z, s.yaw, s.moving);
+    const real = partnerIn("lobby");
+    if (partner.current && real && real !== "away") {
+      // your real partner, walking around the lobby on their own device
+      const k = 1 - Math.exp(-12 * dt);
+      const dx = real.x - p.current.x;
+      const dz = real.z - p.current.z;
+      p.current.x += dx * k;
+      p.current.z += dz * k;
+      p.current.yaw = lerpAngle(p.current.yaw, real.yaw, k);
+      const pm = Math.max(real.moving, Math.min(1, Math.hypot(dx, dz) * 2));
+      p.current.phase += (SPEED * pm * dt) / 0.28;
+      partner.current.root.visible = true;
+      partner.current.root.position.set(p.current.x, 0, p.current.z);
+      partner.current.root.rotation.y = p.current.yaw;
+      partner.current.pose(p.current.phase, pm, t + 1.3);
+    } else if (partner.current) {
+      partner.current.root.visible = real !== "away";
       const goal = s.trail[Math.max(0, s.trail.length - 7)];
       const gx = goal.x - p.current.x;
       const gz = goal.z - p.current.z;
@@ -474,6 +492,7 @@ function Controller({
     ROOMS.forEach((r, i) => place(labels.current.doors[i], r.x, 3.95, -4.9));
     place(labels.current.me, s.x, 1.6, s.z);
     place(labels.current.partner, p.current.x, 1.5, p.current.z);
+    if (labels.current.partner && real === "away") labels.current.partner.style.opacity = "0";
   });
   return null;
 }

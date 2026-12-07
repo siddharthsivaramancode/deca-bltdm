@@ -463,17 +463,6 @@ function Decor() {
           <circleGeometry args={[0.24, 24]} />
         </P>
       </group>
-      {/* big plant, front right */}
-      <group position={[5.2, 0, 3.8]}>
-        <P color="#f2a65a" position={[0, 0.35, 0]}>
-          <cylinderGeometry args={[0.38, 0.3, 0.7, 16]} />
-        </P>
-        {[[0, 1.1, 0, 0.5], [0.3, 1.45, 0.1, 0.38], [-0.25, 1.5, -0.1, 0.36], [0.05, 1.85, 0, 0.3]].map(([x, y, z, r], i) => (
-          <P key={i} color={i % 2 ? "#6fb488" : "#8cc98a"} position={[x, y, z]}>
-            <icosahedronGeometry args={[r, 1]} />
-          </P>
-        ))}
-      </group>
       {/* plant, back right corner */}
       <group position={[5.3, 0, -4.4]}>
         <P color="#c4bdf2" position={[0, 0.3, 0]}>
@@ -513,7 +502,6 @@ const CIRCLES: [number, number, number][] = [
   [-0.65, 2.0, 0.32],
   [-3.6, -2.45, 0.42], // drill chair
   [-5.2, -4.2, 0.32], // floor lamp
-  [5.2, 3.8, 0.5], // plant, front
   [5.3, -4.4, 0.38], // plant, back
 ];
 const BOXES: [number, number, number, number][] = [

@@ -1,5 +1,6 @@
 "use client";
 
+import { partnerIn, publishPose } from "@/lib/team";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
@@ -11,7 +12,7 @@ import { Bench, JUDGE, Room, TeamSpot, type Reaction } from "./JudgeStage";
 import { DECOR_BOXES, RoomDecor } from "./Decor";
 import { LIB_DESK, LIB_SHELVES, LibrarySet } from "./LibrarySet";
 import { TROPHY_BOARD, TROPHY_CASE, TROPHY_DESK, TrophySet } from "./TrophySet";
-import { NOOK_BOARD, NOOK_WALL, NookSet, PREP_DOOR, PREP_SHELF, PREP_TABLE, PrepSet } from "./RoomSets";
+import { NOOK_BOARD, NOOK_ROLES, NOOK_WALL, NookSet, PREP_DOOR, PREP_SHELF, PREP_TABLE, PrepSet } from "./RoomSets";
 
 /* A room you walk around in. You come in at the door, walk (keys, thumb-stick or tap the floor)
    to a glowing spot, and the moment you arrive the room's activity starts. */
@@ -55,6 +56,8 @@ export const SPOTS: Record<Variant, Spot[]> = {
   nook: [
     { id: "pi", label: "the indicator board", stand: [NOOK_BOARD, -2.55], partner: [NOOK_BOARD + 1.1, -2.0], face: Math.PI, r: 0.7, color: "#f5a9b8", cam: { pos: [NOOK_BOARD * 0.8, 3.0, 6.8], look: [NOOK_BOARD, 0.6, -4.4] } },
     { id: "words", label: "the word wall", stand: [NOOK_WALL, -2.55], partner: [NOOK_WALL - 1.1, -2.0], face: Math.PI, r: 0.7, color: "#9fd6e8", cam: { pos: [NOOK_WALL * 0.8, 3.0, 6.8], look: [NOOK_WALL, 0.6, -4.4] } },
+    // stand 1.4 in front of the easel, along the way it faces
+    { id: "roles", label: "the roles board", stand: [NOOK_ROLES[0] + Math.sin(NOOK_ROLES[2]) * 1.4, NOOK_ROLES[1] + Math.cos(NOOK_ROLES[2]) * 1.4], partner: [3.8, 0.35], face: Math.PI + NOOK_ROLES[2], r: 0.7, color: "#f2a97e", cam: { pos: [2.4, 3.2, 4.4], look: [NOOK_ROLES[0], 1.2, NOOK_ROLES[1]] } },
   ],
   prep: [
     { id: "table", label: "the prep table", stand: [PREP_TABLE[0] - 0.6, PREP_TABLE[1] + 1.15], partner: [PREP_TABLE[0] + 0.7, PREP_TABLE[1] + 1.2], face: Math.PI, r: 0.7, color: "#7fcfb5", cam: { pos: [0, 4.6, 7.4], look: [0, -0.4, -1.6] } },
@@ -90,7 +93,7 @@ const DESKS: [number, number][] = [-3.9, -1.3, 1.3, 3.9].flatMap((x) => [0.0, 1.
 const WORLD: Record<Variant, { bounds: Box; boxes: Box[] }> = {
   buzz: { bounds: [-7.3, -1.5, 7.3, 5.8], boxes: [[-1.45, 0.85, 1.45, 1.65]] },
   drill: { bounds: [-7.3, -1.5, 7.3, 5.8], boxes: [[-1.1, 0.85, 1.1, 1.4], [-3.3, -2.0, -1.9, -1.0]] },
-  nook: { bounds: [-7.3, -3.0, 7.3, 5.8], boxes: [[-0.8, 0.4, 0.8, 2.0], [-6.3, 1.5, -4.9, 2.9], [4.9, 1.7, 6.3, 3.1], [-7.1, -0.5, -5.7, 0.9]] },
+  nook: { bounds: [-7.3, -3.0, 7.3, 5.8], boxes: [[-0.8, 0.4, 0.8, 2.0], [-6.3, 1.5, -4.9, 2.9], [4.9, 1.7, 6.3, 3.1], [-7.1, -0.5, -5.7, 0.9], [NOOK_ROLES[0] - 0.65, NOOK_ROLES[1] - 0.6, NOOK_ROLES[0] + 0.65, NOOK_ROLES[1] + 0.45]] },
   prep: {
     bounds: [-7.3, -3.0, 7.3, 5.8],
     boxes: [
@@ -441,13 +444,25 @@ function Cast({
       if (trail.current.length > 30) trail.current.shift();
     }
     const pp = pal.current;
+    // on a team, your real partner walks here when they're in this room (and the stand-in steps out when they're not)
+    publishPose(variant, s.x, s.z, s.yaw, moving.current);
+    const real = partnerIn(variant);
     const goal = spot ? { x: spot.partner[0], z: spot.partner[1] } : trail.current[Math.max(0, trail.current.length - 7)];
     const gx = goal.x - pp.x;
     const gz = goal.z - pp.z;
     const gd = Math.hypot(gx, gz);
     const toMe = Math.hypot(s.x - pp.x, s.z - pp.z);
-    const pm = gd > 0.2 && (spot || toMe > 1.1) ? Math.min(1, gd / 1.0) : 0;
-    if (pm > 0) {
+    let pm = gd > 0.2 && (spot || toMe > 1.1) ? Math.min(1, gd / 1.0) : 0;
+    if (real && real !== "away") {
+      const k = 1 - Math.exp(-12 * dt);
+      const dx = real.x - pp.x;
+      const dz = real.z - pp.z;
+      pp.x += dx * k;
+      pp.z += dz * k;
+      pp.yaw = lerpAngle(pp.yaw, real.yaw, k);
+      pm = Math.max(real.moving, Math.min(1, Math.hypot(dx, dz) * 2));
+      pp.phase += (3.2 * pm * dt) / 0.28;
+    } else if (pm > 0) {
       const step = 3.2 * pm * dt;
       pp.x += (gx / gd) * step;
       pp.z += (gz / gd) * step;
@@ -458,6 +473,7 @@ function Cast({
       pp.yaw = lerpAngle(pp.yaw, spot ? spot.face : Math.atan2(s.x - pp.x, s.z - pp.z), 1 - Math.exp(-4 * dt));
     }
     if (partner.current) {
+      partner.current.root.visible = real !== "away";
       partner.current.root.position.set(pp.x, 0, pp.z);
       partner.current.root.rotation.y = pp.yaw;
       partner.current.pose(pp.phase, pm, t + 1.3);
@@ -496,6 +512,8 @@ function Cast({
       const y = (-v.y * 0.5 + 0.5) * size.height;
       const half = Math.min(el.offsetWidth / 2, size.width / 2) + 8;
       el.style.transform = `translate(${THREE.MathUtils.clamp(x, half, size.width - half)}px, ${Math.max(y, 150)}px) translate(-50%, -100%)`;
+      // first frame is positioned: reveal it (hidden until now so it never flashes at 0,0)
+      el.style.opacity = "1";
     }
   });
 

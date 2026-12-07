@@ -594,7 +594,6 @@ export const DECOR_BOXES: Partial<Record<Variant, [number, number, number, numbe
   ],
   trophy: [
     [-6.45, 3.1, -3.95, 3.7], // bench
-    [6.5, 2.4, 7.3, 3.2], // fern
     [-7.4, -4.1, -6.7, -3.4], // fern
   ],
   nook: [
@@ -697,7 +696,6 @@ export function RoomDecor({ variant }: { variant: Variant }) {
           <Window position={[7.96, 1.6, 0.6]} rotation={[0, -Math.PI / 2, 0]} w={1.8} h={1.2} curtains="#a6dcc8" />
           <Bench position={[-5.2, 0, 3.4]} len={2.4} color="#e9c49a" />
           <Mug position={[-0.9, 1.07, TROPHY_DESK_Z]} color="#9fd6e8" />
-          <Fern position={[6.9, 0, 2.8]} scale={1} pot="#f7c948" />
           <Fern position={[-7.05, 0, -3.75]} scale={0.9} />
           <BookStack position={[5.2, 0, 3.6]} n={4} rotation={0.4} />
         </group>

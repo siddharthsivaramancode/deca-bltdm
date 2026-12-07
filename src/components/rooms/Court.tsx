@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { BAND_NAMES, RUBRIC, levelOf } from "@/lib/data/event";
+import { stamp } from "@/lib/grader";
 import { piTitle } from "@/lib/data/pis";
 import { latestExamScore } from "@/lib/progress";
 import { useCurrentCase } from "@/lib/useCase";
@@ -284,7 +285,12 @@ export function Court() {
                       {result?.grade.rows[r.id] && (
                         <div className="mt-1.5 text-[12.5px] leading-snug text-ink/70">
                           {result.grade.rows[r.id].why}
-                          {result.grade.rows[r.id].evidence && <span className="mt-0.5 block italic text-ink/55">&ldquo;{result.grade.rows[r.id].evidence}&rdquo;</span>}
+                          {result.grade.rows[r.id].evidence && (
+                            <span className="mt-0.5 block italic text-ink/55">
+                              &ldquo;{result.grade.rows[r.id].evidence}&rdquo;
+                              {result.grade.rows[r.id].at != null && <span className="not-italic text-ink/40"> — {stamp(result.grade.rows[r.id].at)}</span>}
+                            </span>
+                          )}
                         </div>
                       )}
                       <AnimatePresence initial={false}>

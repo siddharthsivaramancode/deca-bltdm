@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { meetingLine, type PracticeCase } from "@/lib/data/cases";
 import { BAND_NAMES, RUBRIC, bandLabel, bandMid, levelOf } from "@/lib/data/event";
 import { piTitle } from "@/lib/data/pis";
+import { stamp } from "@/lib/grader";
 import { useProfile } from "@/lib/profile";
 import { BTN, CARD } from "./RoomShell";
 import { Timer } from "./Timer";
@@ -189,7 +190,12 @@ export function EventRun({ c, mode, round, onDone }: { c: PracticeCase; mode: "s
                   {result?.grade.rows[r.id] && (
                     <div className="mt-1 text-[12.5px] leading-snug text-ink/70">
                       {result.grade.rows[r.id].why}
-                      {result.grade.rows[r.id].evidence && <span className="mt-0.5 block italic text-ink/55">&ldquo;{result.grade.rows[r.id].evidence}&rdquo;</span>}
+                      {result.grade.rows[r.id].evidence && (
+                        <span className="mt-0.5 block italic text-ink/55">
+                          &ldquo;{result.grade.rows[r.id].evidence}&rdquo;
+                          {result.grade.rows[r.id].at != null && <span className="not-italic text-ink/40"> — {stamp(result.grade.rows[r.id].at)}</span>}
+                        </span>
+                      )}
                       {result.grade.rows[r.id].tip && <span className="mt-0.5 block font-[700] text-ink/80">Next time: {result.grade.rows[r.id].tip}</span>}
                     </div>
                   )}

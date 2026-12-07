@@ -3,7 +3,7 @@
 import { examLevel, useLevel } from "@/lib/level";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { buildExam, type ExamQ } from "@/lib/data/exam";
+import { buildExam, examStatus, type ExamQ } from "@/lib/data/exam";
 import { AREAS } from "@/lib/data/vocab";
 import { useProfile } from "@/lib/profile";
 import { loadTests, saveTest, type TestRun } from "@/lib/progress";
@@ -44,6 +44,7 @@ export function TestHall() {
   const [grid, setGrid] = useState(false);
   const [history, setHistory] = useState<TestRun[]>([]);
   const [confirm, setConfirm] = useState(false);
+  const [fresh, setFresh] = useState<{ fresh: number; pool: number } | null>(null);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read saved results and your level once
@@ -53,6 +54,10 @@ export function TestHall() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- default to the level you're training for
     setLevel(examLevel(trainingFor));
   }, [trainingFor]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read the no-repeat counter after mount
+    setFresh(examStatus(MODES[mode].count));
+  }, [mode, phase]);
 
   const start = () => {
     const m = MODES[mode];
@@ -143,6 +148,7 @@ export function TestHall() {
             <div className="text-[15px] font-[800]">Walk to a desk to sit an exam.</div>
             <div className="mt-0.5 text-[13px] leading-snug text-ink/65">
               Questions cover the whole BMA exam, weighted like DECA&apos;s blueprint.
+              {fresh && ` ${fresh.fresh} of ${fresh.pool} questions still fresh this cycle.`}
               {history[0] && ` Last score: ${Math.round((history[0].right / history[0].total) * 100)}.`}
             </div>
           </div>
