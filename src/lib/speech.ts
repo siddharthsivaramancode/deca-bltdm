@@ -64,26 +64,51 @@ export function useListener(onFinal: (text: string) => void) {
       }
       setInterim(tmp.trim());
     };
+    let startedAt = Date.now();
+    let lastError = "";
+    let fails = 0;
     r.onerror = (e) => {
+      lastError = e.error;
       if (e.error === "not-allowed" || e.error === "service-not-allowed" || e.error === "audio-capture") {
         want.current = false;
         setError("blocked");
       }
     };
-    // the browser stops listening after a pause; keep going until we're told to stop
+    // the browser stops listening after a pause; keep going until we're told to stop. But if it
+    // keeps dying straight away (another tab or app has the speech service, which Chrome only
+    // gives to one tab at a time), stop fighting it and switch to typing.
     r.onend = () => {
       setInterim("");
+      const quick = lastError === "aborted" || Date.now() - startedAt < 1500;
+      fails = quick ? fails + 1 : 0;
+      lastError = "";
+      if (want.current && fails >= 3) {
+        want.current = false;
+        setError("busy");
+      }
       if (want.current) {
-        try {
-          r.start();
-          return;
-        } catch {}
+        setTimeout(() => {
+          if (!want.current) {
+            rec.current = null;
+            setListening(false);
+            return;
+          }
+          try {
+            startedAt = Date.now();
+            r.start();
+          } catch {
+            rec.current = null;
+            setListening(false);
+          }
+        }, quick ? 400 : 0);
+        return;
       }
       rec.current = null;
       setListening(false);
     };
     rec.current = r;
     want.current = true;
+    startedAt = Date.now();
     setError(null);
     try {
       r.start();

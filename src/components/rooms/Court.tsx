@@ -123,6 +123,14 @@ export function Court() {
     begin(t);
   });
 
+  // walked in late? ask if a round is already going; if yours is, tell the late one how to join
+  useEffect(() => {
+    if (pair) send("court:where");
+  }, [pair]);
+  useTeamEvent("court:where", () => {
+    if ((phase === "present" || phase === "questions") && startAt) send("court:begin", { t: startAt, caseId: c.id });
+  });
+
   const judge = (line: string | null) => {
     setJudgeLine(line);
     if (line) {

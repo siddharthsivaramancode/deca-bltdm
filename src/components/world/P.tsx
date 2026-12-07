@@ -19,7 +19,7 @@ export function P({
   useLayoutEffect(() => {
     const m = ref.current;
     if (!m || line <= 0) return;
-    const hull = new THREE.Mesh(hullGeometry(m.geometry), outlineMaterial(line * 0.9));
+    const hull = new THREE.Mesh(hullGeometry(m.geometry), outlineMaterial(line * 0.6));
     hull.raycast = () => {};
     m.add(hull);
     return () => {

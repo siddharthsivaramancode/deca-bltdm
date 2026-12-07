@@ -79,7 +79,7 @@ export function Window({ position, rotation = [0, 0, 0], w = 1.8, h = 1.4, curta
         <boxGeometry args={[w, h * 0.44, 0.01]} />
       </mesh>
       {/* far hills */}
-      <mesh position={[-w * 0.2, -h * 0.42, 0.05]} material={toon("#9bd3b4")}>
+      <mesh position={[-w * 0.2, -h * 0.42, 0.05]} scale={[1, 1, 0.03]} material={toon("#9bd3b4")}>
         <sphereGeometry args={[w * 0.32, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
       </mesh>
       <group ref={cloud} position={[0, h * 0.2, 0.06]}>

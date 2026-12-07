@@ -334,7 +334,7 @@ const NPC: Record<Variant, { pos: [number, number, number]; scale: number; color
   prep: { pos: [PREP_TABLE[0], 0, PREP_TABLE[1] - 1.35], scale: 1.3, color: "#a6dcc8", head: 1.95 },
   court: { pos: [JUDGE.x, JUDGE.y, JUDGE.z], scale: 1.45, color: "#f5a9b8", head: 2.0 },
   trophy: { pos: [TROPHY_DESK[0], 0, TROPHY_DESK[1] - 0.85], scale: 1.3, color: "#ffb27a", head: 1.95 },
-  library: { pos: [LIB_DESK[0], 0, LIB_DESK[1] - 0.85], scale: 1.3, color: "#8fb8f5", head: 1.95 },
+  library: { pos: [LIB_DESK[0], 0, LIB_DESK[1] - 0.98], scale: 1.3, color: "#8fb8f5", head: 1.95 },
 };
 
 function Cast({

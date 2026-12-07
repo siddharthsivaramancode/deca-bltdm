@@ -41,9 +41,17 @@ const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 export const ONLINE = !!(URL_ && ANON);
 // Each tab keeps its own seat (so two tabs or accounts on one computer can be partners), and the
 // last one is also kept on the device so a fresh tab tomorrow rejoins your team.
+let inherited = false; // this tab picked the team up from the device, not by making or joining it
 const readSeat = (): Saved | null => {
-  const raw = sessionStorage.getItem(KEY) ?? localStorage.getItem(KEY);
-  return raw ? (JSON.parse(raw) as Saved) : null;
+  const mine = sessionStorage.getItem(KEY);
+  if (mine) return JSON.parse(mine) as Saved;
+  const kept = localStorage.getItem(KEY);
+  if (!kept) return null;
+  // a new tab rejoining the device's team is a new member (its own id), or two tabs would be one person
+  inherited = true;
+  const t = { ...(JSON.parse(kept) as Saved), id: rid() };
+  sessionStorage.setItem(KEY, JSON.stringify(t));
+  return t;
 };
 const writeSeat = (t: Saved | null) => {
   for (const st of [sessionStorage, localStorage]) {
@@ -54,26 +62,41 @@ const writeSeat = (t: Saved | null) => {
 
 /* ---------- transports ---------- */
 
+// one client for the whole tab (it holds the websocket); no logins, so no session to store
+let client: ReturnType<typeof createClient> | null = null;
+const sbClient = () => (client ??= createClient(URL_!, ANON!, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, realtime: { params: { eventsPerSecond: 20 } } }));
+
 function supabaseTransport(code: string, me: Member, onMsg: (m: Msg) => void, onMembers: (m: Member[]) => void, onStatus: (ok: boolean) => void): Transport {
-  const sb = createClient(URL_!, ANON!, { realtime: { params: { eventsPerSecond: 20 } } });
+  const sb = sbClient();
   const ch: RealtimeChannel = sb.channel(`verdict-team-${code}`, { config: { broadcast: { self: false }, presence: { key: me.id } } });
   let current = me;
+  let live = false;
+  let closed = false;
   ch.on("broadcast", { event: "m" }, ({ payload }) => onMsg(payload as Msg));
   ch.on("presence", { event: "sync" }, () => {
     const st = ch.presenceState<Member>();
     onMembers(Object.values(st).map((list) => list[list.length - 1] as unknown as Member));
   });
   ch.subscribe((status) => {
-    onStatus(status === "SUBSCRIBED");
-    if (status === "SUBSCRIBED") ch.track(current);
+    if (closed) return;
+    live = status === "SUBSCRIBED";
+    if (live) void ch.track(current);
+    else onMembers([]); // dropped: don't keep showing a partner we can't hear
+    onStatus(live);
   });
   return {
-    send: (m) => void ch.send({ type: "broadcast", event: "m", payload: m }),
+    send: (m) => {
+      if (live) void ch.send({ type: "broadcast", event: "m", payload: m });
+    },
     track: (m) => {
       current = m;
-      void ch.track(m);
+      if (live) void ch.track(m);
     },
-    close: () => void sb.removeChannel(ch),
+    close: () => {
+      closed = true;
+      live = false;
+      void sb.removeChannel(ch);
+    },
   };
 }
 
@@ -171,7 +194,11 @@ function deliver(m: Msg) {
   handlers.get(m.t)?.forEach((h) => h(m.p, m.from));
 }
 
+let retry: ReturnType<typeof setTimeout> | null = null;
+let backoff = 2000;
 function connect() {
+  if (retry) clearTimeout(retry);
+  retry = null;
   transport?.close();
   transport = null;
   const t = state.team;
@@ -190,7 +217,18 @@ function connect() {
     }
   }, (ok) => {
     set({ connected: ok });
-    if (ok) transport?.send({ t: "__hello", from: t.id });
+    if (ok) {
+      backoff = 2000;
+      transport?.send({ t: "__hello", from: t.id });
+      transport?.track(meNow());
+    } else if (!retry && state.team?.code === t.code) {
+      // the connection dropped (wifi blip, sleeping laptop, server hiccup): try again, a bit slower each time
+      retry = setTimeout(() => {
+        retry = null;
+        if (state.team?.code === t.code && !state.connected) connect();
+      }, backoff);
+      backoff = Math.min(15000, backoff * 2);
+    }
   });
 }
 
@@ -225,13 +263,17 @@ export function createTeam() {
 export function joinTeam(code: string) {
   boot();
   const c = code.trim().toUpperCase();
-  if (state.team?.code === c) return; // already on this team (or it's your own link)
+  // this tab already made or joined that team (say, you opened your own link): nothing to do
+  if (state.team?.code === c && !inherited) return;
+  inherited = false;
   const team: Saved = { code: c, id: rid(), seat: "b" };
   writeSeat(team);
   set({ team, members: [] });
   connect();
 }
 export function leaveTeam() {
+  if (retry) clearTimeout(retry);
+  retry = null;
   transport?.close();
   transport = null;
   writeSeat(null);
@@ -347,7 +389,7 @@ export function publishPose(room: string, x: number, z: number, yaw: number, mov
   if (!state.team || !transport) return;
   const now = Date.now();
   const key = `${room}|${x.toFixed(2)}|${z.toFixed(2)}|${yaw.toFixed(1)}`;
-  if (now - lastPose < 120 || (key === lastKey && now - lastPose < 1000)) return;
+  if (now - lastPose < 200 || (key === lastKey && now - lastPose < 1000)) return;
   lastPose = now;
   lastKey = key;
   transport.send({ t: "pose", from: state.team.id, p: { room, x, z, yaw, moving } satisfies Pose });

@@ -47,46 +47,46 @@ export const Character = forwardRef<
   return (
     <group ref={root} scale={scale}>
       {[
-        [legL, -0.12],
-        [legR, 0.12],
+        [legL, -0.1],
+        [legR, 0.1],
       ].map(([r, x]) => (
         <group key={x as number} ref={r as React.RefObject<THREE.Group>} position={[x as number, 0.32, 0]}>
           <P color={INK} position={[0, -0.16, 0]} line={0}>
-            <capsuleGeometry args={[0.06, 0.18, 4, 8]} />
+            <capsuleGeometry args={[0.05, 0.18, 4, 8]} />
           </P>
-          <P color="#fff6e9" position={[0, -0.3, 0.04]} line={0.015}>
-            <sphereGeometry args={[0.085, 12, 12]} />
+          <P color="#fff6e9" position={[0, -0.25, 0.04]} line={0.015}>
+            <sphereGeometry args={[0.072, 12, 12]} />
           </P>
         </group>
       ))}
       <group ref={body} position={[0, 0.42, 0]}>
-        <P color={color} position={[0, 0.3, 0]} line={0.03}>
-          <capsuleGeometry args={[0.3, 0.32, 8, 20]} />
+        <P color={color} position={[0, 0.3, 0]} line={0.026}>
+          <capsuleGeometry args={[0.25, 0.42, 8, 20]} />
         </P>
         {/* face */}
-        <group ref={eyes} position={[0, 0.48, 0.27]}>
-          {[-0.1, 0.1].map((x) => (
+        <group ref={eyes} position={[0, 0.5, 0.225]}>
+          {[-0.085, 0.085].map((x) => (
             <mesh key={x} position={[x, 0, 0]} material={toon(INK)} scale={[1, 1.35, 0.6]}>
-              <sphereGeometry args={[0.045, 12, 12]} />
+              <sphereGeometry args={[0.04, 12, 12]} />
             </mesh>
           ))}
         </group>
-        <mesh position={[0, 0.36, 0.29]} material={toon("#f28b82")} scale={[1.6, 0.6, 0.5]}>
+        <mesh position={[0, 0.38, 0.245]} material={toon("#f28b82")} scale={[1.6, 0.6, 0.5]}>
           <sphereGeometry args={[0.03, 10, 10]} />
         </mesh>
         {/* collar: it's a business event */}
-        <P color="#fff6e9" position={[0, 0.2, 0.05]} line={0.02}>
-          <torusGeometry args={[0.27, 0.04, 8, 24]} />
+        <P color="#fff6e9" position={[0, 0.28, 0]} rotation={[Math.PI / 2, 0, 0]} line={0.015}>
+          <torusGeometry args={[0.25, 0.03, 8, 28]} />
         </P>
         {/* arms */}
-        <group ref={armL} position={[-0.32, 0.25, 0]}>
+        <group ref={armL} position={[-0.275, 0.25, 0]}>
           <P color={color} position={[0, -0.12, 0]} line={0.02}>
-            <capsuleGeometry args={[0.055, 0.16, 4, 8]} />
+            <capsuleGeometry args={[0.045, 0.17, 4, 8]} />
           </P>
         </group>
-        <group ref={armR} position={[0.32, 0.25, 0]}>
+        <group ref={armR} position={[0.275, 0.25, 0]}>
           <P color={color} position={[0, -0.12, 0]} line={0.02}>
-            <capsuleGeometry args={[0.055, 0.16, 4, 8]} />
+            <capsuleGeometry args={[0.045, 0.17, 4, 8]} />
           </P>
           {/* briefcase */}
           <group position={[0.02, -0.3, 0.02]} visible={briefcase}>
@@ -102,7 +102,7 @@ export const Character = forwardRef<
       </group>
       {/* soft blob shadow, always readable on the curve */}
       <mesh position={[0, 0.015, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[0.34, 24]} />
+        <circleGeometry args={[0.3, 24]} />
         <meshBasicMaterial color={INK} transparent opacity={0.16} depthWrite={false} />
       </mesh>
     </group>

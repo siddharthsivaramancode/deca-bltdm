@@ -253,7 +253,7 @@ function Decor() {
         </group>
       ))}
       {/* bulletin board: today's case */}
-      <group position={[-1.7, 2.3, -4.96]} scale={0.72}>
+      <group position={[0, 1.95, -4.94]} scale={0.72}>
         <P color="#c99a74" line={0.04}>
           <boxGeometry args={[1.8, 1.2, 0.08]} />
         </P>
@@ -264,14 +264,14 @@ function Decor() {
         ))}
       </group>
       {/* clock */}
-      <group position={[1.7, 2.3, -4.95]} scale={0.8}>
+      <group position={[0, 3.3, -4.94]} scale={0.7}>
         <P color="#fff6e9" rotation={[Math.PI / 2, 0, 0]} line={0.04}>
           <cylinderGeometry args={[0.45, 0.45, 0.1, 32]} />
         </P>
       </group>
-      {/* plants centered in the wall gaps at each end and between doors */}
-      {[-12.7, 12.7, -6.6, 6.6].map((x, i) => (
-        <group key={x} position={[x, 0, i < 2 ? -4.2 : -4.4]}>
+      {/* plants centred in the two wall gaps wide enough for a pot */}
+      {[-6.6, 6.6].map((x, i) => (
+        <group key={x} position={[x, 0, -4.45]}>
           <P color={i % 2 ? "#f2a65a" : "#c4bdf2"} position={[0, 0.3, 0]}>
             <cylinderGeometry args={[0.32, 0.26, 0.6, 14]} />
           </P>
@@ -305,10 +305,8 @@ function Decor() {
 const OBSTACLES = [
   { x: -11.4, z: 2.6, r: 1.0 },
   { x: 11.4, z: 2.6, r: 1.0 },
-  { x: -12.7, z: -4.2, r: 0.8 },
-  { x: 12.7, z: -4.2, r: 0.8 },
-  { x: -6.6, z: -4.4, r: 0.7 },
-  { x: 6.6, z: -4.4, r: 0.7 },
+  { x: -6.6, z: -4.45, r: 0.75 },
+  { x: 6.6, z: -4.45, r: 0.75 },
   { x: 12.2, z: -0.6, r: 0.75 },
 ];
 

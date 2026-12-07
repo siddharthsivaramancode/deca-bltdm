@@ -54,7 +54,10 @@ export function LiveRound({
   const [stage, setStage] = useState<"ready" | "talk" | "asking" | "done">("ready");
   const [part, setPart] = useState<Part>("present");
   // once a two-device round starts it stays one, even if the connection blips
-  const [pair] = useState(pairAtStart ?? null);
+  // once a two-device round starts it stays one, even if the connection blips; and a round that
+  // started solo becomes a two-device one as soon as your partner connects
+  const [pair, setPair] = useState(pairAtStart ?? null);
+  if (pairAtStart && pair !== pairAtStart) setPair(pairAtStart);
   const [whoPicked, setWho] = useState<Who>("a");
   const who: Who = pair ?? whoPicked;
   const [lines, setLines] = useState<Line[]>([]);
@@ -201,6 +204,18 @@ export function LiveRound({
   };
   // your partner's words, their ticks, and their "next" presses
   useTeamEvent<Line>("round:line", (l) => pair && stage !== "ready" && put(l));
+  // catching a late partner up on what's been said, and being caught up yourself
+  useEffect(() => {
+    if (pair) send("round:hello");
+  }, [pair]);
+  useTeamEvent("round:hello", () => pair && stage !== "ready" && linesRef.current.length && send("round:lines", linesRef.current));
+  useTeamEvent<Line[]>("round:lines", (ls) => {
+    if (!pair || stage === "ready") return;
+    setLines((cur) => {
+      const seen = new Set(cur.map((l) => `${l.who}|${l.at}|${l.text}`));
+      return [...cur, ...ls.filter((l) => !seen.has(`${l.who}|${l.at}|${l.text}`))].sort((x, y) => x.at - y.at);
+    });
+  });
   useTeamEvent<string[]>("round:ticks", (codes) => pair && setManual(new Set(codes)));
   useTeamEvent<{ kind: "ask" | "finish"; i?: number }>("round:go", (m) => {
     if (!pair || stage === "done") return;
@@ -333,7 +348,7 @@ export function LiveRound({
         {mic.interim && <p className="italic text-ink/45">{mic.interim}</p>}
       </div>
 
-      {(!mic.supported || mic.error || !mic.listening) && (
+      {(pair || !mic.supported || mic.error || !mic.listening) && (
         <div className="mt-2 flex gap-2">
           <input
             value={typed}
@@ -348,6 +363,14 @@ export function LiveRound({
         </div>
       )}
       {pair && <p className="mt-1.5 text-[12px] text-ink/55">Two devices: your partner&apos;s words come from their mic. Same room? Sit apart or use headphones.</p>}
+      {mic.error === "busy" && (
+        <p className="mt-1.5 text-[12.5px] font-[700] text-coral">
+          Another tab or app is using speech-to-text (Chrome only lets one tab listen at a time), so type your lines for now.{" "}
+          <button onClick={() => micStart()} className="underline underline-offset-2">
+            Try the mic again
+          </button>
+        </p>
+      )}
       {mic.error === "blocked" && <p className="mt-1.5 text-[12.5px] font-[700] text-coral">The microphone is blocked. Allow it in the address bar to talk, or type instead.</p>}
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">

@@ -138,11 +138,11 @@ export function NookSet() {
       {/* the Common Roles easel: twelve judge cards, one per role */}
       <group position={[NOOK_ROLES[0], 0, NOOK_ROLES[1]]} rotation={[0, NOOK_ROLES[2], 0]}>
         {[-0.68, 0.68].map((x) => (
-          <P key={x} color="#8f5f40" position={[x, 1.1, 0.12]} rotation={[-0.1, 0, x > 0 ? -0.06 : 0.06]} line={0.02}>
+          <P key={x} color="#8f5f40" position={[x, 1.1, -0.03]} rotation={[-0.1, 0, x > 0 ? -0.06 : 0.06]} line={0.02}>
             <cylinderGeometry args={[0.045, 0.055, 2.25, 8]} />
           </P>
         ))}
-        <P color="#8f5f40" position={[0, 1.0, -0.42]} rotation={[0.38, 0, 0]} line={0.02}>
+        <P color="#8f5f40" position={[0, 1.0, -0.47]} rotation={[0.38, 0, 0]} line={0.02}>
           <cylinderGeometry args={[0.04, 0.05, 2.1, 8]} />
         </P>
         <group position={[0, 1.6, 0.08]} rotation={[-0.1, 0, 0]}>
@@ -235,15 +235,24 @@ export function PrepSet() {
       </group>
       {/* the case shelf: one binder per practice case */}
       <group position={[PREP_SHELF[0], 0, PREP_SHELF[1]]}>
-        <P color="#b98560" position={[0, 0.9, 0]} line={0.04}>
-          <boxGeometry args={[2.3, 1.8, 0.6]} />
+        {/* an open shelf: back panel, sides, top, bottom and one middle board */}
+        <P color="#8f5f40" position={[0, 0.9, -0.27]} line={0.03}>
+          <boxGeometry args={[2.3, 1.8, 0.06]} />
         </P>
-        <P color="#8f5f40" position={[0, 0.9, 0.05]} line={0}>
-          <boxGeometry args={[2.05, 1.55, 0.55]} />
-        </P>
-        {PRACTICE_CASES.map((c, i) => (
-          <P key={c.id} color={c.color} position={[-0.75 + i * 0.36, 1.05, 0.08]} line={0.015}>
-            <boxGeometry args={[0.28, 0.75, 0.45]} />
+        {[-1.1, 1.1].map((x) => (
+          <P key={x} color="#b98560" position={[x, 0.9, 0]} line={0.03}>
+            <boxGeometry args={[0.1, 1.8, 0.6]} />
+          </P>
+        ))}
+        {[0.05, 0.88, 1.75].map((y) => (
+          <P key={y} color="#b98560" position={[0, y, 0]} line={0.025}>
+            <boxGeometry args={[2.1, y === 0.88 ? 0.05 : 0.1, 0.6]} />
+          </P>
+        ))}
+        {/* one binder per case, two rows of six */}
+        {PRACTICE_CASES.slice(0, 12).map((c, i) => (
+          <P key={c.id} color={c.color} position={[-0.825 + (i % 6) * 0.33, i < 6 ? 1.26 : 0.455, 0.02]} rotation={[0, 0, ((i * 37) % 7) / 120 - 0.025]} line={0.012}>
+            <boxGeometry args={[0.24, 0.68, 0.42]} />
           </P>
         ))}
         <Sign text="Cases" w={1.2} h={0.36} position={[0, 2.05, 0.06]} />

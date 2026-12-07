@@ -47,7 +47,7 @@ export function outlineMaterial(width: number) {
           vec4 mv = modelViewMatrix * vec4(position, 1.0);
           vec3 n = normalize(normalMatrix * normal);
           // keep the line roughly the same width on screen at any distance
-          mv.xyz += n * uWidth * clamp(-mv.z / 10.0, 0.6, 3.0);
+          mv.xyz += n * uWidth * clamp(-mv.z / 12.0, 0.55, 1.5);
           gl_Position = projectionMatrix * mv;
         }
       `,
