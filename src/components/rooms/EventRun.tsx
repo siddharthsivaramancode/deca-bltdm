@@ -32,25 +32,12 @@ const STEPS: { id: Phase; name: string }[] = [
   { id: "score", name: "Score it" },
 ];
 
-/** What an expert judge pushes on, for any case. */
-const PROBES = [
-  "You said this fixes it. What does it cost, and who pays for it?",
-  "Which law exactly are you relying on? What happens if a court reads it differently?",
-  "What's the strongest argument against your plan, and why are you still right?",
-  "Six months from now, how will you know this worked? Give me a number.",
-  "If you could only do one thing on Monday morning, what is it?",
-  "Who inside the company will push back on this, and how do you win them over?",
-  "What would you say to the person who was actually harmed here?",
-  "What's the first thing that could go wrong with your plan, and what's your backup?",
-];
-
 const CHECKS = [
   "We gave at least one specific number (a cost, a date or a target).",
   "We named the strongest opposing view and answered it.",
   "We ended with a concrete first step, who does it and by when.",
 ];
 
-const shuffle = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5);
 
 export function EventRun({ c, mode, round, onDone }: { c: PracticeCase; mode: "state" | "icdc"; round: string; onDone: (r: RunResult) => void }) {
   const { profile } = useProfile();
@@ -75,7 +62,7 @@ export function EventRun({ c, mode, round, onDone }: { c: PracticeCase; mode: "s
   );
 
   const present = () => {
-    setQuestions(mode === "icdc" ? [c.questions[0], shuffle(PROBES)[0]] : c.questions.slice(0, 2));
+    setQuestions(c.questions.slice(0, 2)); // the judge packet's two questions, at every level
     setPhase("present");
   };
   // the script grader fills the form in; you can still change any line

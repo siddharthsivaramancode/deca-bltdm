@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# judge model training (local only)
+/training/.venv
+/training/out
+/training/out_train.log

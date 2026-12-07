@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { BAND_NAMES, RUBRIC, levelOf } from "@/lib/data/event";
-import { stamp, type Line, type Who } from "@/lib/grader";
+import { stamp, type Grade, type Line, type Who } from "@/lib/grader";
 import { closing, freshListen, judgeAnswers, pickQuestions, reactTo, type AnswerCheck } from "@/lib/judge/brain";
 import { speak } from "@/lib/speech";
 import { piTitle } from "@/lib/data/pis";
@@ -19,6 +19,7 @@ import { LiveRound, type RoundResult } from "./LiveRound";
 import { useSplit } from "./SplitPlan";
 import { Tournament } from "./Tournament";
 import { Finals } from "./Finals";
+import { BigJudgeCard } from "./BigJudgeCard";
 
 const GROUP: Record<string, { name: string; color: string }> = {
   pi: { name: "Performance indicators", color: "#f7d774" },
@@ -141,6 +142,16 @@ export function Court() {
   useEffect(() => {
     if (pair) send("court:where");
   }, [pair]);
+  // your partner's device ran the big judge: take its fuller form if this one didn't
+  useTeamEvent<{ rows: Grade["rows"]; total: number; verdict?: string; answers?: number[] }>("round:big", (p) => {
+    if (!p?.rows) return;
+    setResult((r) => (r && !r.verdict ? { ...r, grade: { ...r.grade, rows: p.rows, total: p.total }, verdict: p.verdict, answers: p.answers ?? r.answers } : r));
+    setScores(Object.fromEntries(rows.map((row) => [row.id, p.rows[row.id]?.score ?? 0])));
+    if (p.verdict) {
+      setVerdict(p.verdict);
+      speak(p.verdict);
+    }
+  });
   useTeamEvent("court:where", () => {
     if ((phase === "present" || phase === "questions") && startAt) send("court:begin", { t: startAt, caseId: c.id });
   });
@@ -155,8 +166,8 @@ export function Court() {
   // the grader's estimate goes straight onto the form; change anything you disagree with
   const finished = (r: RoundResult) => {
     setResult(r);
-    const ch = judgeAnswers(c, r.asked, r.lines);
-    const v = closing(c, r.grade, level, ch);
+    const ch = judgeAnswers(c, r.asked, r.lines, r.answers);
+    const v = r.verdict || closing(c, r.grade, level, ch);
     setChecks(ch);
     setVerdict(v);
     speak(v);
@@ -223,7 +234,8 @@ export function Court() {
               Step back
             </button>
           </div>
-          <p className="mt-4 text-[13.5px] text-ink/60">Say it out loud, both of you. The judge asks follow-up questions when you finish or when the clock runs out.</p>
+          <p className="mt-4 text-[13.5px] text-ink/60">Say it out loud, both of you. When you finish, the judge asks the two questions from the judge packet, then scores you.</p>
+          <BigJudgeCard />
           {level === "state" ? (
             <div className="mt-4 rounded-2xl border-[2.5px] border-ink bg-mint p-3.5">
               <div className="text-[15px] font-[820]">Training for State?</div>

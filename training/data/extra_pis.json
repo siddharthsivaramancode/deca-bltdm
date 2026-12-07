@@ -1,0 +1,4218 @@
+[
+ {
+  "code": "BL:163",
+  "title": "Comply with the spirit and intent of laws and regulations",
+  "area": "BL",
+  "ideas": [
+   "legal compliance",
+   "spirit of the law",
+   "letter of the law",
+   "intent of the law",
+   "regulatory compliance",
+   "compliance program",
+   "due diligence",
+   "corporate governance"
+  ],
+  "elements": [
+   "state the letter of the law",
+   "state the purpose or intent behind it",
+   "explain the risk of only meeting the minimum",
+   "recommend a compliance approach",
+   "identify the agency and its authority"
+  ],
+  "remedies": [
+   "follow the purpose of the law, not just the minimum wording",
+   "set up a compliance program and training",
+   "ask legal counsel about gray areas before acting"
+  ]
+ },
+ {
+  "code": "BL:068",
+  "title": "Describe the United States' judicial system",
+  "area": "BL",
+  "ideas": [
+   "sources of law",
+   "constitutional law",
+   "statutory law",
+   "common law",
+   "case law",
+   "precedent",
+   "stare decisis",
+   "federal and state courts"
+  ],
+  "elements": [
+   "identify the source of the governing law",
+   "identify the proper court or jurisdiction",
+   "explain civil versus criminal or procedural steps",
+   "apply it to the facts",
+   "identify the dispute and the options"
+  ],
+  "remedies": [
+   "consult an attorney to confirm which law and court apply",
+   "follow filing deadlines and procedural rules",
+   "keep records to support the claim"
+  ]
+ },
+ {
+  "code": "BL:071",
+  "title": "Discuss the nature of debtor-creditor relationships",
+  "area": "BL",
+  "ideas": [
+   "bankruptcy",
+   "chapter 7",
+   "chapter 11",
+   "chapter 13",
+   "secured creditor",
+   "unsecured creditor",
+   "collateral",
+   "lien"
+  ],
+  "elements": [
+   "identify debtor and creditor and the type of debt",
+   "state creditor rights such as collateral and liens",
+   "describe debtor options including bankruptcy",
+   "state the consequences and priorities",
+   "identify the breach and whether it is material"
+  ],
+  "remedies": [
+   "negotiate a payment plan or restructure the debt",
+   "perfect security interests in writing for collateral",
+   "consult a bankruptcy attorney before filing"
+  ]
+ },
+ {
+  "code": "BL:074",
+  "title": "Discuss the role of administrative law",
+  "area": "BL",
+  "ideas": [
+   "administrative law",
+   "administrative agency",
+   "rulemaking",
+   "federal register",
+   "agency enforcement",
+   "licensing board",
+   "regulatory compliance",
+   "regulation"
+  ],
+  "elements": [
+   "identify the agency and its authority",
+   "describe the rule or permit at issue",
+   "state enforcement and penalties",
+   "recommend compliance",
+   "state the letter of the law"
+  ],
+  "remedies": [
+   "obtain and renew all required permits and licenses",
+   "assign a compliance officer to track regulations",
+   "cooperate with inspections and correct findings"
+  ]
+ },
+ {
+  "code": "BL:145",
+  "title": "Explain the nature of import/export law",
+  "area": "BL",
+  "ideas": [
+   "import export law",
+   "tariff",
+   "quota",
+   "embargo",
+   "trade sanctions",
+   "export license",
+   "customs duties",
+   "customs declaration"
+  ],
+  "elements": [
+   "identify the trade activity and countries involved",
+   "name the applicable rule such as tariff, license or FCPA",
+   "state the legal and financial consequence",
+   "recommend compliance steps",
+   "identify the global factor involved"
+  ],
+  "remedies": [
+   "hire a customs broker and file the correct paperwork",
+   "obtain required export or import licenses",
+   "adopt an anti-bribery policy and train staff"
+  ]
+ },
+ {
+  "code": "CO:055",
+  "title": "Extract relevant information from written materials",
+  "area": "CO",
+  "ideas": [
+   "written communication",
+   "business writing",
+   "professional email",
+   "business letter",
+   "executive summary",
+   "analytical report",
+   "research report",
+   "persuasive message"
+  ],
+  "elements": [
+   "identify purpose and audience",
+   "organize and format the message",
+   "edit for clarity and tone",
+   "choose the proper channel and visuals"
+  ],
+  "remedies": [
+   "state purpose and ask up front",
+   "organize with a summary and clear headings",
+   "proofread and edit before sending"
+  ]
+ },
+ {
+  "code": "CO:057",
+  "title": "Analyze company resources to ascertain policies and procedures",
+  "area": "CO",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation",
+   "state the letter of the law"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "CO:119",
+  "title": "Follow oral directions",
+  "area": "CO",
+  "ideas": [
+   "verbal communication",
+   "active listening",
+   "nonverbal communication",
+   "body language",
+   "communication style",
+   "oral directions",
+   "clarifying questions",
+   "paraphrasing"
+  ],
+  "elements": [
+   "identify the communication need or breakdown",
+   "apply a listening or speaking technique",
+   "adapt to the audience",
+   "confirm understanding"
+  ],
+  "remedies": [
+   "listen actively and paraphrase to confirm",
+   "adapt tone and vocabulary to the audience",
+   "ask clarifying questions"
+  ]
+ },
+ {
+  "code": "CO:147",
+  "title": "Explain the nature of effective verbal communications",
+  "area": "CO",
+  "ideas": [
+   "verbal communication",
+   "active listening",
+   "nonverbal communication",
+   "body language",
+   "communication style",
+   "oral directions",
+   "clarifying questions",
+   "paraphrasing"
+  ],
+  "elements": [
+   "identify the communication need or breakdown",
+   "apply a listening or speaking technique",
+   "adapt to the audience",
+   "confirm understanding"
+  ],
+  "remedies": [
+   "listen actively and paraphrase to confirm",
+   "adapt tone and vocabulary to the audience",
+   "ask clarifying questions"
+  ]
+ },
+ {
+  "code": "CO:059",
+  "title": "Interpret others' nonverbal cues",
+  "area": "CO",
+  "ideas": [
+   "verbal communication",
+   "active listening",
+   "nonverbal communication",
+   "body language",
+   "communication style",
+   "oral directions",
+   "clarifying questions",
+   "paraphrasing"
+  ],
+  "elements": [
+   "identify the communication need or breakdown",
+   "apply a listening or speaking technique",
+   "adapt to the audience",
+   "confirm understanding"
+  ],
+  "remedies": [
+   "listen actively and paraphrase to confirm",
+   "adapt tone and vocabulary to the audience",
+   "ask clarifying questions"
+  ]
+ },
+ {
+  "code": "CO:083",
+  "title": "Give verbal directions",
+  "area": "CO",
+  "ideas": [
+   "verbal communication",
+   "active listening",
+   "nonverbal communication",
+   "body language",
+   "communication style",
+   "oral directions",
+   "clarifying questions",
+   "paraphrasing"
+  ],
+  "elements": [
+   "identify the communication need or breakdown",
+   "apply a listening or speaking technique",
+   "adapt to the audience",
+   "confirm understanding"
+  ],
+  "remedies": [
+   "listen actively and paraphrase to confirm",
+   "adapt tone and vocabulary to the audience",
+   "ask clarifying questions"
+  ]
+ },
+ {
+  "code": "CO:061",
+  "title": "Defend ideas objectively",
+  "area": "CO",
+  "ideas": [
+   "verbal communication",
+   "active listening",
+   "nonverbal communication",
+   "body language",
+   "communication style",
+   "oral directions",
+   "clarifying questions",
+   "paraphrasing"
+  ],
+  "elements": [
+   "identify the communication need or breakdown",
+   "apply a listening or speaking technique",
+   "adapt to the audience",
+   "confirm understanding",
+   "identify the parties and their interests"
+  ],
+  "remedies": [
+   "listen actively and paraphrase to confirm",
+   "adapt tone and vocabulary to the audience",
+   "ask clarifying questions"
+  ]
+ },
+ {
+  "code": "CO:053",
+  "title": "Participate in group discussions",
+  "area": "CO",
+  "ideas": [
+   "oral presentation",
+   "group discussion",
+   "facilitation",
+   "staff meeting",
+   "meeting agenda",
+   "meeting minutes",
+   "problem-solving group",
+   "note-taking"
+  ],
+  "elements": [
+   "define the purpose and participants",
+   "structure the discussion or presentation",
+   "encourage participation and capture notes",
+   "end with decisions and actions"
+  ],
+  "remedies": [
+   "set an agenda and goal for every meeting",
+   "invite input from all participants",
+   "record minutes and action items"
+  ]
+ },
+ {
+  "code": "CO:025",
+  "title": "Make oral presentations",
+  "area": "CO",
+  "ideas": [
+   "oral presentation",
+   "group discussion",
+   "facilitation",
+   "staff meeting",
+   "meeting agenda",
+   "meeting minutes",
+   "problem-solving group",
+   "note-taking"
+  ],
+  "elements": [
+   "define the purpose and participants",
+   "structure the discussion or presentation",
+   "encourage participation and capture notes",
+   "end with decisions and actions"
+  ],
+  "remedies": [
+   "set an agenda and goal for every meeting",
+   "invite input from all participants",
+   "record minutes and action items"
+  ]
+ },
+ {
+  "code": "CO:086",
+  "title": "Organize information",
+  "area": "CO",
+  "ideas": [
+   "written communication",
+   "business writing",
+   "professional email",
+   "business letter",
+   "executive summary",
+   "analytical report",
+   "research report",
+   "persuasive message"
+  ],
+  "elements": [
+   "identify purpose and audience",
+   "organize and format the message",
+   "edit for clarity and tone",
+   "choose the proper channel and visuals"
+  ],
+  "remedies": [
+   "state purpose and ask up front",
+   "organize with a summary and clear headings",
+   "proofread and edit before sending"
+  ]
+ },
+ {
+  "code": "CO:016",
+  "title": "Explain the nature of effective written communications",
+  "area": "CO",
+  "ideas": [
+   "written communication",
+   "business writing",
+   "professional email",
+   "business letter",
+   "executive summary",
+   "analytical report",
+   "research report",
+   "persuasive message"
+  ],
+  "elements": [
+   "identify purpose and audience",
+   "organize and format the message",
+   "edit for clarity and tone",
+   "choose the proper channel and visuals"
+  ],
+  "remedies": [
+   "state purpose and ask up front",
+   "organize with a summary and clear headings",
+   "proofread and edit before sending"
+  ]
+ },
+ {
+  "code": "CO:089",
+  "title": "Edit and revise written work consistent with professional standards",
+  "area": "CO",
+  "ideas": [
+   "written communication",
+   "business writing",
+   "professional email",
+   "business letter",
+   "executive summary",
+   "analytical report",
+   "research report",
+   "persuasive message"
+  ],
+  "elements": [
+   "identify purpose and audience",
+   "organize and format the message",
+   "edit for clarity and tone",
+   "choose the proper channel and visuals"
+  ],
+  "remedies": [
+   "state purpose and ask up front",
+   "organize with a summary and clear headings",
+   "proofread and edit before sending"
+  ]
+ },
+ {
+  "code": "CO:133",
+  "title": "Write business letters",
+  "area": "CO",
+  "ideas": [
+   "written communication",
+   "business writing",
+   "professional email",
+   "business letter",
+   "executive summary",
+   "analytical report",
+   "research report",
+   "persuasive message"
+  ],
+  "elements": [
+   "identify purpose and audience",
+   "organize and format the message",
+   "edit for clarity and tone",
+   "choose the proper channel and visuals"
+  ],
+  "remedies": [
+   "state purpose and ask up front",
+   "organize with a summary and clear headings",
+   "proofread and edit before sending"
+  ]
+ },
+ {
+  "code": "CO:040",
+  "title": "Write inquiries",
+  "area": "CO",
+  "ideas": [
+   "written communication",
+   "business writing",
+   "professional email",
+   "business letter",
+   "executive summary",
+   "analytical report",
+   "research report",
+   "persuasive message"
+  ],
+  "elements": [
+   "identify purpose and audience",
+   "organize and format the message",
+   "edit for clarity and tone",
+   "choose the proper channel and visuals"
+  ],
+  "remedies": [
+   "state purpose and ask up front",
+   "organize with a summary and clear headings",
+   "proofread and edit before sending"
+  ]
+ },
+ {
+  "code": "CO:091",
+  "title": "Write executive summaries",
+  "area": "CO",
+  "ideas": [
+   "written communication",
+   "business writing",
+   "professional email",
+   "business letter",
+   "executive summary",
+   "analytical report",
+   "research report",
+   "persuasive message"
+  ],
+  "elements": [
+   "identify purpose and audience",
+   "organize and format the message",
+   "edit for clarity and tone",
+   "choose the proper channel and visuals"
+  ],
+  "remedies": [
+   "state purpose and ask up front",
+   "organize with a summary and clear headings",
+   "proofread and edit before sending"
+  ]
+ },
+ {
+  "code": "CO:202",
+  "title": "Explain how digital communications (e.g., email, text messages, chats) exposes business to risk",
+  "area": "CO",
+  "ideas": [
+   "social media policy",
+   "electronic communications policy",
+   "e-discovery",
+   "email retention",
+   "digital footprint",
+   "personal brand",
+   "online reputation",
+   "cyber liability"
+  ],
+  "elements": [
+   "identify the digital channel and risk",
+   "explain legal or reputational exposure",
+   "distinguish business and personal use",
+   "recommend policy and controls",
+   "identify what data and which law applies"
+  ],
+  "remedies": [
+   "adopt a written social media and email policy",
+   "train employees on professional online conduct",
+   "separate business and personal accounts"
+  ]
+ },
+ {
+  "code": "CO:204",
+  "title": "Use data visualization techniques (e.g., infographics, heat-maps, dynamic model outputs)",
+  "area": "CO",
+  "ideas": [
+   "oral presentation",
+   "group discussion",
+   "facilitation",
+   "staff meeting",
+   "meeting agenda",
+   "meeting minutes",
+   "problem-solving group",
+   "note-taking"
+  ],
+  "elements": [
+   "define the purpose and participants",
+   "structure the discussion or presentation",
+   "encourage participation and capture notes",
+   "end with decisions and actions"
+  ],
+  "remedies": [
+   "set an agenda and goal for every meeting",
+   "invite input from all participants",
+   "record minutes and action items"
+  ]
+ },
+ {
+  "code": "CO:206",
+  "title": "Distinguish between using social media for business and personal purposes",
+  "area": "CO",
+  "ideas": [
+   "social media policy",
+   "electronic communications policy",
+   "e-discovery",
+   "email retention",
+   "digital footprint",
+   "personal brand",
+   "online reputation",
+   "cyber liability"
+  ],
+  "elements": [
+   "identify the digital channel and risk",
+   "explain legal or reputational exposure",
+   "distinguish business and personal use",
+   "recommend policy and controls",
+   "identify the goal or professional challenge"
+  ],
+  "remedies": [
+   "adopt a written social media and email policy",
+   "train employees on professional online conduct",
+   "separate business and personal accounts"
+  ]
+ },
+ {
+  "code": "CO:092",
+  "title": "Choose and use appropriate channel for workplace communication",
+  "area": "CO",
+  "ideas": [
+   "oral presentation",
+   "group discussion",
+   "facilitation",
+   "staff meeting",
+   "meeting agenda",
+   "meeting minutes",
+   "problem-solving group",
+   "note-taking"
+  ],
+  "elements": [
+   "define the purpose and participants",
+   "structure the discussion or presentation",
+   "encourage participation and capture notes",
+   "end with decisions and actions"
+  ],
+  "remedies": [
+   "set an agenda and goal for every meeting",
+   "invite input from all participants",
+   "record minutes and action items"
+  ]
+ },
+ {
+  "code": "CO:067",
+  "title": "Participate in problem-solving groups",
+  "area": "CO",
+  "ideas": [
+   "oral presentation",
+   "group discussion",
+   "facilitation",
+   "staff meeting",
+   "meeting agenda",
+   "meeting minutes",
+   "problem-solving group",
+   "note-taking"
+  ],
+  "elements": [
+   "define the purpose and participants",
+   "structure the discussion or presentation",
+   "encourage participation and capture notes",
+   "end with decisions and actions"
+  ],
+  "remedies": [
+   "set an agenda and goal for every meeting",
+   "invite input from all participants",
+   "record minutes and action items"
+  ]
+ },
+ {
+  "code": "CR:004",
+  "title": "Demonstrate a customer service mindset",
+  "area": "CR",
+  "ideas": [
+   "customer service",
+   "customer relations",
+   "customer relationship management",
+   "crm",
+   "customer satisfaction",
+   "customer loyalty",
+   "customer retention",
+   "service orientation"
+  ],
+  "elements": [
+   "identify the customer need or relationship issue",
+   "show a service-minded response",
+   "tie it to loyalty and business results",
+   "recommend a follow-up action"
+  ],
+  "remedies": [
+   "train staff in service skills and empathy",
+   "follow up with customers and collect feedback",
+   "use CRM to track needs and history"
+  ]
+ },
+ {
+  "code": "CR:005",
+  "title": "Reinforce service orientation through communication",
+  "area": "CR",
+  "ideas": [
+   "customer service",
+   "customer relations",
+   "customer relationship management",
+   "crm",
+   "customer satisfaction",
+   "customer loyalty",
+   "customer retention",
+   "service orientation"
+  ],
+  "elements": [
+   "identify the customer need or relationship issue",
+   "show a service-minded response",
+   "tie it to loyalty and business results",
+   "recommend a follow-up action"
+  ],
+  "remedies": [
+   "train staff in service skills and empathy",
+   "follow up with customers and collect feedback",
+   "use CRM to track needs and history"
+  ]
+ },
+ {
+  "code": "CR:019",
+  "title": "Adapt communication to the cultural and social differences among clients",
+  "area": "CR",
+  "ideas": [
+   "globalization",
+   "global trade",
+   "exchange rates",
+   "trade alliances",
+   "cultural differences",
+   "cross-cultural communication",
+   "political environment",
+   "economic development"
+  ],
+  "elements": [
+   "identify the global factor involved",
+   "explain the cultural, political or economic difference",
+   "state the impact on business",
+   "recommend an adaptation",
+   "identify the customer need or relationship issue"
+  ],
+  "remedies": [
+   "research the target country's culture, politics and rules",
+   "partner with local experts and adapt products",
+   "train staff in cross-cultural communication"
+  ]
+ },
+ {
+  "code": "CR:009",
+  "title": "Handle difficult customers",
+  "area": "CR",
+  "ideas": [
+   "customer complaint",
+   "complaint handling",
+   "difficult customer",
+   "service recovery",
+   "de-escalation",
+   "refund policy",
+   "return policy",
+   "escalation procedure"
+  ],
+  "elements": [
+   "acknowledge and listen to the complaint",
+   "find the cause and apply policy",
+   "offer a fair resolution",
+   "follow up and prevent repeats",
+   "identify the personal quality or emotional challenge"
+  ],
+  "remedies": [
+   "listen, apologize and acknowledge the issue",
+   "offer a refund, replacement or credit that fits policy",
+   "escalate to a manager when needed"
+  ]
+ },
+ {
+  "code": "CR:016",
+  "title": "Discuss the nature of customer relationship management",
+  "area": "CR",
+  "ideas": [
+   "customer service",
+   "customer relations",
+   "customer relationship management",
+   "crm",
+   "customer satisfaction",
+   "customer loyalty",
+   "customer retention",
+   "service orientation"
+  ],
+  "elements": [
+   "identify the customer need or relationship issue",
+   "show a service-minded response",
+   "tie it to loyalty and business results",
+   "recommend a follow-up action"
+  ],
+  "remedies": [
+   "train staff in service skills and empathy",
+   "follow up with customers and collect feedback",
+   "use CRM to track needs and history"
+  ]
+ },
+ {
+  "code": "EC:002",
+  "title": "Distinguish between economic goods and services",
+  "area": "EC",
+  "ideas": [
+   "supply and demand",
+   "price elasticity",
+   "equilibrium price",
+   "scarcity",
+   "economic utility",
+   "economic resources",
+   "factors of production",
+   "competition"
+  ],
+  "elements": [
+   "identify the supply, demand or price factor",
+   "explain direction and cause of the effect",
+   "state the impact on the business",
+   "recommend a pricing, production or competitive response",
+   "identify the economic indicator or system"
+  ],
+  "remedies": [
+   "adjust price or output to match demand",
+   "differentiate the product from competitors",
+   "improve productivity through specialization and training"
+  ]
+ },
+ {
+  "code": "EC:001",
+  "title": "Describe the concepts of economics and economic activities",
+  "area": "EC",
+  "ideas": [
+   "supply and demand",
+   "price elasticity",
+   "equilibrium price",
+   "scarcity",
+   "economic utility",
+   "economic resources",
+   "factors of production",
+   "competition"
+  ],
+  "elements": [
+   "identify the supply, demand or price factor",
+   "explain direction and cause of the effect",
+   "state the impact on the business",
+   "recommend a pricing, production or competitive response",
+   "identify the economic indicator or system"
+  ],
+  "remedies": [
+   "adjust price or output to match demand",
+   "differentiate the product from competitors",
+   "improve productivity through specialization and training"
+  ]
+ },
+ {
+  "code": "EC:005",
+  "title": "Explain the principles of supply and demand",
+  "area": "EC",
+  "ideas": [
+   "supply and demand",
+   "price elasticity",
+   "equilibrium price",
+   "scarcity",
+   "economic utility",
+   "economic resources",
+   "factors of production",
+   "competition"
+  ],
+  "elements": [
+   "identify the supply, demand or price factor",
+   "explain direction and cause of the effect",
+   "state the impact on the business",
+   "recommend a pricing, production or competitive response",
+   "identify the economic indicator or system"
+  ],
+  "remedies": [
+   "adjust price or output to match demand",
+   "differentiate the product from competitors",
+   "improve productivity through specialization and training"
+  ]
+ },
+ {
+  "code": "EC:138",
+  "title": "Describe types of business models",
+  "area": "EC",
+  "ideas": [
+   "business environment",
+   "profit",
+   "profit margin",
+   "factors affecting profit",
+   "business risk",
+   "business model",
+   "business activities",
+   "role of business in society"
+  ],
+  "elements": [
+   "describe the business model or activity",
+   "identify factors affecting profit or risk",
+   "describe the external environment",
+   "recommend how to adapt"
+  ],
+  "remedies": [
+   "cut unnecessary costs and raise prices where justified",
+   "adapt products to market and technology changes",
+   "diversify revenue and reduce dependence on one customer or supplier"
+  ]
+ },
+ {
+  "code": "EC:104",
+  "title": "Discuss the global environment in which businesses operate",
+  "area": "EC",
+  "ideas": [
+   "business environment",
+   "profit",
+   "profit margin",
+   "factors affecting profit",
+   "business risk",
+   "business model",
+   "business activities",
+   "role of business in society"
+  ],
+  "elements": [
+   "describe the business model or activity",
+   "identify factors affecting profit or risk",
+   "describe the external environment",
+   "recommend how to adapt"
+  ],
+  "remedies": [
+   "cut unnecessary costs and raise prices where justified",
+   "adapt products to market and technology changes",
+   "diversify revenue and reduce dependence on one customer or supplier"
+  ]
+ },
+ {
+  "code": "EC:107",
+  "title": "Explain how organizations adapt to today's markets",
+  "area": "EC",
+  "ideas": [
+   "business environment",
+   "profit",
+   "profit margin",
+   "factors affecting profit",
+   "business risk",
+   "business model",
+   "business activities",
+   "role of business in society"
+  ],
+  "elements": [
+   "describe the business model or activity",
+   "identify factors affecting profit or risk",
+   "describe the external environment",
+   "recommend how to adapt",
+   "state the reason for the change"
+  ],
+  "remedies": [
+   "cut unnecessary costs and raise prices where justified",
+   "adapt products to market and technology changes",
+   "diversify revenue and reduce dependence on one customer or supplier"
+  ]
+ },
+ {
+  "code": "EC:065",
+  "title": "Identify the impact of small business/entrepreneurship on market economies",
+  "area": "EC",
+  "ideas": [
+   "entrepreneurship",
+   "entrepreneur",
+   "small business",
+   "startup",
+   "business plan",
+   "business opportunity",
+   "risk taking",
+   "owner responsibilities"
+  ],
+  "elements": [
+   "describe the opportunity or venture",
+   "identify owner roles, skills and resources",
+   "weigh risk, funding and legal requirements",
+   "recommend a launch or growth step",
+   "identify the economic indicator or system"
+  ],
+  "remedies": [
+   "write a business plan with market and finance sections",
+   "secure funding and required licenses",
+   "protect the business with the right legal structure and insurance"
+  ]
+ },
+ {
+  "code": "EC:012",
+  "title": "Explain the concept of competition",
+  "area": "EC",
+  "ideas": [
+   "supply and demand",
+   "price elasticity",
+   "equilibrium price",
+   "scarcity",
+   "economic utility",
+   "economic resources",
+   "factors of production",
+   "competition"
+  ],
+  "elements": [
+   "identify the supply, demand or price factor",
+   "explain direction and cause of the effect",
+   "state the impact on the business",
+   "recommend a pricing, production or competitive response",
+   "identify the anticompetitive conduct"
+  ],
+  "remedies": [
+   "adjust price or output to match demand",
+   "differentiate the product from competitors",
+   "improve productivity through specialization and training"
+  ]
+ },
+ {
+  "code": "EC:013",
+  "title": "Explain the concept of productivity",
+  "area": "EC",
+  "ideas": [
+   "supply and demand",
+   "price elasticity",
+   "equilibrium price",
+   "scarcity",
+   "economic utility",
+   "economic resources",
+   "factors of production",
+   "competition"
+  ],
+  "elements": [
+   "identify the supply, demand or price factor",
+   "explain direction and cause of the effect",
+   "state the impact on the business",
+   "recommend a pricing, production or competitive response",
+   "identify the economic indicator or system"
+  ],
+  "remedies": [
+   "adjust price or output to match demand",
+   "differentiate the product from competitors",
+   "improve productivity through specialization and training"
+  ]
+ },
+ {
+  "code": "EC:015",
+  "title": "Explain the concept of organized labor and business",
+  "area": "EC",
+  "ideas": [
+   "gross domestic product",
+   "gdp",
+   "inflation",
+   "deflation",
+   "recession",
+   "business cycle",
+   "unemployment rate",
+   "interest rates"
+  ],
+  "elements": [
+   "identify the economic indicator or system",
+   "explain what it measures and its direction",
+   "state how it affects business and customers",
+   "recommend how the business should adapt",
+   "identify the protected class or right at issue"
+  ],
+  "remedies": [
+   "adjust pricing and budgets as costs and demand change",
+   "reduce debt exposure when rates rise",
+   "diversify products and markets"
+  ]
+ },
+ {
+  "code": "EC:081",
+  "title": "Discuss the measure of consumer spending as an economic indicator",
+  "area": "EC",
+  "ideas": [
+   "supply and demand",
+   "price elasticity",
+   "equilibrium price",
+   "scarcity",
+   "economic utility",
+   "economic resources",
+   "factors of production",
+   "competition"
+  ],
+  "elements": [
+   "identify the supply, demand or price factor",
+   "explain direction and cause of the effect",
+   "state the impact on the business",
+   "recommend a pricing, production or competitive response",
+   "identify the economic indicator or system"
+  ],
+  "remedies": [
+   "adjust price or output to match demand",
+   "differentiate the product from competitors",
+   "improve productivity through specialization and training"
+  ]
+ },
+ {
+  "code": "EC:017",
+  "title": "Explain the concept of Gross Domestic Product (GDP)",
+  "area": "EC",
+  "ideas": [
+   "gross domestic product",
+   "gdp",
+   "inflation",
+   "deflation",
+   "recession",
+   "business cycle",
+   "unemployment rate",
+   "interest rates"
+  ],
+  "elements": [
+   "identify the economic indicator or system",
+   "explain what it measures and its direction",
+   "state how it affects business and customers",
+   "recommend how the business should adapt"
+  ],
+  "remedies": [
+   "adjust pricing and budgets as costs and demand change",
+   "reduce debt exposure when rates rise",
+   "diversify products and markets"
+  ]
+ },
+ {
+  "code": "EC:084",
+  "title": "Explain the economic impact of interest-rate fluctuations",
+  "area": "EC",
+  "ideas": [
+   "supply and demand",
+   "price elasticity",
+   "equilibrium price",
+   "scarcity",
+   "economic utility",
+   "economic resources",
+   "factors of production",
+   "competition"
+  ],
+  "elements": [
+   "identify the supply, demand or price factor",
+   "explain direction and cause of the effect",
+   "state the impact on the business",
+   "recommend a pricing, production or competitive response",
+   "identify the economic indicator or system"
+  ],
+  "remedies": [
+   "adjust price or output to match demand",
+   "differentiate the product from competitors",
+   "improve productivity through specialization and training"
+  ]
+ },
+ {
+  "code": "EC:016",
+  "title": "Explain the nature of global trade",
+  "area": "EC",
+  "ideas": [
+   "import export law",
+   "tariff",
+   "quota",
+   "embargo",
+   "trade sanctions",
+   "export license",
+   "customs duties",
+   "customs declaration"
+  ],
+  "elements": [
+   "identify the trade activity and countries involved",
+   "name the applicable rule such as tariff, license or FCPA",
+   "state the legal and financial consequence",
+   "recommend compliance steps",
+   "identify the global factor involved"
+  ],
+  "remedies": [
+   "hire a customs broker and file the correct paperwork",
+   "obtain required export or import licenses",
+   "adopt an anti-bribery policy and train staff"
+  ]
+ },
+ {
+  "code": "EC:100",
+  "title": "Describe the determinants of exchange rates and their effects on the domestic economy",
+  "area": "EC",
+  "ideas": [
+   "gross domestic product",
+   "gdp",
+   "inflation",
+   "deflation",
+   "recession",
+   "business cycle",
+   "unemployment rate",
+   "interest rates"
+  ],
+  "elements": [
+   "identify the economic indicator or system",
+   "explain what it measures and its direction",
+   "state how it affects business and customers",
+   "recommend how the business should adapt",
+   "identify the global factor involved"
+  ],
+  "remedies": [
+   "adjust pricing and budgets as costs and demand change",
+   "reduce debt exposure when rates rise",
+   "diversify products and markets"
+  ]
+ },
+ {
+  "code": "EC:111",
+  "title": "Describe the impact of electronic communication tools (e.g., internet, video- and computer-conferencing, webcasts, email) on global business activities",
+  "area": "EC",
+  "ideas": [
+   "business environment",
+   "profit",
+   "profit margin",
+   "factors affecting profit",
+   "business risk",
+   "business model",
+   "business activities",
+   "role of business in society"
+  ],
+  "elements": [
+   "describe the business model or activity",
+   "identify factors affecting profit or risk",
+   "describe the external environment",
+   "recommend how to adapt"
+  ],
+  "remedies": [
+   "cut unnecessary costs and raise prices where justified",
+   "adapt products to market and technology changes",
+   "diversify revenue and reduce dependence on one customer or supplier"
+  ]
+ },
+ {
+  "code": "EC:114",
+  "title": "Explain the impact of geography on world trade",
+  "area": "EC",
+  "ideas": [
+   "globalization",
+   "global trade",
+   "exchange rates",
+   "trade alliances",
+   "cultural differences",
+   "cross-cultural communication",
+   "political environment",
+   "economic development"
+  ],
+  "elements": [
+   "identify the global factor involved",
+   "explain the cultural, political or economic difference",
+   "state the impact on business",
+   "recommend an adaptation"
+  ],
+  "remedies": [
+   "research the target country's culture, politics and rules",
+   "partner with local experts and adapt products",
+   "train staff in cross-cultural communication"
+  ]
+ },
+ {
+  "code": "EC:116",
+  "title": "Explain the impact of a country's economic development on world trade",
+  "area": "EC",
+  "ideas": [
+   "globalization",
+   "global trade",
+   "exchange rates",
+   "trade alliances",
+   "cultural differences",
+   "cross-cultural communication",
+   "political environment",
+   "economic development"
+  ],
+  "elements": [
+   "identify the global factor involved",
+   "explain the cultural, political or economic difference",
+   "state the impact on business",
+   "recommend an adaptation"
+  ],
+  "remedies": [
+   "research the target country's culture, politics and rules",
+   "partner with local experts and adapt products",
+   "train staff in cross-cultural communication"
+  ]
+ },
+ {
+  "code": "EI:001",
+  "title": "Describe the nature of emotional intelligence",
+  "area": "EI",
+  "ideas": [
+   "emotional intelligence",
+   "self-awareness",
+   "self-regulation",
+   "self-control",
+   "empathy",
+   "social skills",
+   "self-esteem",
+   "adaptability"
+  ],
+  "elements": [
+   "identify the personal quality or emotional challenge",
+   "show awareness of self and others",
+   "apply a constructive response",
+   "describe the benefit to work relationships"
+  ],
+  "remedies": [
+   "seek and act on feedback",
+   "pause and manage emotions before responding",
+   "challenge personal bias and consider other viewpoints"
+  ]
+ },
+ {
+  "code": "EI:002",
+  "title": "Assess personal strengths and weaknesses",
+  "area": "EI",
+  "ideas": [
+   "emotional intelligence",
+   "self-awareness",
+   "self-regulation",
+   "self-control",
+   "empathy",
+   "social skills",
+   "self-esteem",
+   "adaptability"
+  ],
+  "elements": [
+   "identify the personal quality or emotional challenge",
+   "show awareness of self and others",
+   "apply a constructive response",
+   "describe the benefit to work relationships"
+  ],
+  "remedies": [
+   "seek and act on feedback",
+   "pause and manage emotions before responding",
+   "challenge personal bias and consider other viewpoints"
+  ]
+ },
+ {
+  "code": "EI:018",
+  "title": "Identify desirable personality traits important to business",
+  "area": "EI",
+  "ideas": [
+   "emotional intelligence",
+   "self-awareness",
+   "self-regulation",
+   "self-control",
+   "empathy",
+   "social skills",
+   "self-esteem",
+   "adaptability"
+  ],
+  "elements": [
+   "identify the personal quality or emotional challenge",
+   "show awareness of self and others",
+   "apply a constructive response",
+   "describe the benefit to work relationships"
+  ],
+  "remedies": [
+   "seek and act on feedback",
+   "pause and manage emotions before responding",
+   "challenge personal bias and consider other viewpoints"
+  ]
+ },
+ {
+  "code": "EI:020",
+  "title": "Demonstrate interest and enthusiasm",
+  "area": "EI",
+  "ideas": [
+   "emotional intelligence",
+   "self-awareness",
+   "self-regulation",
+   "self-control",
+   "empathy",
+   "social skills",
+   "self-esteem",
+   "adaptability"
+  ],
+  "elements": [
+   "identify the personal quality or emotional challenge",
+   "show awareness of self and others",
+   "apply a constructive response",
+   "describe the benefit to work relationships"
+  ],
+  "remedies": [
+   "seek and act on feedback",
+   "pause and manage emotions before responding",
+   "challenge personal bias and consider other viewpoints"
+  ]
+ },
+ {
+  "code": "EI:022",
+  "title": "Demonstrate honesty and integrity",
+  "area": "EI",
+  "ideas": [
+   "integrity",
+   "ethical leadership",
+   "honesty",
+   "role modeling",
+   "trustworthiness",
+   "accountability",
+   "transparency",
+   "fairness"
+  ],
+  "elements": [
+   "name the value at stake",
+   "show how a leader or employee should model it",
+   "explain the effect on trust and culture",
+   "recommend a concrete action",
+   "name the ethical issue and the values at stake"
+  ],
+  "remedies": [
+   "admit the mistake openly and correct it",
+   "apply the same rules to every employee",
+   "recognize ethical behavior publicly"
+  ]
+ },
+ {
+  "code": "EI:127",
+  "title": "Demonstrate fairness",
+  "area": "EI",
+  "ideas": [
+   "integrity",
+   "ethical leadership",
+   "honesty",
+   "role modeling",
+   "trustworthiness",
+   "accountability",
+   "transparency",
+   "fairness"
+  ],
+  "elements": [
+   "name the value at stake",
+   "show how a leader or employee should model it",
+   "explain the effect on trust and culture",
+   "recommend a concrete action",
+   "identify the protected class or right at issue"
+  ],
+  "remedies": [
+   "admit the mistake openly and correct it",
+   "apply the same rules to every employee",
+   "recognize ethical behavior publicly"
+  ]
+ },
+ {
+  "code": "EI:004",
+  "title": "Demonstrate ethical work habits",
+  "area": "EI",
+  "ideas": [
+   "business ethics",
+   "code of ethics",
+   "code of conduct",
+   "ethical standards",
+   "ethical culture",
+   "ethics policy",
+   "ethics training",
+   "ethics hotline"
+  ],
+  "elements": [
+   "name the ethical issue and the values at stake",
+   "identify who is affected",
+   "tie the answer to a code, policy or standard",
+   "recommend a response and prevention",
+   "name the value at stake"
+  ],
+  "remedies": [
+   "write and enforce a clear code of conduct",
+   "train all staff on ethics with real scenarios",
+   "set up an anonymous reporting line"
+  ]
+ },
+ {
+  "code": "EI:123",
+  "title": "Describe the nature of ethics",
+  "area": "EI",
+  "ideas": [
+   "business ethics",
+   "code of ethics",
+   "code of conduct",
+   "ethical standards",
+   "ethical culture",
+   "ethics policy",
+   "ethics training",
+   "ethics hotline"
+  ],
+  "elements": [
+   "name the ethical issue and the values at stake",
+   "identify who is affected",
+   "tie the answer to a code, policy or standard",
+   "recommend a response and prevention",
+   "state the dilemma and the competing values"
+  ],
+  "remedies": [
+   "write and enforce a clear code of conduct",
+   "train all staff on ethics with real scenarios",
+   "set up an anonymous reporting line"
+  ]
+ },
+ {
+  "code": "EI:125",
+  "title": "Recognize and respond to ethical dilemmas",
+  "area": "EI",
+  "ideas": [
+   "ethical dilemma",
+   "ethical decision-making",
+   "ethical framework",
+   "utilitarianism",
+   "rights approach",
+   "justice and fairness",
+   "stakeholder analysis",
+   "moral reasoning"
+  ],
+  "elements": [
+   "state the dilemma and the competing values",
+   "identify stakeholders and consequences of each option",
+   "apply an ethical test or principle",
+   "choose and justify a course of action",
+   "identify the misconduct observed"
+  ],
+  "remedies": [
+   "list the options and affected stakeholders before deciding",
+   "check the decision against the code of conduct and law",
+   "consult a supervisor, ethics officer or counsel"
+  ]
+ },
+ {
+  "code": "EI:092",
+  "title": "Develop tolerance for ambiguity",
+  "area": "EI",
+  "ideas": [
+   "emotional intelligence",
+   "self-awareness",
+   "self-regulation",
+   "self-control",
+   "empathy",
+   "social skills",
+   "self-esteem",
+   "adaptability"
+  ],
+  "elements": [
+   "identify the personal quality or emotional challenge",
+   "show awareness of self and others",
+   "apply a constructive response",
+   "describe the benefit to work relationships"
+  ],
+  "remedies": [
+   "seek and act on feedback",
+   "pause and manage emotions before responding",
+   "challenge personal bias and consider other viewpoints"
+  ]
+ },
+ {
+  "code": "EI:025",
+  "title": "Demonstrate self-control",
+  "area": "EI",
+  "ideas": [
+   "emotional intelligence",
+   "self-awareness",
+   "self-regulation",
+   "self-control",
+   "empathy",
+   "social skills",
+   "self-esteem",
+   "adaptability"
+  ],
+  "elements": [
+   "identify the personal quality or emotional challenge",
+   "show awareness of self and others",
+   "apply a constructive response",
+   "describe the benefit to work relationships"
+  ],
+  "remedies": [
+   "seek and act on feedback",
+   "pause and manage emotions before responding",
+   "challenge personal bias and consider other viewpoints"
+  ]
+ },
+ {
+  "code": "EI:026",
+  "title": "Adjust to change",
+  "area": "EI",
+  "ideas": [
+   "emotional intelligence",
+   "self-awareness",
+   "self-regulation",
+   "self-control",
+   "empathy",
+   "social skills",
+   "self-esteem",
+   "adaptability"
+  ],
+  "elements": [
+   "identify the personal quality or emotional challenge",
+   "show awareness of self and others",
+   "apply a constructive response",
+   "describe the benefit to work relationships"
+  ],
+  "remedies": [
+   "seek and act on feedback",
+   "pause and manage emotions before responding",
+   "challenge personal bias and consider other viewpoints"
+  ]
+ },
+ {
+  "code": "EI:030",
+  "title": "Show empathy for others",
+  "area": "EI",
+  "ideas": [
+   "emotional intelligence",
+   "self-awareness",
+   "self-regulation",
+   "self-control",
+   "empathy",
+   "social skills",
+   "self-esteem",
+   "adaptability"
+  ],
+  "elements": [
+   "identify the personal quality or emotional challenge",
+   "show awareness of self and others",
+   "apply a constructive response",
+   "describe the benefit to work relationships"
+  ],
+  "remedies": [
+   "seek and act on feedback",
+   "pause and manage emotions before responding",
+   "challenge personal bias and consider other viewpoints"
+  ]
+ },
+ {
+  "code": "EI:033",
+  "title": "Exhibit cultural sensitivity",
+  "area": "EI",
+  "ideas": [
+   "globalization",
+   "global trade",
+   "exchange rates",
+   "trade alliances",
+   "cultural differences",
+   "cross-cultural communication",
+   "political environment",
+   "economic development"
+  ],
+  "elements": [
+   "identify the global factor involved",
+   "explain the cultural, political or economic difference",
+   "state the impact on business",
+   "recommend an adaptation",
+   "identify the personal quality or emotional challenge"
+  ],
+  "remedies": [
+   "research the target country's culture, politics and rules",
+   "partner with local experts and adapt products",
+   "train staff in cross-cultural communication"
+  ]
+ },
+ {
+  "code": "EI:007",
+  "title": "Explain the nature of effective communications",
+  "area": "EI",
+  "ideas": [
+   "emotional intelligence",
+   "self-awareness",
+   "self-regulation",
+   "self-control",
+   "empathy",
+   "social skills",
+   "self-esteem",
+   "adaptability"
+  ],
+  "elements": [
+   "identify the personal quality or emotional challenge",
+   "show awareness of self and others",
+   "apply a constructive response",
+   "describe the benefit to work relationships"
+  ],
+  "remedies": [
+   "seek and act on feedback",
+   "pause and manage emotions before responding",
+   "challenge personal bias and consider other viewpoints"
+  ]
+ },
+ {
+  "code": "EI:130",
+  "title": "Collaborate with others",
+  "area": "EI",
+  "ideas": [
+   "leadership",
+   "team building",
+   "teamwork",
+   "motivation",
+   "delegation",
+   "coaching",
+   "mentoring",
+   "recognition and rewards"
+  ],
+  "elements": [
+   "identify the team or leadership challenge",
+   "apply a leadership or motivation technique",
+   "explain the effect on performance and morale",
+   "recommend a concrete action"
+  ],
+  "remedies": [
+   "set shared goals and a clear vision",
+   "recognize and reward contributions",
+   "delegate and coach with regular feedback"
+  ]
+ },
+ {
+  "code": "EI:107",
+  "title": "Use social media to solicit new ideas and solutions",
+  "area": "EI",
+  "ideas": [
+   "social media policy",
+   "electronic communications policy",
+   "e-discovery",
+   "email retention",
+   "digital footprint",
+   "personal brand",
+   "online reputation",
+   "cyber liability"
+  ],
+  "elements": [
+   "identify the digital channel and risk",
+   "explain legal or reputational exposure",
+   "distinguish business and personal use",
+   "recommend policy and controls",
+   "state the information need"
+  ],
+  "remedies": [
+   "adopt a written social media and email policy",
+   "train employees on professional online conduct",
+   "separate business and personal accounts"
+  ]
+ },
+ {
+  "code": "EI:012",
+  "title": "Persuade others",
+  "area": "EI",
+  "ideas": [
+   "conflict resolution",
+   "negotiation",
+   "mediation",
+   "win-win",
+   "compromise",
+   "collaboration",
+   "assertiveness",
+   "persuasion"
+  ],
+  "elements": [
+   "identify the parties and their interests",
+   "choose a resolution approach",
+   "communicate and find common ground",
+   "agree and follow up"
+  ],
+  "remedies": [
+   "meet privately and let each side state its interests",
+   "seek a win-win compromise",
+   "bring in a neutral mediator if talks stall"
+  ]
+ },
+ {
+  "code": "EI:008",
+  "title": "Use appropriate assertiveness",
+  "area": "EI",
+  "ideas": [
+   "conflict resolution",
+   "negotiation",
+   "mediation",
+   "win-win",
+   "compromise",
+   "collaboration",
+   "assertiveness",
+   "persuasion"
+  ],
+  "elements": [
+   "identify the parties and their interests",
+   "choose a resolution approach",
+   "communicate and find common ground",
+   "agree and follow up"
+  ],
+  "remedies": [
+   "meet privately and let each side state its interests",
+   "seek a win-win compromise",
+   "bring in a neutral mediator if talks stall"
+  ]
+ },
+ {
+  "code": "EI:109",
+  "title": "Explain the nature of office politics",
+  "area": "EI",
+  "ideas": [
+   "organizational culture",
+   "corporate culture",
+   "office politics",
+   "turf wars",
+   "political relationships",
+   "culture fit",
+   "values and norms",
+   "chain of command"
+  ],
+  "elements": [
+   "describe the culture or political dynamic",
+   "explain its effect on behavior and performance",
+   "identify the problem such as turf wars or favoritism",
+   "recommend a constructive response",
+   "identify the parties and their interests"
+  ],
+  "remedies": [
+   "set shared goals across departments",
+   "communicate openly and transparently",
+   "stay professional and avoid gossip or sides"
+  ]
+ },
+ {
+  "code": "EI:028",
+  "title": "Explain the nature of stress management",
+  "area": "EI",
+  "ideas": [
+   "emotional intelligence",
+   "self-awareness",
+   "self-regulation",
+   "self-control",
+   "empathy",
+   "social skills",
+   "self-esteem",
+   "adaptability"
+  ],
+  "elements": [
+   "identify the personal quality or emotional challenge",
+   "show awareness of self and others",
+   "apply a constructive response",
+   "describe the benefit to work relationships"
+  ],
+  "remedies": [
+   "seek and act on feedback",
+   "pause and manage emotions before responding",
+   "challenge personal bias and consider other viewpoints"
+  ]
+ },
+ {
+  "code": "EI:011",
+  "title": "Use consensus-building skills",
+  "area": "EI",
+  "ideas": [
+   "conflict resolution",
+   "negotiation",
+   "mediation",
+   "win-win",
+   "compromise",
+   "collaboration",
+   "assertiveness",
+   "persuasion"
+  ],
+  "elements": [
+   "identify the parties and their interests",
+   "choose a resolution approach",
+   "communicate and find common ground",
+   "agree and follow up"
+  ],
+  "remedies": [
+   "meet privately and let each side state its interests",
+   "seek a win-win compromise",
+   "bring in a neutral mediator if talks stall"
+  ]
+ },
+ {
+  "code": "EI:009",
+  "title": "Explain the concept of leadership",
+  "area": "EI",
+  "ideas": [
+   "leadership",
+   "team building",
+   "teamwork",
+   "motivation",
+   "delegation",
+   "coaching",
+   "mentoring",
+   "recognition and rewards"
+  ],
+  "elements": [
+   "identify the team or leadership challenge",
+   "apply a leadership or motivation technique",
+   "explain the effect on performance and morale",
+   "recommend a concrete action"
+  ],
+  "remedies": [
+   "set shared goals and a clear vision",
+   "recognize and reward contributions",
+   "delegate and coach with regular feedback"
+  ]
+ },
+ {
+  "code": "EI:132",
+  "title": "Model ethical behavior",
+  "area": "EI",
+  "ideas": [
+   "integrity",
+   "ethical leadership",
+   "honesty",
+   "role modeling",
+   "trustworthiness",
+   "accountability",
+   "transparency",
+   "fairness"
+  ],
+  "elements": [
+   "name the value at stake",
+   "show how a leader or employee should model it",
+   "explain the effect on trust and culture",
+   "recommend a concrete action",
+   "name the ethical issue and the values at stake"
+  ],
+  "remedies": [
+   "admit the mistake openly and correct it",
+   "apply the same rules to every employee",
+   "recognize ethical behavior publicly"
+  ]
+ },
+ {
+  "code": "EI:133",
+  "title": "Inspire others",
+  "area": "EI",
+  "ideas": [
+   "leadership",
+   "team building",
+   "teamwork",
+   "motivation",
+   "delegation",
+   "coaching",
+   "mentoring",
+   "recognition and rewards"
+  ],
+  "elements": [
+   "identify the team or leadership challenge",
+   "apply a leadership or motivation technique",
+   "explain the effect on performance and morale",
+   "recommend a concrete action"
+  ],
+  "remedies": [
+   "set shared goals and a clear vision",
+   "recognize and reward contributions",
+   "delegate and coach with regular feedback"
+  ]
+ },
+ {
+  "code": "EI:027",
+  "title": "Develop an achievement orientation",
+  "area": "EI",
+  "ideas": [
+   "emotional intelligence",
+   "self-awareness",
+   "self-regulation",
+   "self-control",
+   "empathy",
+   "social skills",
+   "self-esteem",
+   "adaptability"
+  ],
+  "elements": [
+   "identify the personal quality or emotional challenge",
+   "show awareness of self and others",
+   "apply a constructive response",
+   "describe the benefit to work relationships"
+  ],
+  "remedies": [
+   "seek and act on feedback",
+   "pause and manage emotions before responding",
+   "challenge personal bias and consider other viewpoints"
+  ]
+ },
+ {
+  "code": "EI:005",
+  "title": "Lead change",
+  "area": "EI",
+  "ideas": [
+   "leadership",
+   "team building",
+   "teamwork",
+   "motivation",
+   "delegation",
+   "coaching",
+   "mentoring",
+   "recognition and rewards"
+  ],
+  "elements": [
+   "identify the team or leadership challenge",
+   "apply a leadership or motivation technique",
+   "explain the effect on performance and morale",
+   "recommend a concrete action"
+  ],
+  "remedies": [
+   "set shared goals and a clear vision",
+   "recognize and reward contributions",
+   "delegate and coach with regular feedback"
+  ]
+ },
+ {
+  "code": "EI:041",
+  "title": "Coach others",
+  "area": "EI",
+  "ideas": [
+   "leadership",
+   "team building",
+   "teamwork",
+   "motivation",
+   "delegation",
+   "coaching",
+   "mentoring",
+   "recognition and rewards"
+  ],
+  "elements": [
+   "identify the team or leadership challenge",
+   "apply a leadership or motivation technique",
+   "explain the effect on performance and morale",
+   "recommend a concrete action"
+  ],
+  "remedies": [
+   "set shared goals and a clear vision",
+   "recognize and reward contributions",
+   "delegate and coach with regular feedback"
+  ]
+ },
+ {
+  "code": "EI:014",
+  "title": "Recognize/Reward others for their efforts and contributions",
+  "area": "EI",
+  "ideas": [
+   "leadership",
+   "team building",
+   "teamwork",
+   "motivation",
+   "delegation",
+   "coaching",
+   "mentoring",
+   "recognition and rewards"
+  ],
+  "elements": [
+   "identify the team or leadership challenge",
+   "apply a leadership or motivation technique",
+   "explain the effect on performance and morale",
+   "recommend a concrete action"
+  ],
+  "remedies": [
+   "set shared goals and a clear vision",
+   "recognize and reward contributions",
+   "delegate and coach with regular feedback"
+  ]
+ },
+ {
+  "code": "EI:037",
+  "title": "Foster positive working relationships",
+  "area": "EI",
+  "ideas": [
+   "leadership",
+   "team building",
+   "teamwork",
+   "motivation",
+   "delegation",
+   "coaching",
+   "mentoring",
+   "recognition and rewards"
+  ],
+  "elements": [
+   "identify the team or leadership challenge",
+   "apply a leadership or motivation technique",
+   "explain the effect on performance and morale",
+   "recommend a concrete action"
+  ],
+  "remedies": [
+   "set shared goals and a clear vision",
+   "recognize and reward contributions",
+   "delegate and coach with regular feedback"
+  ]
+ },
+ {
+  "code": "EI:061",
+  "title": "Maintain collaborative partnerships with colleagues",
+  "area": "EI",
+  "ideas": [
+   "leadership",
+   "team building",
+   "teamwork",
+   "motivation",
+   "delegation",
+   "coaching",
+   "mentoring",
+   "recognition and rewards"
+  ],
+  "elements": [
+   "identify the team or leadership challenge",
+   "apply a leadership or motivation technique",
+   "explain the effect on performance and morale",
+   "recommend a concrete action"
+  ],
+  "remedies": [
+   "set shared goals and a clear vision",
+   "recognize and reward contributions",
+   "delegate and coach with regular feedback"
+  ]
+ },
+ {
+  "code": "EI:064",
+  "title": "Explain the nature of organizational culture",
+  "area": "EI",
+  "ideas": [
+   "organizational culture",
+   "corporate culture",
+   "office politics",
+   "turf wars",
+   "political relationships",
+   "culture fit",
+   "values and norms",
+   "chain of command"
+  ],
+  "elements": [
+   "describe the culture or political dynamic",
+   "explain its effect on behavior and performance",
+   "identify the problem such as turf wars or favoritism",
+   "recommend a constructive response",
+   "name the ethical issue and the values at stake"
+  ],
+  "remedies": [
+   "set shared goals across departments",
+   "communicate openly and transparently",
+   "stay professional and avoid gossip or sides"
+  ]
+ },
+ {
+  "code": "EN:039",
+  "title": "Describe the nature of entrepreneurship",
+  "area": "EN",
+  "ideas": [
+   "entrepreneurship",
+   "entrepreneur",
+   "small business",
+   "startup",
+   "business plan",
+   "business opportunity",
+   "risk taking",
+   "owner responsibilities"
+  ],
+  "elements": [
+   "describe the opportunity or venture",
+   "identify owner roles, skills and resources",
+   "weigh risk, funding and legal requirements",
+   "recommend a launch or growth step"
+  ],
+  "remedies": [
+   "write a business plan with market and finance sections",
+   "secure funding and required licenses",
+   "protect the business with the right legal structure and insurance"
+  ]
+ },
+ {
+  "code": "EN:044",
+  "title": "Describe the use of business ethics in entrepreneurship",
+  "area": "EN",
+  "ideas": [
+   "business ethics",
+   "code of ethics",
+   "code of conduct",
+   "ethical standards",
+   "ethical culture",
+   "ethics policy",
+   "ethics training",
+   "ethics hotline"
+  ],
+  "elements": [
+   "name the ethical issue and the values at stake",
+   "identify who is affected",
+   "tie the answer to a code, policy or standard",
+   "recommend a response and prevention",
+   "describe the opportunity or venture"
+  ],
+  "remedies": [
+   "write and enforce a clear code of conduct",
+   "train all staff on ethics with real scenarios",
+   "set up an anonymous reporting line"
+  ]
+ },
+ {
+  "code": "FI:058",
+  "title": "Explain forms of financial exchange (cash, credit, debit, electronic funds transfer, etc.)",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:060",
+  "title": "Describe functions of money (medium of exchange, unit of measure, store of value)",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:062",
+  "title": "Explain the time value of money",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:063",
+  "title": "Explain legal responsibilities associated with consumer financial products and services",
+  "area": "FI",
+  "ideas": [
+   "consumer protection",
+   "federal trade commission",
+   "ftc act",
+   "unfair or deceptive acts or practices",
+   "deceptive advertising",
+   "truth in advertising",
+   "truth in lending act",
+   "fair credit reporting act"
+  ],
+  "elements": [
+   "identify the unfair or deceptive practice",
+   "name the governing law or agency",
+   "state the consumer harm",
+   "state penalties and corrective action",
+   "state the goal or decision"
+  ],
+  "remedies": [
+   "correct or pull misleading ads",
+   "disclose all fees and terms clearly",
+   "refund affected customers"
+  ]
+ },
+ {
+  "code": "FI:065",
+  "title": "Set financial goals",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:562",
+  "title": "Determine personal net worth",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:068",
+  "title": "Interpret a pay stub",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:069",
+  "title": "Maintain financial records",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:567",
+  "title": "Explain the nature of charitable giving",
+  "area": "FI",
+  "ideas": [
+   "corporate social responsibility",
+   "csr",
+   "triple bottom line",
+   "stakeholder theory",
+   "shareholder theory",
+   "sustainability",
+   "philanthropy",
+   "community involvement"
+  ],
+  "elements": [
+   "identify the stakeholders affected",
+   "weigh profit against social and environmental impact",
+   "describe the long-term benefit or risk",
+   "recommend a CSR action",
+   "state the goal or decision"
+  ],
+  "remedies": [
+   "adopt a CSR program tied to company values and community needs",
+   "source from ethical, sustainable suppliers",
+   "measure and publicly report social and environmental impact"
+  ]
+ },
+ {
+  "code": "FI:782",
+  "title": "Calculate the cost of credit",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:072",
+  "title": "Validate credit history",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:073",
+  "title": "Protect against identity theft",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action",
+   "identify what data and which law applies"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:625",
+  "title": "Apply for a consumer loan",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:074",
+  "title": "Prepare personal income tax forms",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:569",
+  "title": "Discuss the nature of retirement planning",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:075",
+  "title": "Describe types of financial-services providers",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:077",
+  "title": "Explain types of investments",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:571",
+  "title": "Determine insurance needs",
+  "area": "FI",
+  "ideas": [
+   "risk management",
+   "risk assessment",
+   "risk identification",
+   "risk mitigation",
+   "risk avoidance",
+   "risk transfer",
+   "risk retention",
+   "risk acceptance"
+  ],
+  "elements": [
+   "identify the risks",
+   "assess likelihood and impact",
+   "choose a response: avoid, reduce, transfer or accept",
+   "monitor and plan for contingencies",
+   "state the goal or decision"
+  ],
+  "remedies": [
+   "identify and rank risks by likelihood and impact",
+   "reduce risk with controls, training and safeguards",
+   "transfer remaining risk with insurance or contracts"
+  ]
+ },
+ {
+  "code": "FI:085",
+  "title": "Explain the concept of accounting",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:352",
+  "title": "Explain the use of technology in accounting",
+  "area": "FI",
+  "ideas": [
+   "accounting",
+   "balance sheet",
+   "income statement",
+   "cash flow statement",
+   "assets and liabilities",
+   "owner's equity",
+   "revenue and expenses",
+   "net income"
+  ],
+  "elements": [
+   "identify the financial statement or figure",
+   "interpret what the numbers show",
+   "relate it to business health or ethics",
+   "recommend a financial action",
+   "state the information need"
+  ],
+  "remedies": [
+   "keep accurate, timely financial records",
+   "use independent audits and internal controls",
+   "improve cash flow by collecting receivables and managing costs"
+  ]
+ },
+ {
+  "code": "FI:093",
+  "title": "Explain the nature of balance sheets",
+  "area": "FI",
+  "ideas": [
+   "personal budget",
+   "net worth",
+   "credit score",
+   "credit history",
+   "cost of credit",
+   "annual percentage rate",
+   "debt control",
+   "saving and investing"
+  ],
+  "elements": [
+   "state the goal or decision",
+   "evaluate cost, interest or risk",
+   "compare options",
+   "recommend a responsible action"
+  ],
+  "remedies": [
+   "build and track a budget",
+   "pay down high-interest debt first",
+   "save and invest consistently"
+  ]
+ },
+ {
+  "code": "FI:354",
+  "title": "Explain the role of finance in business",
+  "area": "FI",
+  "ideas": [
+   "business finance",
+   "budget",
+   "budget variance",
+   "forecasting",
+   "capital",
+   "financing options",
+   "debt versus equity",
+   "return on investment"
+  ],
+  "elements": [
+   "identify the financial decision or shortfall",
+   "estimate costs, benefits and funding",
+   "weigh risk and return",
+   "recommend a financial plan",
+   "identify the financial statement or figure"
+  ],
+  "remedies": [
+   "build a budget with a contingency and track variances",
+   "weigh cost against expected return before spending",
+   "choose financing that fits cash flow"
+  ]
+ },
+ {
+  "code": "FI:106",
+  "title": "Describe the nature of budgets",
+  "area": "FI",
+  "ideas": [
+   "business finance",
+   "budget",
+   "budget variance",
+   "forecasting",
+   "capital",
+   "financing options",
+   "debt versus equity",
+   "return on investment"
+  ],
+  "elements": [
+   "identify the financial decision or shortfall",
+   "estimate costs, benefits and funding",
+   "weigh risk and return",
+   "recommend a financial plan",
+   "identify the financial statement or figure"
+  ],
+  "remedies": [
+   "build a budget with a contingency and track variances",
+   "weigh cost against expected return before spending",
+   "choose financing that fits cash flow"
+  ]
+ },
+ {
+  "code": "MK:001",
+  "title": "Explain marketing and its importance in a global economy",
+  "area": "MK",
+  "ideas": [
+   "marketing",
+   "marketing mix",
+   "four ps",
+   "product price place promotion",
+   "buying behavior",
+   "consumer behavior",
+   "target market",
+   "market segmentation"
+  ],
+  "elements": [
+   "identify the target market and buying motive",
+   "apply the marketing mix",
+   "link employee or company action to results",
+   "recommend a marketing action"
+  ],
+  "remedies": [
+   "research the target market and its buying motives",
+   "adjust the marketing mix to fit customers",
+   "train employees to support the desired customer experience"
+  ]
+ },
+ {
+  "code": "MK:015",
+  "title": "Discuss actions employees can take to achieve the company's desired results",
+  "area": "MK",
+  "ideas": [
+   "marketing",
+   "marketing mix",
+   "four ps",
+   "product price place promotion",
+   "buying behavior",
+   "consumer behavior",
+   "target market",
+   "market segmentation"
+  ],
+  "elements": [
+   "identify the target market and buying motive",
+   "apply the marketing mix",
+   "link employee or company action to results",
+   "recommend a marketing action",
+   "state the brand promise"
+  ],
+  "remedies": [
+   "research the target market and its buying motives",
+   "adjust the marketing mix to fit customers",
+   "train employees to support the desired customer experience"
+  ]
+ },
+ {
+  "code": "NF:078",
+  "title": "Obtain needed information efficiently",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:278",
+  "title": "Draw conclusions based on information analysis",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:081",
+  "title": "Store information for future use",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation",
+   "identify what data and which law applies"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:003",
+  "title": "Identify ways that technology impacts business",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:084",
+  "title": "Discuss principles of computer systems",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:086",
+  "title": "Describe the scope of the internet",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:005",
+  "title": "Demonstrate personal information management/productivity applications",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:007",
+  "title": "Demonstrate basic word processing skills",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:009",
+  "title": "Demonstrate basic database applications",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:088",
+  "title": "Use an integrated business software application package",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:042",
+  "title": "Create and post basic web page",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:001",
+  "title": "Describe the nature of business records",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation",
+   "identify what data and which law applies"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:013",
+  "title": "Describe current business trends",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:015",
+  "title": "Conduct an environmental scan to obtain business information",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:216",
+  "title": "Translate research findings into actionable business recommendations",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:140",
+  "title": "Explain the nature of tools that can be used to access information in the database system",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:148",
+  "title": "Discuss the nature of data mining",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "NF:151",
+  "title": "Demonstrate basic data mining techniques",
+  "area": "NF",
+  "ideas": [
+   "information management",
+   "data analysis",
+   "data mining",
+   "database",
+   "information systems",
+   "business intelligence",
+   "statistics",
+   "environmental scan"
+  ],
+  "elements": [
+   "state the information need",
+   "gather and evaluate the data or source",
+   "analyze and draw conclusions",
+   "turn findings into a recommendation"
+  ],
+  "remedies": [
+   "verify the source and quality of information",
+   "analyze data with the right tools and state limits",
+   "translate findings into specific recommendations"
+  ]
+ },
+ {
+  "code": "OP:189",
+  "title": "Explain the nature of operations",
+  "area": "OP",
+  "ideas": [
+   "operations management",
+   "business process",
+   "process improvement",
+   "supply chain management",
+   "supply chain collaboration",
+   "logistics",
+   "production",
+   "workflow"
+  ],
+  "elements": [
+   "map the process or supply chain step involved",
+   "identify the bottleneck, cost or disruption",
+   "state the effect on cost, quality or delivery",
+   "recommend an operational fix"
+  ],
+  "remedies": [
+   "map and streamline the process to remove waste",
+   "add backup suppliers and safety stock",
+   "coordinate departments and share information with partners"
+  ]
+ },
+ {
+  "code": "OP:191",
+  "title": "Describe the use of technology in operations",
+  "area": "OP",
+  "ideas": [
+   "operations management",
+   "business process",
+   "process improvement",
+   "supply chain management",
+   "supply chain collaboration",
+   "logistics",
+   "production",
+   "workflow"
+  ],
+  "elements": [
+   "map the process or supply chain step involved",
+   "identify the bottleneck, cost or disruption",
+   "state the effect on cost, quality or delivery",
+   "recommend an operational fix",
+   "state the information need"
+  ],
+  "remedies": [
+   "map and streamline the process to remove waste",
+   "add backup suppliers and safety stock",
+   "coordinate departments and share information with partners"
+  ]
+ },
+ {
+  "code": "OP:005",
+  "title": "Report noncompliance with business health and safety regulations",
+  "area": "OP",
+  "ideas": [
+   "osha",
+   "occupational safety and health administration",
+   "workplace safety",
+   "hazard communication",
+   "safety data sheet",
+   "personal protective equipment",
+   "workers compensation",
+   "safety inspection"
+  ],
+  "elements": [
+   "identify the hazard or regulation",
+   "state employer duties and employee rights",
+   "state penalties and liability",
+   "describe prevention, reporting and response",
+   "identify the misconduct observed"
+  ],
+  "remedies": [
+   "fix the hazard and provide protective equipment",
+   "train employees on safety procedures and equipment",
+   "report and document accidents promptly"
+  ]
+ },
+ {
+  "code": "OP:007",
+  "title": "Follow safety precautions",
+  "area": "OP",
+  "ideas": [
+   "osha",
+   "occupational safety and health administration",
+   "workplace safety",
+   "hazard communication",
+   "safety data sheet",
+   "personal protective equipment",
+   "workers compensation",
+   "safety inspection"
+  ],
+  "elements": [
+   "identify the hazard or regulation",
+   "state employer duties and employee rights",
+   "state penalties and liability",
+   "describe prevention, reporting and response"
+  ],
+  "remedies": [
+   "fix the hazard and provide protective equipment",
+   "train employees on safety procedures and equipment",
+   "report and document accidents promptly"
+  ]
+ },
+ {
+  "code": "OP:009",
+  "title": "Explain procedures for handling accidents",
+  "area": "OP",
+  "ideas": [
+   "osha",
+   "occupational safety and health administration",
+   "workplace safety",
+   "hazard communication",
+   "safety data sheet",
+   "personal protective equipment",
+   "workers compensation",
+   "safety inspection"
+  ],
+  "elements": [
+   "identify the hazard or regulation",
+   "state employer duties and employee rights",
+   "state penalties and liability",
+   "describe prevention, reporting and response",
+   "identify the risks"
+  ],
+  "remedies": [
+   "fix the hazard and provide protective equipment",
+   "train employees on safety procedures and equipment",
+   "report and document accidents promptly"
+  ]
+ },
+ {
+  "code": "OP:013",
+  "title": "Explain routine security precautions",
+  "area": "OP",
+  "ideas": [
+   "security procedures",
+   "physical security",
+   "access control",
+   "company property",
+   "asset protection",
+   "intangible assets",
+   "equipment use policy",
+   "digital asset protection"
+  ],
+  "elements": [
+   "identify the asset or information to protect",
+   "identify the threat or lapse",
+   "cite the security policy or procedure",
+   "recommend and enforce controls"
+  ],
+  "remedies": [
+   "restrict physical and digital access to those who need it",
+   "follow and enforce written security procedures",
+   "train employees to spot and report threats"
+  ]
+ },
+ {
+  "code": "OP:153",
+  "title": "Protect company information and intangibles",
+  "area": "OP",
+  "ideas": [
+   "security procedures",
+   "physical security",
+   "access control",
+   "company property",
+   "asset protection",
+   "intangible assets",
+   "equipment use policy",
+   "digital asset protection"
+  ],
+  "elements": [
+   "identify the asset or information to protect",
+   "identify the threat or lapse",
+   "cite the security policy or procedure",
+   "recommend and enforce controls",
+   "identify what information is confidential"
+  ],
+  "remedies": [
+   "restrict physical and digital access to those who need it",
+   "follow and enforce written security procedures",
+   "train employees to spot and report threats"
+  ]
+ },
+ {
+  "code": "OP:064",
+  "title": "Maintain data security",
+  "area": "OP",
+  "ideas": [
+   "data privacy",
+   "data breach",
+   "personally identifiable information",
+   "gdpr",
+   "ccpa",
+   "hipaa",
+   "coppa",
+   "privacy policy"
+  ],
+  "elements": [
+   "identify what data and which law applies",
+   "describe the risk or breach",
+   "state notification and legal duties",
+   "recommend safeguards",
+   "identify the asset or information to protect"
+  ],
+  "remedies": [
+   "notify affected customers and regulators as the law requires",
+   "encrypt data and restrict access to those who need it",
+   "publish a clear privacy policy and get consent"
+  ]
+ },
+ {
+  "code": "OP:675",
+  "title": "Describe the role of ethics in project management",
+  "area": "OP",
+  "ideas": [
+   "business ethics",
+   "code of ethics",
+   "code of conduct",
+   "ethical standards",
+   "ethical culture",
+   "ethics policy",
+   "ethics training",
+   "ethics hotline"
+  ],
+  "elements": [
+   "name the ethical issue and the values at stake",
+   "identify who is affected",
+   "tie the answer to a code, policy or standard",
+   "recommend a response and prevention",
+   "define scope, goals and deliverables"
+  ],
+  "remedies": [
+   "write and enforce a clear code of conduct",
+   "train all staff on ethics with real scenarios",
+   "set up an anonymous reporting line"
+  ]
+ },
+ {
+  "code": "OP:520",
+  "title": "Monitor projects and take corrective actions",
+  "area": "OP",
+  "ideas": [
+   "project management",
+   "project plan",
+   "project charter",
+   "scope",
+   "work breakdown structure",
+   "wbs",
+   "project schedule",
+   "gantt chart"
+  ],
+  "elements": [
+   "define scope, goals and deliverables",
+   "plan tasks, schedule, resources and budget",
+   "execute, monitor and communicate progress",
+   "close out and evaluate results"
+  ],
+  "remedies": [
+   "write a clear scope and break work into tasks and milestones",
+   "assign owners, resources and deadlines",
+   "track progress and fix slippage quickly"
+  ]
+ },
+ {
+  "code": "OP:003",
+  "title": "Identify resources needed for project",
+  "area": "OP",
+  "ideas": [
+   "project management",
+   "project plan",
+   "project charter",
+   "scope",
+   "work breakdown structure",
+   "wbs",
+   "project schedule",
+   "gantt chart"
+  ],
+  "elements": [
+   "define scope, goals and deliverables",
+   "plan tasks, schedule, resources and budget",
+   "execute, monitor and communicate progress",
+   "close out and evaluate results"
+  ],
+  "remedies": [
+   "write a clear scope and break work into tasks and milestones",
+   "assign owners, resources and deadlines",
+   "track progress and fix slippage quickly"
+  ]
+ },
+ {
+  "code": "OP:002",
+  "title": "Apply project-management tools to monitor and communicate project progress",
+  "area": "OP",
+  "ideas": [
+   "project management",
+   "project plan",
+   "project charter",
+   "scope",
+   "work breakdown structure",
+   "wbs",
+   "project schedule",
+   "gantt chart"
+  ],
+  "elements": [
+   "define scope, goals and deliverables",
+   "plan tasks, schedule, resources and budget",
+   "execute, monitor and communicate progress",
+   "close out and evaluate results"
+  ],
+  "remedies": [
+   "write a clear scope and break work into tasks and milestones",
+   "assign owners, resources and deadlines",
+   "track progress and fix slippage quickly"
+  ]
+ },
+ {
+  "code": "OP:015",
+  "title": "Explain the nature and scope of purchasing",
+  "area": "OP",
+  "ideas": [
+   "purchasing",
+   "procurement",
+   "vendor selection",
+   "vendor evaluation",
+   "bid process",
+   "request for proposal",
+   "purchase order",
+   "reorder"
+  ],
+  "elements": [
+   "identify what must be purchased and the need",
+   "compare vendors on price, quality and reliability",
+   "negotiate terms and document the order",
+   "evaluate supplier performance"
+  ],
+  "remedies": [
+   "solicit competitive bids and check vendor references",
+   "negotiate price, delivery and quality terms in writing",
+   "track supplier performance with a scorecard"
+  ]
+ },
+ {
+  "code": "OP:031",
+  "title": "Maintain inventory of supplies",
+  "area": "OP",
+  "ideas": [
+   "purchasing",
+   "procurement",
+   "vendor selection",
+   "vendor evaluation",
+   "bid process",
+   "request for proposal",
+   "purchase order",
+   "reorder"
+  ],
+  "elements": [
+   "identify what must be purchased and the need",
+   "compare vendors on price, quality and reliability",
+   "negotiate terms and document the order",
+   "evaluate supplier performance"
+  ],
+  "remedies": [
+   "solicit competitive bids and check vendor references",
+   "negotiate price, delivery and quality terms in writing",
+   "track supplier performance with a scorecard"
+  ]
+ },
+ {
+  "code": "OP:247",
+  "title": "Explain the impact of the purchasing process on productivity",
+  "area": "OP",
+  "ideas": [
+   "purchasing",
+   "procurement",
+   "vendor selection",
+   "vendor evaluation",
+   "bid process",
+   "request for proposal",
+   "purchase order",
+   "reorder"
+  ],
+  "elements": [
+   "identify what must be purchased and the need",
+   "compare vendors on price, quality and reliability",
+   "negotiate terms and document the order",
+   "evaluate supplier performance"
+  ],
+  "remedies": [
+   "solicit competitive bids and check vendor references",
+   "negotiate price, delivery and quality terms in writing",
+   "track supplier performance with a scorecard"
+  ]
+ },
+ {
+  "code": "OP:162",
+  "title": "Evaluate vendor performance",
+  "area": "OP",
+  "ideas": [
+   "purchasing",
+   "procurement",
+   "vendor selection",
+   "vendor evaluation",
+   "bid process",
+   "request for proposal",
+   "purchase order",
+   "reorder"
+  ],
+  "elements": [
+   "identify what must be purchased and the need",
+   "compare vendors on price, quality and reliability",
+   "negotiate terms and document the order",
+   "evaluate supplier performance"
+  ],
+  "remedies": [
+   "solicit competitive bids and check vendor references",
+   "negotiate price, delivery and quality terms in writing",
+   "track supplier performance with a scorecard"
+  ]
+ },
+ {
+  "code": "OP:164",
+  "title": "Utilize quality control methods at work",
+  "area": "OP",
+  "ideas": [
+   "quality management",
+   "quality control",
+   "quality assurance",
+   "total quality management",
+   "continuous improvement",
+   "six sigma",
+   "itil",
+   "cmmi"
+  ],
+  "elements": [
+   "define the quality standard or problem",
+   "measure defects or customer impact",
+   "find the root cause",
+   "recommend a continuous-improvement action"
+  ],
+  "remedies": [
+   "set measurable quality standards and inspect against them",
+   "find and fix the root cause",
+   "train employees and build a quality culture"
+  ]
+ },
+ {
+  "code": "OP:652",
+  "title": "Resolve problems with suppliers' quality issues",
+  "area": "OP",
+  "ideas": [
+   "quality management",
+   "quality control",
+   "quality assurance",
+   "total quality management",
+   "continuous improvement",
+   "six sigma",
+   "itil",
+   "cmmi"
+  ],
+  "elements": [
+   "define the quality standard or problem",
+   "measure defects or customer impact",
+   "find the root cause",
+   "recommend a continuous-improvement action",
+   "identify what must be purchased and the need"
+  ],
+  "remedies": [
+   "set measurable quality standards and inspect against them",
+   "find and fix the root cause",
+   "train employees and build a quality culture"
+  ]
+ },
+ {
+  "code": "OP:025",
+  "title": "Explain employee's role in expense control",
+  "area": "OP",
+  "ideas": [
+   "business finance",
+   "budget",
+   "budget variance",
+   "forecasting",
+   "capital",
+   "financing options",
+   "debt versus equity",
+   "return on investment"
+  ],
+  "elements": [
+   "identify the financial decision or shortfall",
+   "estimate costs, benefits and funding",
+   "weigh risk and return",
+   "recommend a financial plan",
+   "map the process or supply chain step involved"
+  ],
+  "remedies": [
+   "build a budget with a contingency and track variances",
+   "weigh cost against expected return before spending",
+   "choose financing that fits cash flow"
+  ]
+ },
+ {
+  "code": "OP:230",
+  "title": "Coordinate work with that of team members",
+  "area": "OP",
+  "ideas": [
+   "operations management",
+   "business process",
+   "process improvement",
+   "supply chain management",
+   "supply chain collaboration",
+   "logistics",
+   "production",
+   "workflow"
+  ],
+  "elements": [
+   "map the process or supply chain step involved",
+   "identify the bottleneck, cost or disruption",
+   "state the effect on cost, quality or delivery",
+   "recommend an operational fix"
+  ],
+  "remedies": [
+   "map and streamline the process to remove waste",
+   "add backup suppliers and safety stock",
+   "coordinate departments and share information with partners"
+  ]
+ },
+ {
+  "code": "OP:354",
+  "title": "Monitor and ensure completion of delegated tasks",
+  "area": "OP",
+  "ideas": [
+   "operations management",
+   "business process",
+   "process improvement",
+   "supply chain management",
+   "supply chain collaboration",
+   "logistics",
+   "production",
+   "workflow"
+  ],
+  "elements": [
+   "map the process or supply chain step involved",
+   "identify the bottleneck, cost or disruption",
+   "state the effect on cost, quality or delivery",
+   "recommend an operational fix"
+  ],
+  "remedies": [
+   "map and streamline the process to remove waste",
+   "add backup suppliers and safety stock",
+   "coordinate departments and share information with partners"
+  ]
+ },
+ {
+  "code": "OP:442",
+  "title": "Comply with policies and procedures for use of property and equipment",
+  "area": "OP",
+  "ideas": [
+   "security procedures",
+   "physical security",
+   "access control",
+   "company property",
+   "asset protection",
+   "intangible assets",
+   "equipment use policy",
+   "digital asset protection"
+  ],
+  "elements": [
+   "identify the asset or information to protect",
+   "identify the threat or lapse",
+   "cite the security policy or procedure",
+   "recommend and enforce controls",
+   "map the process or supply chain step involved"
+  ],
+  "remedies": [
+   "restrict physical and digital access to those who need it",
+   "follow and enforce written security procedures",
+   "train employees to spot and report threats"
+  ]
+ },
+ {
+  "code": "OP:444",
+  "title": "Explain the benefits of supply chain collaboration",
+  "area": "OP",
+  "ideas": [
+   "operations management",
+   "business process",
+   "process improvement",
+   "supply chain management",
+   "supply chain collaboration",
+   "logistics",
+   "production",
+   "workflow"
+  ],
+  "elements": [
+   "map the process or supply chain step involved",
+   "identify the bottleneck, cost or disruption",
+   "state the effect on cost, quality or delivery",
+   "recommend an operational fix"
+  ],
+  "remedies": [
+   "map and streamline the process to remove waste",
+   "add backup suppliers and safety stock",
+   "coordinate departments and share information with partners"
+  ]
+ },
+ {
+  "code": "PD:009",
+  "title": "Demonstrate systematic behavior",
+  "area": "PD",
+  "ideas": [
+   "professional development",
+   "career planning",
+   "career pathway",
+   "job search",
+   "resume",
+   "cover letter",
+   "job interview",
+   "follow-up letter"
+  ],
+  "elements": [
+   "identify the goal or professional challenge",
+   "apply a skill such as planning, decision-making or time management",
+   "connect to employer or organizational expectations",
+   "recommend a concrete step"
+  ],
+  "remedies": [
+   "set specific goals and a timeline",
+   "prioritize tasks and manage time deliberately",
+   "seek training, mentors and networking"
+  ]
+ },
+ {
+  "code": "PD:179",
+  "title": "Balance personal and professional responsibilities",
+  "area": "PD",
+  "ideas": [
+   "professional development",
+   "career planning",
+   "career pathway",
+   "job search",
+   "resume",
+   "cover letter",
+   "job interview",
+   "follow-up letter"
+  ],
+  "elements": [
+   "identify the goal or professional challenge",
+   "apply a skill such as planning, decision-making or time management",
+   "connect to employer or organizational expectations",
+   "recommend a concrete step"
+  ],
+  "remedies": [
+   "set specific goals and a timeline",
+   "prioritize tasks and manage time deliberately",
+   "seek training, mentors and networking"
+  ]
+ },
+ {
+  "code": "PD:251",
+  "title": "Follow rules of conduct",
+  "area": "PD",
+  "ideas": [
+   "business ethics",
+   "code of ethics",
+   "code of conduct",
+   "ethical standards",
+   "ethical culture",
+   "ethics policy",
+   "ethics training",
+   "ethics hotline"
+  ],
+  "elements": [
+   "name the ethical issue and the values at stake",
+   "identify who is affected",
+   "tie the answer to a code, policy or standard",
+   "recommend a response and prevention",
+   "identify the goal or professional challenge"
+  ],
+  "remedies": [
+   "write and enforce a clear code of conduct",
+   "train all staff on ethics with real scenarios",
+   "set up an anonymous reporting line"
+  ]
+ },
+ {
+  "code": "PD:254",
+  "title": "Determine the nature of organizational goals",
+  "area": "PD",
+  "ideas": [
+   "management",
+   "managerial planning",
+   "organizing",
+   "staffing",
+   "directing",
+   "managerial control",
+   "management functions",
+   "strategic planning"
+  ],
+  "elements": [
+   "state the goal or objective",
+   "plan and organize resources and roles",
+   "direct and staff people to execute",
+   "control by measuring results and correcting",
+   "identify the goal or professional challenge"
+  ],
+  "remedies": [
+   "set clear measurable goals and a written plan",
+   "assign roles, resources and deadlines",
+   "track results against standards with regular reviews"
+  ]
+ },
+ {
+  "code": "PD:126",
+  "title": "Explain the need for innovation skills",
+  "area": "PD",
+  "ideas": [
+   "change management",
+   "change management lifecycle",
+   "organizational change",
+   "resistance to change",
+   "innovation",
+   "organizational learning",
+   "stakeholder buy-in",
+   "change agent"
+  ],
+  "elements": [
+   "state the reason for the change",
+   "identify who is affected and likely resistance",
+   "plan communication, training and rollout",
+   "measure adoption and reinforce",
+   "identify the goal or professional challenge"
+  ],
+  "remedies": [
+   "explain the reason and vision for change early",
+   "involve affected employees and address concerns",
+   "pilot, train and roll out in phases"
+  ]
+ },
+ {
+  "code": "PD:077",
+  "title": "Demonstrate problem-solving skills",
+  "area": "PD",
+  "ideas": [
+   "professional development",
+   "career planning",
+   "career pathway",
+   "job search",
+   "resume",
+   "cover letter",
+   "job interview",
+   "follow-up letter"
+  ],
+  "elements": [
+   "identify the goal or professional challenge",
+   "apply a skill such as planning, decision-making or time management",
+   "connect to employer or organizational expectations",
+   "recommend a concrete step"
+  ],
+  "remedies": [
+   "set specific goals and a timeline",
+   "prioritize tasks and manage time deliberately",
+   "seek training, mentors and networking"
+  ]
+ },
+ {
+  "code": "PD:019",
+  "title": "Use time-management skills",
+  "area": "PD",
+  "ideas": [
+   "professional development",
+   "career planning",
+   "career pathway",
+   "job search",
+   "resume",
+   "cover letter",
+   "job interview",
+   "follow-up letter"
+  ],
+  "elements": [
+   "identify the goal or professional challenge",
+   "apply a skill such as planning, decision-making or time management",
+   "connect to employer or organizational expectations",
+   "recommend a concrete step"
+  ],
+  "remedies": [
+   "set specific goals and a timeline",
+   "prioritize tasks and manage time deliberately",
+   "seek training, mentors and networking"
+  ]
+ },
+ {
+  "code": "PD:020",
+  "title": "Analyze employer expectations in the business environment",
+  "area": "PD",
+  "ideas": [
+   "professional development",
+   "career planning",
+   "career pathway",
+   "job search",
+   "resume",
+   "cover letter",
+   "job interview",
+   "follow-up letter"
+  ],
+  "elements": [
+   "identify the goal or professional challenge",
+   "apply a skill such as planning, decision-making or time management",
+   "connect to employer or organizational expectations",
+   "recommend a concrete step"
+  ],
+  "remedies": [
+   "set specific goals and a timeline",
+   "prioritize tasks and manage time deliberately",
+   "seek training, mentors and networking"
+  ]
+ },
+ {
+  "code": "PD:022",
+  "title": "Identify sources of career information",
+  "area": "PD",
+  "ideas": [
+   "professional development",
+   "career planning",
+   "career pathway",
+   "job search",
+   "resume",
+   "cover letter",
+   "job interview",
+   "follow-up letter"
+  ],
+  "elements": [
+   "identify the goal or professional challenge",
+   "apply a skill such as planning, decision-making or time management",
+   "connect to employer or organizational expectations",
+   "recommend a concrete step"
+  ],
+  "remedies": [
+   "set specific goals and a timeline",
+   "prioritize tasks and manage time deliberately",
+   "seek training, mentors and networking"
+  ]
+ },
+ {
+  "code": "PD:025",
+  "title": "Explain employment opportunities in business",
+  "area": "PD",
+  "ideas": [
+   "professional development",
+   "career planning",
+   "career pathway",
+   "job search",
+   "resume",
+   "cover letter",
+   "job interview",
+   "follow-up letter"
+  ],
+  "elements": [
+   "identify the goal or professional challenge",
+   "apply a skill such as planning, decision-making or time management",
+   "connect to employer or organizational expectations",
+   "recommend a concrete step"
+  ],
+  "remedies": [
+   "set specific goals and a timeline",
+   "prioritize tasks and manage time deliberately",
+   "seek training, mentors and networking"
+  ]
+ },
+ {
+  "code": "PD:026",
+  "title": "Utilize job-search strategies",
+  "area": "PD",
+  "ideas": [
+   "professional development",
+   "career planning",
+   "career pathway",
+   "job search",
+   "resume",
+   "cover letter",
+   "job interview",
+   "follow-up letter"
+  ],
+  "elements": [
+   "identify the goal or professional challenge",
+   "apply a skill such as planning, decision-making or time management",
+   "connect to employer or organizational expectations",
+   "recommend a concrete step"
+  ],
+  "remedies": [
+   "set specific goals and a timeline",
+   "prioritize tasks and manage time deliberately",
+   "seek training, mentors and networking"
+  ]
+ },
+ {
+  "code": "PD:028",
+  "title": "Interview for a job",
+  "area": "PD",
+  "ideas": [
+   "professional development",
+   "career planning",
+   "career pathway",
+   "job search",
+   "resume",
+   "cover letter",
+   "job interview",
+   "follow-up letter"
+  ],
+  "elements": [
+   "identify the goal or professional challenge",
+   "apply a skill such as planning, decision-making or time management",
+   "connect to employer or organizational expectations",
+   "recommend a concrete step"
+  ],
+  "remedies": [
+   "set specific goals and a timeline",
+   "prioritize tasks and manage time deliberately",
+   "seek training, mentors and networking"
+  ]
+ }
+]

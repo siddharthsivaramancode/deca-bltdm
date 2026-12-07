@@ -1,0 +1,1812 @@
+[
+ {
+  "id": "corner-slice",
+  "company": "CORNER SLICE PIZZA",
+  "level": "district",
+  "judge": "owner",
+  "hook": "Should every delivery driver become an independent contractor?",
+  "role": "You are to assume the roles of the operations manager and the human resources manager for CORNER SLICE PIZZA, a family-owned pizzeria with three locations in one city. The owner (judge) wants your team to analyze a plan to change the status of the company's delivery drivers and make a recommendation.",
+  "situation": "CORNER SLICE PIZZA has been open for 14 years. It employs 22 delivery drivers across its three locations. The drivers are part-time employees who earn an hourly wage plus tips, use their own cars and are reimbursed for mileage. They wear CORNER SLICE shirts, follow a set delivery schedule and are trained by the shift manager. Food and fuel costs have risen sharply over the last year, and delivery orders now make up 45% of sales. A friend of the owner who runs a sandwich shop recently switched all of her drivers to independent contractors. She told the owner that she no longer pays payroll taxes, workers' compensation insurance or overtime for those drivers, and that she saved about $38,000 in the first year. The owner (judge) would like to do the same thing. Under the plan, drivers would sign a contractor agreement, be paid a flat fee per delivery and keep their tips. They would still wear the company shirt and follow the shift schedule so that customers get the same fast service. Several drivers have worked for CORNER SLICE for more than five years, and two have said they rely on the steady hourly pay. The owner (judge) believes the plan is legal because the drivers will sign the agreement willingly. You are not so sure. Whether a worker is an employee or a contractor depends on how much control the business has over the work, not only on what the paperwork says.",
+  "task": "The owner (judge) wants your team to explain the legal issues involved in changing the drivers' status, the effect on the business's profit and on its relationship with its drivers, and to recommend whether CORNER SLICE PIZZA should go ahead with the plan.",
+  "questions": [
+   "If a contractor driver has an accident while delivering one of our pizzas, who is responsible?",
+   "If we don't make this change, how else could we lower our delivery costs?"
+  ],
+  "pis": [
+   {
+    "code": "BL:001",
+    "title": "Describe legal issues affecting businesses",
+    "area": "BL",
+    "ideas": [
+     "legal liability",
+     "limited liability",
+     "legal risk",
+     "indemnification",
+     "indemnity clause",
+     "limitation of liability",
+     "waiver and release",
+     "insurance coverage"
+    ],
+    "elements": [
+     "identify the legal issues present",
+     "identify who is liable and the exposure",
+     "weigh likelihood and cost",
+     "recommend protection",
+     "state the letter of the law"
+    ],
+    "remedies": [
+     "consult legal counsel on the main exposures",
+     "carry appropriate liability insurance",
+     "use contracts with indemnity and limitation clauses"
+    ]
+   },
+   {
+    "code": "BL:072",
+    "title": "Explain the nature of agency relationships",
+    "area": "BL",
+    "ideas": [
+     "agency relationship",
+     "principal and agent",
+     "actual authority",
+     "apparent authority",
+     "express authority",
+     "implied authority",
+     "ratification",
+     "respondeat superior"
+    ],
+    "elements": [
+     "identify the principal and agent",
+     "determine the type and scope of authority",
+     "decide who is bound or liable",
+     "state the agent's duties",
+     "identify the protected class or right at issue"
+    ],
+    "remedies": [
+     "define each agent's authority in writing",
+     "give notice to third parties of limits on authority",
+     "supervise and train agents"
+    ]
+   },
+   {
+    "code": "BL:002",
+    "title": "Describe the nature of legally binding contracts",
+    "area": "BL",
+    "ideas": [
+     "offer and acceptance",
+     "consideration",
+     "legally binding contract",
+     "mutual assent",
+     "meeting of the minds",
+     "capacity to contract",
+     "legal purpose",
+     "valid contract"
+    ],
+    "elements": [
+     "identify offer and acceptance",
+     "check consideration and capacity",
+     "confirm legality and genuine consent",
+     "state whether the contract is enforceable",
+     "identify the contract type"
+    ],
+    "remedies": [
+     "put every term in a signed written contract",
+     "have counsel review before signing",
+     "confirm each party has capacity and authority"
+    ]
+   },
+   {
+    "code": "EC:010",
+    "title": "Identify factors affecting a business's profit",
+    "area": "EC",
+    "ideas": [
+     "business environment",
+     "profit",
+     "profit margin",
+     "factors affecting profit",
+     "business risk",
+     "business model",
+     "business activities",
+     "role of business in society"
+    ],
+    "elements": [
+     "describe the business model or activity",
+     "identify factors affecting profit or risk",
+     "describe the external environment",
+     "recommend how to adapt",
+     "identify the financial decision or shortfall"
+    ],
+    "remedies": [
+     "cut unnecessary costs and raise prices where justified",
+     "adapt products to market and technology changes",
+     "diversify revenue and reduce dependence on one customer or supplier"
+    ]
+   },
+   {
+    "code": "HR:411",
+    "title": "Explain the role of ethics in human resources management",
+    "area": "HR",
+    "ideas": [
+     "business ethics",
+     "code of ethics",
+     "code of conduct",
+     "ethical standards",
+     "ethical culture",
+     "ethics policy",
+     "ethics training",
+     "ethics hotline"
+    ],
+    "elements": [
+     "name the ethical issue and the values at stake",
+     "identify who is affected",
+     "tie the answer to a code, policy or standard",
+     "recommend a response and prevention",
+     "identify the protected class or right at issue"
+    ],
+    "remedies": [
+     "write and enforce a clear code of conduct",
+     "train all staff on ethics with real scenarios",
+     "set up an anonymous reporting line"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "happy-tails",
+  "company": "HAPPY TAILS GROOMING",
+  "level": "district",
+  "judge": "owner",
+  "hook": "A small cut, an angry post and a no-refund policy",
+  "role": "You are to assume the roles of the customer service manager and the grooming manager for HAPPY TAILS GROOMING, a pet grooming business with two salons. The owner (judge) wants your team to decide how to respond to an upset customer and whether the salon's refund policy should change.",
+  "situation": "HAPPY TAILS GROOMING has a loyal following and more than 1,200 five-star reviews online. Its brand promise, printed on every receipt, is \"We treat your pet like family.\" A full groom costs between $65 and $110 depending on the size of the dog. Every customer signs a service form before the first visit. The form says that small nicks can happen when grooming a moving animal and that HAPPY TAILS does not give refunds for minor grooming injuries. Groomers are trained to report any injury to the customer at pickup. Last Saturday, a groomer accidentally made a small cut near a terrier's ear. The groomer cleaned it, but the front desk was busy and nobody told the customer. The customer found the cut at home, took the dog to a veterinarian and paid a $140 bill. She then posted photos of the cut on social media with the comment, \"Like family? They didn't even tell me.\" The post has been shared more than 600 times. The customer has asked for a full refund of the $85 groom and payment of the vet bill. The owner (judge) points out that the signed form clearly says no refunds for minor injuries, and worries that paying would encourage other customers to ask for money. The grooming manager notes that the real problem was that the injury was not reported, which broke the salon's own procedure.",
+  "task": "The owner (judge) wants your team to recommend how HAPPY TAILS GROOMING should respond to this customer, explain the reasons behind the response, and recommend any changes to the policy or procedures.",
+  "questions": [
+   "Should we reply to her social media post publicly, or only contact her privately?",
+   "How do we make sure every groomer reports an injury, even on our busiest days?"
+  ],
+  "pis": [
+   {
+    "code": "CR:010",
+    "title": "Handle customer/client complaints",
+    "area": "CR",
+    "ideas": [
+     "customer complaint",
+     "complaint handling",
+     "difficult customer",
+     "service recovery",
+     "de-escalation",
+     "refund policy",
+     "return policy",
+     "escalation procedure"
+    ],
+    "elements": [
+     "acknowledge and listen to the complaint",
+     "find the cause and apply policy",
+     "offer a fair resolution",
+     "follow up and prevent repeats",
+     "identify the customer need or relationship issue"
+    ],
+    "remedies": [
+     "listen, apologize and acknowledge the issue",
+     "offer a refund, replacement or credit that fits policy",
+     "escalate to a manager when needed"
+    ]
+   },
+   {
+    "code": "CR:007",
+    "title": "Interpret business policies to customers/clients",
+    "area": "CR",
+    "ideas": [
+     "customer complaint",
+     "complaint handling",
+     "difficult customer",
+     "service recovery",
+     "de-escalation",
+     "refund policy",
+     "return policy",
+     "escalation procedure"
+    ],
+    "elements": [
+     "acknowledge and listen to the complaint",
+     "find the cause and apply policy",
+     "offer a fair resolution",
+     "follow up and prevent repeats",
+     "identify the unfair or deceptive practice"
+    ],
+    "remedies": [
+     "listen, apologize and acknowledge the issue",
+     "offer a refund, replacement or credit that fits policy",
+     "escalate to a manager when needed"
+    ]
+   },
+   {
+    "code": "CR:001",
+    "title": "Identify company's brand promise",
+    "area": "CR",
+    "ideas": [
+     "brand promise",
+     "brand identity",
+     "brand image",
+     "brand equity",
+     "brand reputation",
+     "company image",
+     "brand consistency",
+     "brand ambassador"
+    ],
+    "elements": [
+     "state the brand promise",
+     "show how actions support or damage it",
+     "explain the effect on trust and sales",
+     "recommend an aligning action",
+     "identify the target market and buying motive"
+    ],
+    "remedies": [
+     "align employee behavior and products with the brand promise",
+     "train staff on brand standards",
+     "respond quickly and honestly to reputation problems"
+    ]
+   },
+   {
+    "code": "CR:017",
+    "title": "Explain the role of ethics in customer relationship management",
+    "area": "CR",
+    "ideas": [
+     "customer service",
+     "customer relations",
+     "customer relationship management",
+     "crm",
+     "customer satisfaction",
+     "customer loyalty",
+     "customer retention",
+     "service orientation"
+    ],
+    "elements": [
+     "identify the customer need or relationship issue",
+     "show a service-minded response",
+     "tie it to loyalty and business results",
+     "recommend a follow-up action",
+     "identify the information or data practice"
+    ],
+    "remedies": [
+     "train staff in service skills and empathy",
+     "follow up with customers and collect feedback",
+     "use CRM to track needs and history"
+    ]
+   },
+   {
+    "code": "BL:069",
+    "title": "Identify the basic torts relating to business enterprises",
+    "area": "BL",
+    "ideas": [
+     "negligence",
+     "duty of care",
+     "breach of duty",
+     "proximate cause",
+     "causation",
+     "foreseeability",
+     "reasonable person standard",
+     "comparative negligence"
+    ],
+    "elements": [
+     "state the duty owed",
+     "show the duty was breached",
+     "show causation and foreseeable harm",
+     "state damages and defenses",
+     "identify the tort"
+    ],
+    "remedies": [
+     "fix the hazard and add safety procedures",
+     "train employees on duty of care",
+     "document inspections and incidents"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "brightline-print",
+  "company": "BRIGHTLINE PRINT SHOP",
+  "level": "district",
+  "judge": "owner",
+  "hook": "The one employee who knows everything is leaving to compete with you",
+  "role": "You are to assume the roles of the production manager and the office manager for BRIGHTLINE PRINT SHOP, a commercial printing business that prints signs, banners and marketing materials for local businesses. The owner (judge) wants your team to recommend how to keep the knowledge of a departing employee inside the company.",
+  "situation": "BRIGHTLINE has 11 employees and about 300 business customers. Its senior press operator has worked there for 19 years. He knows the exact settings that make BRIGHTLINE's colors match customer logos, the quirks of each of the shop's four presses and the contact person at nearly every major customer. Very little of this is written down. Last week he gave six weeks' notice. He plans to open his own small print shop across town. He did not sign a non-compete agreement when he was hired, and in this state such agreements are rarely enforced for production workers anyway. The owner (judge) wants to move quickly. One idea is to require him to write a full manual of press settings and procedures before he leaves, and to copy his customer contact list from his work email. Another idea is to pay him a $3,000 bonus to train two other operators for his final six weeks. The owner (judge) is also considering asking him to sign an agreement promising not to contact BRIGHTLINE customers for one year. The office manager is worried that pushing too hard will make his last weeks tense and could lead him to take more customers with him. The production manager points out that some of what he knows came from his own experience and may not belong to BRIGHTLINE at all.",
+  "task": "The owner (judge) wants your team to recommend how BRIGHTLINE PRINT SHOP should capture and transfer the operator's knowledge, explain what the company can and cannot fairly claim as its own, and explain how to handle his departure.",
+  "questions": [
+   "Is his customer list our property or his?",
+   "How do we keep this from happening again with our other experienced employees?"
+  ],
+  "pis": [
+   {
+    "code": "KM:001",
+    "title": "Explain the nature of knowledge management",
+    "area": "KM",
+    "ideas": [
+     "knowledge management",
+     "knowledge capture",
+     "knowledge transfer",
+     "tacit knowledge",
+     "explicit knowledge",
+     "institutional knowledge",
+     "knowledge base",
+     "lessons learned"
+    ],
+    "elements": [
+     "identify the knowledge at risk or needed",
+     "choose capture and sharing methods",
+     "address legal and ethical limits",
+     "recommend a system and culture",
+     "state the information need"
+    ],
+    "remedies": [
+     "document key processes and lessons learned",
+     "set up a searchable knowledge base",
+     "pair experts with successors through mentoring"
+    ]
+   },
+   {
+    "code": "KM:005",
+    "title": "Identify techniques that can be used to capture and transfer knowledge in an organization",
+    "area": "KM",
+    "ideas": [
+     "knowledge management",
+     "knowledge capture",
+     "knowledge transfer",
+     "tacit knowledge",
+     "explicit knowledge",
+     "institutional knowledge",
+     "knowledge base",
+     "lessons learned"
+    ],
+    "elements": [
+     "identify the knowledge at risk or needed",
+     "choose capture and sharing methods",
+     "address legal and ethical limits",
+     "recommend a system and culture",
+     "identify the HR function or problem"
+    ],
+    "remedies": [
+     "document key processes and lessons learned",
+     "set up a searchable knowledge base",
+     "pair experts with successors through mentoring"
+    ]
+   },
+   {
+    "code": "KM:004",
+    "title": "Explain legal considerations for knowledge management",
+    "area": "KM",
+    "ideas": [
+     "intellectual property",
+     "patent",
+     "trademark",
+     "copyright",
+     "trade secret",
+     "trade dress",
+     "licensing",
+     "infringement"
+    ],
+    "elements": [
+     "identify the type of IP at stake",
+     "show ownership and protection status",
+     "identify infringement or misuse",
+     "state enforcement and remedy",
+     "identify what information is confidential"
+    ],
+    "remedies": [
+     "send a cease and desist letter",
+     "register trademarks, copyrights or patents",
+     "use nondisclosure and work-for-hire agreements"
+    ]
+   },
+   {
+    "code": "BL:051",
+    "title": "Describe methods used to protect intellectual property",
+    "area": "BL",
+    "ideas": [
+     "intellectual property",
+     "patent",
+     "trademark",
+     "copyright",
+     "trade secret",
+     "trade dress",
+     "licensing",
+     "infringement"
+    ],
+    "elements": [
+     "identify the type of IP at stake",
+     "show ownership and protection status",
+     "identify infringement or misuse",
+     "state enforcement and remedy",
+     "identify what information is confidential"
+    ],
+    "remedies": [
+     "send a cease and desist letter",
+     "register trademarks, copyrights or patents",
+     "use nondisclosure and work-for-hire agreements"
+    ]
+   },
+   {
+    "code": "EI:128",
+    "title": "Build trust in relationships",
+    "area": "EI",
+    "ideas": [
+     "integrity",
+     "ethical leadership",
+     "honesty",
+     "role modeling",
+     "trustworthiness",
+     "accountability",
+     "transparency",
+     "fairness"
+    ],
+    "elements": [
+     "name the value at stake",
+     "show how a leader or employee should model it",
+     "explain the effect on trust and culture",
+     "recommend a concrete action",
+     "identify the customer need or relationship issue"
+    ],
+    "remedies": [
+     "admit the mistake openly and correct it",
+     "apply the same rules to every employee",
+     "recognize ethical behavior publicly"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "maple-street-books",
+  "company": "MAPLE STREET BOOKS",
+  "level": "district",
+  "judge": "owner",
+  "hook": "Pay the local suppliers late to afford the holidays?",
+  "role": "You are to assume the roles of the store manager and the bookkeeper for MAPLE STREET BOOKS, an independent bookstore with a small café. The owner (judge) wants your team to analyze the store's cash flow problem and recommend how to pay for holiday inventory.",
+  "situation": "MAPLE STREET BOOKS earns about 35% of its yearly sales between mid-November and the end of December. To be ready, it must order about $60,000 of books and gifts by October 15. Right now the store has $22,000 in its bank account. The store's largest bills are owed to book distributors, which give 60 days to pay, and to eight small local suppliers: a bakery that supplies the café, a coffee roaster, two artists who make greeting cards and four craftspeople who make gifts. The local suppliers are paid within 15 days, as agreed when the store opened. The owner (judge) has an idea. If the store waits 60 days to pay the local suppliers instead of 15, it would keep about $14,000 more in the bank during October and November. The owner (judge) points out that large stores often pay small suppliers late and that the suppliers are unlikely to stop working with a store that sells so much of their product. The store also has a $25,000 line of credit at the bank that charges 11% interest, which the owner (judge) would rather not use. The bookkeeper knows that two of the suppliers have said they depend on MAPLE STREET's quick payments to cover their own costs. The store markets itself as \"proudly local,\" and the suppliers are featured on a wall near the register.",
+  "task": "The owner (judge) wants your team to explain what the store's cash flow shows, analyze the options for paying for holiday inventory, including delaying payments to local suppliers, and recommend what MAPLE STREET BOOKS should do.",
+  "questions": [
+   "If we do pay the local suppliers later, how should we tell them?",
+   "Is using the line of credit a sign that the business is in trouble?"
+  ],
+  "pis": [
+   {
+    "code": "FI:091",
+    "title": "Describe the nature of cash flow statements",
+    "area": "FI",
+    "ideas": [
+     "accounting",
+     "balance sheet",
+     "income statement",
+     "cash flow statement",
+     "assets and liabilities",
+     "owner's equity",
+     "revenue and expenses",
+     "net income"
+    ],
+    "elements": [
+     "identify the financial statement or figure",
+     "interpret what the numbers show",
+     "relate it to business health or ethics",
+     "recommend a financial action",
+     "identify the financial decision or shortfall"
+    ],
+    "remedies": [
+     "keep accurate, timely financial records",
+     "use independent audits and internal controls",
+     "improve cash flow by collecting receivables and managing costs"
+    ]
+   },
+   {
+    "code": "FI:541",
+    "title": "Interpret cash-flow statements",
+    "area": "FI",
+    "ideas": [
+     "accounting",
+     "balance sheet",
+     "income statement",
+     "cash flow statement",
+     "assets and liabilities",
+     "owner's equity",
+     "revenue and expenses",
+     "net income"
+    ],
+    "elements": [
+     "identify the financial statement or figure",
+     "interpret what the numbers show",
+     "relate it to business health or ethics",
+     "recommend a financial action",
+     "identify the financial decision or shortfall"
+    ],
+    "remedies": [
+     "keep accurate, timely financial records",
+     "use independent audits and internal controls",
+     "improve cash flow by collecting receivables and managing costs"
+    ]
+   },
+   {
+    "code": "FI:355",
+    "title": "Discuss the role of ethics in finance",
+    "area": "FI",
+    "ideas": [
+     "business ethics",
+     "code of ethics",
+     "code of conduct",
+     "ethical standards",
+     "ethical culture",
+     "ethics policy",
+     "ethics training",
+     "ethics hotline"
+    ],
+    "elements": [
+     "name the ethical issue and the values at stake",
+     "identify who is affected",
+     "tie the answer to a code, policy or standard",
+     "recommend a response and prevention",
+     "identify the security and the conduct"
+    ],
+    "remedies": [
+     "write and enforce a clear code of conduct",
+     "train all staff on ethics with real scenarios",
+     "set up an anonymous reporting line"
+    ]
+   },
+   {
+    "code": "EC:010",
+    "title": "Identify factors affecting a business's profit",
+    "area": "EC",
+    "ideas": [
+     "business environment",
+     "profit",
+     "profit margin",
+     "factors affecting profit",
+     "business risk",
+     "business model",
+     "business activities",
+     "role of business in society"
+    ],
+    "elements": [
+     "describe the business model or activity",
+     "identify factors affecting profit or risk",
+     "describe the external environment",
+     "recommend how to adapt",
+     "identify the financial decision or shortfall"
+    ],
+    "remedies": [
+     "cut unnecessary costs and raise prices where justified",
+     "adapt products to market and technology changes",
+     "diversify revenue and reduce dependence on one customer or supplier"
+    ]
+   },
+   {
+    "code": "EI:128",
+    "title": "Build trust in relationships",
+    "area": "EI",
+    "ideas": [
+     "integrity",
+     "ethical leadership",
+     "honesty",
+     "role modeling",
+     "trustworthiness",
+     "accountability",
+     "transparency",
+     "fairness"
+    ],
+    "elements": [
+     "name the value at stake",
+     "show how a leader or employee should model it",
+     "explain the effect on trust and culture",
+     "recommend a concrete action",
+     "identify the customer need or relationship issue"
+    ],
+    "remedies": [
+     "admit the mistake openly and correct it",
+     "apply the same rules to every employee",
+     "recognize ethical behavior publicly"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "northline-outfitters",
+  "company": "NORTHLINE OUTFITTERS",
+  "level": "state",
+  "judge": "vice president of merchandising",
+  "hook": "A cheaper jacket factory, and reports nobody can confirm",
+  "role": "You are to assume the roles of the director of sourcing and the director of sustainability for NORTHLINE OUTFITTERS, an outdoor clothing and gear retailer with 220 stores. The vice president of merchandising (judge) wants your team to recommend whether to move production of the company's best-selling jacket to a new supplier.",
+  "situation": "NORTHLINE's private label down jacket, the Ridgeback, sells about 400,000 units a year at $189. It is made by a factory NORTHLINE has worked with for nine years. That factory has raised its price twice in two years, and the Ridgeback's profit margin has fallen from 52% to 41%. A new supplier has offered to make the same jacket for 23% less, with delivery in time for the fall season. Its samples passed NORTHLINE's quality tests. However, a human rights group recently published a report claiming that some factories in the supplier's region pressure workers to put in unpaid overtime. The report does not name this supplier. NORTHLINE hired an outside firm to audit the new factory. The audit found clean working conditions and proper safety equipment, but noted that the factory announced the visit two weeks in advance and that worker interviews took place with managers present. The auditors called the results \"inconclusive.\" NORTHLINE's website says the company is \"committed to responsibly made gear,\" and its customers tend to care about where products come from. The vice president of merchandising (judge) points out that switching suppliers would add about $14 million a year in profit and that the old factory's price increases are not sustainable. The vice president (judge) needs a decision before orders for next fall must be placed in six weeks.",
+  "task": "The vice president of merchandising (judge) wants your team to analyze the costs, benefits and risks of moving Ridgeback production to the new supplier, explain the ethical issues involved, and recommend what NORTHLINE OUTFITTERS should do.",
+  "questions": [
+   "What would it take for you to feel confident about this supplier?",
+   "If a news story links us to unpaid overtime next year, what do we say?"
+  ],
+  "pis": [
+   {
+    "code": "OP:677",
+    "title": "Discuss ethical considerations in supply chain management",
+    "area": "OP",
+    "ideas": [
+     "ethical sourcing",
+     "supplier code of conduct",
+     "fair trade",
+     "forced labor",
+     "child labor",
+     "sweatshop",
+     "conflict minerals",
+     "supply chain transparency"
+    ],
+    "elements": [
+     "identify the supply chain ethical issue",
+     "identify who is harmed and the company's exposure",
+     "weigh cost against ethical standards",
+     "recommend supplier oversight",
+     "map the process or supply chain step involved"
+    ],
+    "remedies": [
+     "require suppliers to sign a code of conduct",
+     "audit supplier facilities and certifications",
+     "switch to compliant suppliers if violations continue"
+    ]
+   },
+   {
+    "code": "OP:161",
+    "title": "Select vendors",
+    "area": "OP",
+    "ideas": [
+     "purchasing",
+     "procurement",
+     "vendor selection",
+     "vendor evaluation",
+     "bid process",
+     "request for proposal",
+     "purchase order",
+     "reorder"
+    ],
+    "elements": [
+     "identify what must be purchased and the need",
+     "compare vendors on price, quality and reliability",
+     "negotiate terms and document the order",
+     "evaluate supplier performance",
+     "map the process or supply chain step involved"
+    ],
+    "remedies": [
+     "solicit competitive bids and check vendor references",
+     "negotiate price, delivery and quality terms in writing",
+     "track supplier performance with a scorecard"
+    ]
+   },
+   {
+    "code": "OP:480",
+    "title": "Discuss global supply chain issues",
+    "area": "OP",
+    "ideas": [
+     "operations management",
+     "business process",
+     "process improvement",
+     "supply chain management",
+     "supply chain collaboration",
+     "logistics",
+     "production",
+     "workflow"
+    ],
+    "elements": [
+     "map the process or supply chain step involved",
+     "identify the bottleneck, cost or disruption",
+     "state the effect on cost, quality or delivery",
+     "recommend an operational fix",
+     "identify the trade activity and countries involved"
+    ],
+    "remedies": [
+     "map and streamline the process to remove waste",
+     "add backup suppliers and safety stock",
+     "coordinate departments and share information with partners"
+    ]
+   },
+   {
+    "code": "OP:477",
+    "title": "Explain the impact of supply chains on business performance",
+    "area": "OP",
+    "ideas": [
+     "operations management",
+     "business process",
+     "process improvement",
+     "supply chain management",
+     "supply chain collaboration",
+     "logistics",
+     "production",
+     "workflow"
+    ],
+    "elements": [
+     "map the process or supply chain step involved",
+     "identify the bottleneck, cost or disruption",
+     "state the effect on cost, quality or delivery",
+     "recommend an operational fix",
+     "describe the business model or activity"
+    ],
+    "remedies": [
+     "map and streamline the process to remove waste",
+     "add backup suppliers and safety stock",
+     "coordinate departments and share information with partners"
+    ]
+   },
+   {
+    "code": "EC:106",
+    "title": "Explain the nature of business ethics",
+    "area": "EC",
+    "ideas": [
+     "business ethics",
+     "code of ethics",
+     "code of conduct",
+     "ethical standards",
+     "ethical culture",
+     "ethics policy",
+     "ethics training",
+     "ethics hotline"
+    ],
+    "elements": [
+     "name the ethical issue and the values at stake",
+     "identify who is affected",
+     "tie the answer to a code, policy or standard",
+     "recommend a response and prevention",
+     "identify the stakeholders affected"
+    ],
+    "remedies": [
+     "write and enforce a clear code of conduct",
+     "train all staff on ethics with real scenarios",
+     "set up an anonymous reporting line"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "clearpath-bank",
+  "company": "CLEARPATH BANK",
+  "level": "state",
+  "judge": "chief operating officer",
+  "hook": "A hiring tool that saves weeks, and ranks some applicants lower",
+  "role": "You are to assume the roles of the director of talent acquisition and the director of compliance for CLEARPATH BANK, a regional bank with 140 branches. The chief operating officer (judge) wants your team to evaluate a software tool that screens job applicants and recommend whether the bank should use it.",
+  "situation": "CLEARPATH hires about 900 people a year, mostly tellers and customer service staff, and receives more than 40,000 applications. Recruiters currently read every application, and it takes an average of 34 days to fill a position. Branches have complained that they are short-staffed for weeks at a time. A software company has offered CLEARPATH a screening tool that reads applications and ranks applicants from best fit to worst fit. In a three-month trial at 20 branches, the tool cut the time to fill a position to 12 days, and new hires chosen from the top of its rankings stayed with the bank longer. During the trial, the talent acquisition team noticed that applicants with gaps in their work history were almost always ranked near the bottom, even when they had strong banking experience. Many of these applicants had taken time off to care for children or family members, or for military service. The software company says the tool does not look at age, gender or race, and that it learned what a \"good hire\" looks like from CLEARPATH's own hiring records from the past ten years. The chief operating officer (judge) likes the results and wants to roll out the tool at all 140 branches next quarter. The software company will not share exactly how the tool scores applicants, saying the method is a trade secret.",
+  "task": "The chief operating officer (judge) wants your team to analyze the benefits and risks of using the screening tool, explain the ethical and legal concerns, and recommend whether and how CLEARPATH BANK should use it.",
+  "questions": [
+   "Can we use the tool and still have recruiters make the final decision?",
+   "What should we tell applicants about how their applications are screened?"
+  ],
+  "pis": [
+   {
+    "code": "HR:411",
+    "title": "Explain the role of ethics in human resources management",
+    "area": "HR",
+    "ideas": [
+     "business ethics",
+     "code of ethics",
+     "code of conduct",
+     "ethical standards",
+     "ethical culture",
+     "ethics policy",
+     "ethics training",
+     "ethics hotline"
+    ],
+    "elements": [
+     "name the ethical issue and the values at stake",
+     "identify who is affected",
+     "tie the answer to a code, policy or standard",
+     "recommend a response and prevention",
+     "identify the protected class or right at issue"
+    ],
+    "remedies": [
+     "write and enforce a clear code of conduct",
+     "train all staff on ethics with real scenarios",
+     "set up an anonymous reporting line"
+    ]
+   },
+   {
+    "code": "HR:412",
+    "title": "Describe the use of technology in human resources management",
+    "area": "HR",
+    "ideas": [
+     "human resources management",
+     "recruitment",
+     "selection",
+     "onboarding",
+     "orientation",
+     "job description",
+     "performance appraisal",
+     "training and development"
+    ],
+    "elements": [
+     "identify the HR function or problem",
+     "apply fair and legal HR practice",
+     "state impact on morale, retention or risk",
+     "recommend an HR action",
+     "identify what data and which law applies"
+    ],
+    "remedies": [
+     "use clear job descriptions and fair, documented hiring steps",
+     "provide orientation, training and mentoring",
+     "run regular performance reviews with feedback"
+    ]
+   },
+   {
+    "code": "HR:410",
+    "title": "Discuss the nature of human resources management",
+    "area": "HR",
+    "ideas": [
+     "human resources management",
+     "recruitment",
+     "selection",
+     "onboarding",
+     "orientation",
+     "job description",
+     "performance appraisal",
+     "training and development"
+    ],
+    "elements": [
+     "identify the HR function or problem",
+     "apply fair and legal HR practice",
+     "state impact on morale, retention or risk",
+     "recommend an HR action",
+     "identify the protected class or right at issue"
+    ],
+    "remedies": [
+     "use clear job descriptions and fair, documented hiring steps",
+     "provide orientation, training and mentoring",
+     "run regular performance reviews with feedback"
+    ]
+   },
+   {
+    "code": "EI:017",
+    "title": "Recognize and overcome personal biases and stereotypes",
+    "area": "EI",
+    "ideas": [
+     "emotional intelligence",
+     "self-awareness",
+     "self-regulation",
+     "self-control",
+     "empathy",
+     "social skills",
+     "self-esteem",
+     "adaptability"
+    ],
+    "elements": [
+     "identify the personal quality or emotional challenge",
+     "show awareness of self and others",
+     "apply a constructive response",
+     "describe the benefit to work relationships",
+     "identify the protected class or right at issue"
+    ],
+    "remedies": [
+     "seek and act on feedback",
+     "pause and manage emotions before responding",
+     "challenge personal bias and consider other viewpoints"
+    ]
+   },
+   {
+    "code": "BL:001",
+    "title": "Describe legal issues affecting businesses",
+    "area": "BL",
+    "ideas": [
+     "legal liability",
+     "limited liability",
+     "legal risk",
+     "indemnification",
+     "indemnity clause",
+     "limitation of liability",
+     "waiver and release",
+     "insurance coverage"
+    ],
+    "elements": [
+     "identify the legal issues present",
+     "identify who is liable and the exposure",
+     "weigh likelihood and cost",
+     "recommend protection",
+     "state the letter of the law"
+    ],
+    "remedies": [
+     "consult legal counsel on the main exposures",
+     "carry appropriate liability insurance",
+     "use contracts with indemnity and limitation clauses"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "freshcart",
+  "company": "FRESHCART",
+  "level": "state",
+  "judge": "chief executive officer",
+  "hook": "Higher delivery fees during storms: smart pricing or gouging?",
+  "role": "You are to assume the roles of the director of pricing and the director of risk management for FRESHCART, a grocery delivery app that operates in 40 cities. The chief executive officer (judge) wants your team to analyze a proposal to raise delivery fees during severe weather and recommend what FRESHCART should do.",
+  "situation": "FRESHCART customers order groceries in the app, and independent shoppers pick up and deliver the orders. The standard delivery fee is $5.99. During major storms, orders can triple while fewer shoppers are willing to drive, and some customers wait more than eight hours for their groceries. The pricing team has proposed a \"storm priority fee\" of up to $24.99 that would apply automatically when orders spike during severe weather. Customers who pay the fee would get their orders first, and most of the fee would go to shoppers to encourage more of them to work. In a test in two cities during a snowstorm, the number of available shoppers rose by 60%. Several states have price gouging laws that limit price increases on necessities such as food and water during a declared emergency. The laws differ from state to state, and it is unclear whether a delivery fee counts as part of the price of food. After the test, a local news station ran a story about an elderly customer who paid $31 in fees for a $40 grocery order during the storm. The chief executive officer (judge) believes the fee is fair because it helps get more shoppers on the road when customers need them most. The chief executive officer (judge) wants to launch the fee in all 40 cities before winter.",
+  "task": "The chief executive officer (judge) wants your team to analyze the risks and benefits of the storm priority fee, explain the legal and ethical issues involved, and recommend whether and how FRESHCART should use it.",
+  "questions": [
+   "Should the fee be different for customers who are elderly or have disabilities?",
+   "How do we explain the fee to customers before they see it at checkout?"
+  ],
+  "pis": [
+   {
+    "code": "RM:041",
+    "title": "Explain the role of ethics in risk management",
+    "area": "RM",
+    "ideas": [
+     "business ethics",
+     "code of ethics",
+     "code of conduct",
+     "ethical standards",
+     "ethical culture",
+     "ethics policy",
+     "ethics training",
+     "ethics hotline"
+    ],
+    "elements": [
+     "name the ethical issue and the values at stake",
+     "identify who is affected",
+     "tie the answer to a code, policy or standard",
+     "recommend a response and prevention",
+     "identify the risks"
+    ],
+    "remedies": [
+     "write and enforce a clear code of conduct",
+     "train all staff on ethics with real scenarios",
+     "set up an anonymous reporting line"
+    ]
+   },
+   {
+    "code": "RM:043",
+    "title": "Discuss legal considerations affecting risk management",
+    "area": "RM",
+    "ideas": [
+     "legal liability",
+     "limited liability",
+     "legal risk",
+     "indemnification",
+     "indemnity clause",
+     "limitation of liability",
+     "waiver and release",
+     "insurance coverage"
+    ],
+    "elements": [
+     "identify the legal issues present",
+     "identify who is liable and the exposure",
+     "weigh likelihood and cost",
+     "recommend protection",
+     "identify the risks"
+    ],
+    "remedies": [
+     "consult legal counsel on the main exposures",
+     "carry appropriate liability insurance",
+     "use contracts with indemnity and limitation clauses"
+    ]
+   },
+   {
+    "code": "SM:075",
+    "title": "Explain the nature of risk management",
+    "area": "SM",
+    "ideas": [
+     "risk management",
+     "risk assessment",
+     "risk identification",
+     "risk mitigation",
+     "risk avoidance",
+     "risk transfer",
+     "risk retention",
+     "risk acceptance"
+    ],
+    "elements": [
+     "identify the risks",
+     "assess likelihood and impact",
+     "choose a response: avoid, reduce, transfer or accept",
+     "monitor and plan for contingencies",
+     "identify the legal issues present"
+    ],
+    "remedies": [
+     "identify and rank risks by likelihood and impact",
+     "reduce risk with controls, training and safeguards",
+     "transfer remaining risk with insurance or contracts"
+    ]
+   },
+   {
+    "code": "EC:006",
+    "title": "Describe the functions of prices in markets",
+    "area": "EC",
+    "ideas": [
+     "supply and demand",
+     "price elasticity",
+     "equilibrium price",
+     "scarcity",
+     "economic utility",
+     "economic resources",
+     "factors of production",
+     "competition"
+    ],
+    "elements": [
+     "identify the supply, demand or price factor",
+     "explain direction and cause of the effect",
+     "state the impact on the business",
+     "recommend a pricing, production or competitive response",
+     "identify the target market and buying motive"
+    ],
+    "remedies": [
+     "adjust price or output to match demand",
+     "differentiate the product from competitors",
+     "improve productivity through specialization and training"
+    ]
+   },
+   {
+    "code": "EC:011",
+    "title": "Determine factors affecting business risk",
+    "area": "EC",
+    "ideas": [
+     "risk management",
+     "risk assessment",
+     "risk identification",
+     "risk mitigation",
+     "risk avoidance",
+     "risk transfer",
+     "risk retention",
+     "risk acceptance"
+    ],
+    "elements": [
+     "identify the risks",
+     "assess likelihood and impact",
+     "choose a response: avoid, reduce, transfer or accept",
+     "monitor and plan for contingencies",
+     "describe the business model or activity"
+    ],
+    "remedies": [
+     "identify and rank risks by likelihood and impact",
+     "reduce risk with controls, training and safeguards",
+     "transfer remaining risk with insurance or contracts"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "summit-appliances",
+  "company": "SUMMIT HOME APPLIANCES",
+  "level": "state",
+  "judge": "senior vice president of operations",
+  "hook": "A latch that breaks, but hurts nobody. Tell everyone, or fix it quietly?",
+  "role": "You are to assume the roles of the director of quality assurance and the director of customer care for SUMMIT HOME APPLIANCES, a company that makes and sells kitchen appliances across the country. The senior vice president of operations (judge) wants your team to recommend how SUMMIT should handle a defect in one of its dishwashers.",
+  "situation": "SUMMIT sold about 310,000 units of its Model D400 dishwasher over the last two years. The D400 carries a one-year warranty and is sold through large home-improvement stores. It has been one of SUMMIT's best-reviewed products. Customer care has noticed a pattern. About 4% of D400 owners report that the door latch breaks between 13 and 20 months after purchase, just after the warranty ends. When the latch breaks, the dishwasher will not start. The quality team found that a plastic part in the latch wears out faster than designed. The defect does not create any safety risk, and a redesigned metal part is already being used in new production. Replacing the latch costs SUMMIT about $45 per repair. Customers whose warranty has ended are currently told the repair will cost them about $180, including the service visit. Several have left angry reviews saying the D400 was \"built to fail.\" The senior vice president of operations (judge) is considering three options: quietly fixing the latch for free for any customer who complains, publicly announcing a free repair program for all D400 owners, or doing nothing because the warranty has ended and the product is safe. A public program could cost up to $560,000 if every affected owner responded. The senior vice president (judge) is concerned that a public announcement could hurt sales of SUMMIT's other products.",
+  "task": "The senior vice president of operations (judge) wants your team to analyze the options, explain the quality management and ethical issues involved, and recommend how SUMMIT HOME APPLIANCES should handle the D400 latch defect.",
+  "questions": [
+   "If we only fix it for customers who complain, is that fair to everyone else?",
+   "How do we keep a defect like this from reaching customers in the future?"
+  ],
+  "pis": [
+   {
+    "code": "QM:001",
+    "title": "Explain the nature of quality management",
+    "area": "QM",
+    "ideas": [
+     "quality management",
+     "quality control",
+     "quality assurance",
+     "total quality management",
+     "continuous improvement",
+     "six sigma",
+     "itil",
+     "cmmi"
+    ],
+    "elements": [
+     "define the quality standard or problem",
+     "measure defects or customer impact",
+     "find the root cause",
+     "recommend a continuous-improvement action"
+    ],
+    "remedies": [
+     "set measurable quality standards and inspect against them",
+     "find and fix the root cause",
+     "train employees and build a quality culture"
+    ]
+   },
+   {
+    "code": "QM:012",
+    "title": "Discuss ethical considerations in quality management",
+    "area": "QM",
+    "ideas": [
+     "business ethics",
+     "code of ethics",
+     "code of conduct",
+     "ethical standards",
+     "ethical culture",
+     "ethics policy",
+     "ethics training",
+     "ethics hotline"
+    ],
+    "elements": [
+     "name the ethical issue and the values at stake",
+     "identify who is affected",
+     "tie the answer to a code, policy or standard",
+     "recommend a response and prevention",
+     "define the quality standard or problem"
+    ],
+    "remedies": [
+     "write and enforce a clear code of conduct",
+     "train all staff on ethics with real scenarios",
+     "set up an anonymous reporting line"
+    ]
+   },
+   {
+    "code": "QM:003",
+    "title": "Discuss the need for continuous improvement of the quality process",
+    "area": "QM",
+    "ideas": [
+     "quality management",
+     "quality control",
+     "quality assurance",
+     "total quality management",
+     "continuous improvement",
+     "six sigma",
+     "itil",
+     "cmmi"
+    ],
+    "elements": [
+     "define the quality standard or problem",
+     "measure defects or customer impact",
+     "find the root cause",
+     "recommend a continuous-improvement action"
+    ],
+    "remedies": [
+     "set measurable quality standards and inspect against them",
+     "find and fix the root cause",
+     "train employees and build a quality culture"
+    ]
+   },
+   {
+    "code": "OP:163",
+    "title": "Identify quality-control measures",
+    "area": "OP",
+    "ideas": [
+     "quality management",
+     "quality control",
+     "quality assurance",
+     "total quality management",
+     "continuous improvement",
+     "six sigma",
+     "itil",
+     "cmmi"
+    ],
+    "elements": [
+     "define the quality standard or problem",
+     "measure defects or customer impact",
+     "find the root cause",
+     "recommend a continuous-improvement action",
+     "map the process or supply chain step involved"
+    ],
+    "remedies": [
+     "set measurable quality standards and inspect against them",
+     "find and fix the root cause",
+     "train employees and build a quality culture"
+    ]
+   },
+   {
+    "code": "CR:017",
+    "title": "Explain the role of ethics in customer relationship management",
+    "area": "CR",
+    "ideas": [
+     "customer service",
+     "customer relations",
+     "customer relationship management",
+     "crm",
+     "customer satisfaction",
+     "customer loyalty",
+     "customer retention",
+     "service orientation"
+    ],
+    "elements": [
+     "identify the customer need or relationship issue",
+     "show a service-minded response",
+     "tie it to loyalty and business results",
+     "recommend a follow-up action",
+     "identify the information or data practice"
+    ],
+    "remedies": [
+     "train staff in service skills and empathy",
+     "follow up with customers and collect feedback",
+     "use CRM to track needs and history"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lumina-cosmetics",
+  "company": "LUMINA COSMETICS",
+  "level": "icdc",
+  "judge": "chief marketing officer",
+  "hook": "AI before-and-after photos that perform better than real ones",
+  "role": "You are to assume the roles of the global director of digital marketing and the director of brand integrity for LUMINA COSMETICS, a skincare and beauty brand sold in 60 countries. The chief marketing officer (judge) wants your team to recommend whether LUMINA should use AI-generated images in its advertising.",
+  "situation": "LUMINA's best-selling product is a $68 overnight repair serum. Its advertising has always used before-and-after photos of real customers, which customers say they trust. Finding customers with dramatic results, getting their permission and photographing them costs LUMINA about $2.1 million a year. The digital marketing team recently tested ads that used AI-generated before-and-after images of people who do not exist. The images were based on the average results seen in LUMINA's clinical study and were labeled in small print as \"illustrative.\" In a four-week test in three countries, the AI ads produced 38% more sales than the ads with real customers and cost a fraction as much to make. Laws on AI-generated images in advertising differ widely. One of LUMINA's large markets now requires a clear label on any ad that uses digitally created people, while others have no rules at all. Several beauty influencers have recently been criticized for using filters without saying so, and a consumer group has called for a boycott of brands that use \"fake faces.\" LUMINA's brand promise is \"Real skin. Real results.\" The chief marketing officer (judge) argues that the AI images show results the serum actually delivers on average, and that competitors will start using the technology whether LUMINA does or not. The board expects a decision on next year's global advertising plan in one month.",
+  "task": "The chief marketing officer (judge) wants your team to analyze the benefits and risks of using AI-generated images in LUMINA's advertising around the world, explain the ethical issues involved, and make a recommendation the company can apply in all 60 countries.",
+  "questions": [
+   "Is a small \"illustrative\" label enough, or is it misleading anyway?",
+   "If one country bans these images and another doesn't, should we have one global rule or different rules by country?"
+  ],
+  "pis": [
+   {
+    "code": "MK:019",
+    "title": "Describe connections between company actions and results (e.g., influencing consumer buying behavior, gaining market share, etc.)",
+    "area": "MK",
+    "ideas": [
+     "marketing",
+     "marketing mix",
+     "four ps",
+     "product price place promotion",
+     "buying behavior",
+     "consumer behavior",
+     "target market",
+     "market segmentation"
+    ],
+    "elements": [
+     "identify the target market and buying motive",
+     "apply the marketing mix",
+     "link employee or company action to results",
+     "recommend a marketing action",
+     "identify the claim or tactic"
+    ],
+    "remedies": [
+     "research the target market and its buying motives",
+     "adjust the marketing mix to fit customers",
+     "train employees to support the desired customer experience"
+    ]
+   },
+   {
+    "code": "MK:014",
+    "title": "Explain factors that influence customer/client/business buying behavior",
+    "area": "MK",
+    "ideas": [
+     "marketing",
+     "marketing mix",
+     "four ps",
+     "product price place promotion",
+     "buying behavior",
+     "consumer behavior",
+     "target market",
+     "market segmentation"
+    ],
+    "elements": [
+     "identify the target market and buying motive",
+     "apply the marketing mix",
+     "link employee or company action to results",
+     "recommend a marketing action",
+     "identify the supply, demand or price factor"
+    ],
+    "remedies": [
+     "research the target market and its buying motives",
+     "adjust the marketing mix to fit customers",
+     "train employees to support the desired customer experience"
+    ]
+   },
+   {
+    "code": "EC:110",
+    "title": "Explain cultural considerations that impact global business relations",
+    "area": "EC",
+    "ideas": [
+     "globalization",
+     "global trade",
+     "exchange rates",
+     "trade alliances",
+     "cultural differences",
+     "cross-cultural communication",
+     "political environment",
+     "economic development"
+    ],
+    "elements": [
+     "identify the global factor involved",
+     "explain the cultural, political or economic difference",
+     "state the impact on business",
+     "recommend an adaptation",
+     "identify the personal quality or emotional challenge"
+    ],
+    "remedies": [
+     "research the target country's culture, politics and rules",
+     "partner with local experts and adapt products",
+     "train staff in cross-cultural communication"
+    ]
+   },
+   {
+    "code": "EI:038",
+    "title": "Explain ethical considerations in providing information",
+    "area": "EI",
+    "ideas": [
+     "data ethics",
+     "ethical use of information",
+     "informed consent",
+     "transparency in data collection",
+     "algorithmic bias",
+     "responsible data mining",
+     "customer data ethics",
+     "accuracy of information"
+    ],
+    "elements": [
+     "identify the information or data practice",
+     "decide whether it is honest, consented and fair",
+     "identify who could be harmed",
+     "recommend an ethical practice",
+     "identify the claim or tactic"
+    ],
+    "remedies": [
+     "tell people what data is collected and get their consent",
+     "report data and results accurately including bad news",
+     "anonymize or limit data to what is needed"
+    ]
+   },
+   {
+    "code": "BL:001",
+    "title": "Describe legal issues affecting businesses",
+    "area": "BL",
+    "ideas": [
+     "legal liability",
+     "limited liability",
+     "legal risk",
+     "indemnification",
+     "indemnity clause",
+     "limitation of liability",
+     "waiver and release",
+     "insurance coverage"
+    ],
+    "elements": [
+     "identify the legal issues present",
+     "identify who is liable and the exposure",
+     "weigh likelihood and cost",
+     "recommend protection",
+     "state the letter of the law"
+    ],
+    "remedies": [
+     "consult legal counsel on the main exposures",
+     "carry appropriate liability insurance",
+     "use contracts with indemnity and limitation clauses"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "atlas-freight",
+  "company": "ATLAS FREIGHT",
+  "level": "icdc",
+  "judge": "chief executive officer",
+  "hook": "A small payment would clear customs in two days instead of three weeks",
+  "role": "You are to assume the roles of the vice president of international operations and the director of ethics and compliance for ATLAS FREIGHT, a logistics company that moves goods for manufacturers and retailers in 30 countries. The chief executive officer (judge) wants your team to recommend how ATLAS should handle delays in a new market.",
+  "situation": "Eight months ago, ATLAS opened operations in a fast-growing country to serve three large electronics customers. The market is expected to bring in $40 million in revenue a year within five years. ATLAS promised its customers that shipments would clear customs within five days. Instead, ATLAS shipments are taking an average of 19 days to clear. A competitor's shipments clear in two or three days. A local customs broker has told ATLAS's country manager that the competitor pays customs clerks a \"processing fee\" of about $50 per shipment to stamp paperwork that is already complete. The broker says this is a normal part of doing business there and that ATLAS will keep losing time until it does the same. In the United States, where ATLAS is based, the law forbids bribing foreign officials to win or keep business, but it has a narrow exception for small \"facilitating payments\" made to speed up routine government actions. Several other countries where ATLAS operates ban these payments completely. ATLAS's code of conduct says employees must \"never offer anything of value to influence a government official,\" but it does not mention facilitating payments. One of the three electronics customers has warned that it will move its business to the competitor if delays continue past next quarter. The chief executive officer (judge) does not want to break the law, but also does not want to lose the market over what the broker calls a routine tip.",
+  "task": "The chief executive officer (judge) wants your team to analyze the economic and ethical issues involved, explain the risks of each option, and recommend how ATLAS FREIGHT should handle customs delays in this country and what its global policy should be.",
+  "questions": [
+   "If the payment is legal under U.S. law, why shouldn't we make it?",
+   "What do we tell the customer who is threatening to leave?"
+  ],
+  "pis": [
+   {
+    "code": "EC:140",
+    "title": "Discuss the impact of bribery and foreign monetary payments on business",
+    "area": "EC",
+    "ideas": [
+     "import export law",
+     "tariff",
+     "quota",
+     "embargo",
+     "trade sanctions",
+     "export license",
+     "customs duties",
+     "customs declaration"
+    ],
+    "elements": [
+     "identify the trade activity and countries involved",
+     "name the applicable rule such as tariff, license or FCPA",
+     "state the legal and financial consequence",
+     "recommend compliance steps",
+     "identify the competing interests"
+    ],
+    "remedies": [
+     "hire a customs broker and file the correct paperwork",
+     "obtain required export or import licenses",
+     "adopt an anti-bribery policy and train staff"
+    ]
+   },
+   {
+    "code": "EC:113",
+    "title": "Describe the impact of the political environment on world trade",
+    "area": "EC",
+    "ideas": [
+     "globalization",
+     "global trade",
+     "exchange rates",
+     "trade alliances",
+     "cultural differences",
+     "cross-cultural communication",
+     "political environment",
+     "economic development"
+    ],
+    "elements": [
+     "identify the global factor involved",
+     "explain the cultural, political or economic difference",
+     "state the impact on business",
+     "recommend an adaptation",
+     "identify the trade activity and countries involved"
+    ],
+    "remedies": [
+     "research the target country's culture, politics and rules",
+     "partner with local experts and adapt products",
+     "train staff in cross-cultural communication"
+    ]
+   },
+   {
+    "code": "EC:110",
+    "title": "Explain cultural considerations that impact global business relations",
+    "area": "EC",
+    "ideas": [
+     "globalization",
+     "global trade",
+     "exchange rates",
+     "trade alliances",
+     "cultural differences",
+     "cross-cultural communication",
+     "political environment",
+     "economic development"
+    ],
+    "elements": [
+     "identify the global factor involved",
+     "explain the cultural, political or economic difference",
+     "state the impact on business",
+     "recommend an adaptation",
+     "identify the personal quality or emotional challenge"
+    ],
+    "remedies": [
+     "research the target country's culture, politics and rules",
+     "partner with local experts and adapt products",
+     "train staff in cross-cultural communication"
+    ]
+   },
+   {
+    "code": "BL:126",
+    "title": "Describe the nature of customs regulations",
+    "area": "BL",
+    "ideas": [
+     "import export law",
+     "tariff",
+     "quota",
+     "embargo",
+     "trade sanctions",
+     "export license",
+     "customs duties",
+     "customs declaration"
+    ],
+    "elements": [
+     "identify the trade activity and countries involved",
+     "name the applicable rule such as tariff, license or FCPA",
+     "state the legal and financial consequence",
+     "recommend compliance steps",
+     "identify the agency and its authority"
+    ],
+    "remedies": [
+     "hire a customs broker and file the correct paperwork",
+     "obtain required export or import licenses",
+     "adopt an anti-bribery policy and train staff"
+    ]
+   },
+   {
+    "code": "RM:092",
+    "title": "Describe international considerations affecting risk management",
+    "area": "RM",
+    "ideas": [
+     "risk management",
+     "risk assessment",
+     "risk identification",
+     "risk mitigation",
+     "risk avoidance",
+     "risk transfer",
+     "risk retention",
+     "risk acceptance"
+    ],
+    "elements": [
+     "identify the risks",
+     "assess likelihood and impact",
+     "choose a response: avoid, reduce, transfer or accept",
+     "monitor and plan for contingencies",
+     "identify the trade activity and countries involved"
+    ],
+    "remedies": [
+     "identify and rank risks by likelihood and impact",
+     "reduce risk with controls, training and safeguards",
+     "transfer remaining risk with insurance or contracts"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "verity-wearables",
+  "company": "VERITY WEARABLES",
+  "level": "icdc",
+  "judge": "president",
+  "hook": "Users agreed to share 'anonymized' data. Should you sell it to insurers?",
+  "role": "You are to assume the roles of the director of data strategy and the chief privacy officer for VERITY WEARABLES, a company that makes fitness tracking watches and an app used by 12 million people in 25 countries. The president (judge) wants your team to analyze an offer to buy the company's user data and make a recommendation.",
+  "situation": "VERITY's watches track steps, heart rate, sleep and location. The watch sells for $149, and about 30% of users pay $7.99 a month for premium features in the app. Sales growth has slowed to 3% a year as competitors have released cheaper watches. Two companies want to buy VERITY's data. A large health insurance company has offered $18 million a year for anonymized activity and sleep data, which it would use to design wellness programs and set prices. A city planning firm has offered $4 million a year for anonymized location data to help cities plan bike lanes and parks. Together, the offers would increase VERITY's profit by about 40%. VERITY's terms of service, which every user accepts, say the company may share \"anonymized and aggregated data with partners.\" Few users read the terms. Privacy researchers have shown that location data can sometimes be traced back to individual people, even after names are removed, by matching where a person sleeps and works. Privacy laws differ among VERITY's 25 countries, and some require users to give separate permission before their health data is shared. The president (judge) believes users have already agreed to this kind of sharing and that the city planning offer in particular does public good. The chief privacy officer is concerned that users would feel betrayed if they learned their health data was helping an insurer set prices.",
+  "task": "The president (judge) wants your team to analyze the benefits and risks of selling VERITY's user data, explain the legal and ethical issues involved, and recommend whether to accept either offer and under what conditions.",
+  "questions": [
+   "If users already agreed in our terms of service, why would we need to ask them again?",
+   "Is there a way to earn money from our data that users would actually welcome?"
+  ],
+  "pis": [
+   {
+    "code": "NF:111",
+    "title": "Explain the role of ethics in information management",
+    "area": "NF",
+    "ideas": [
+     "data ethics",
+     "ethical use of information",
+     "informed consent",
+     "transparency in data collection",
+     "algorithmic bias",
+     "responsible data mining",
+     "customer data ethics",
+     "accuracy of information"
+    ],
+    "elements": [
+     "identify the information or data practice",
+     "decide whether it is honest, consented and fair",
+     "identify who could be harmed",
+     "recommend an ethical practice",
+     "identify what data and which law applies"
+    ],
+    "remedies": [
+     "tell people what data is collected and get their consent",
+     "report data and results accurately including bad news",
+     "anonymize or limit data to what is needed"
+    ]
+   },
+   {
+    "code": "NF:076",
+    "title": "Explain legal issues associated with information management",
+    "area": "NF",
+    "ideas": [
+     "data privacy",
+     "data breach",
+     "personally identifiable information",
+     "gdpr",
+     "ccpa",
+     "hipaa",
+     "coppa",
+     "privacy policy"
+    ],
+    "elements": [
+     "identify what data and which law applies",
+     "describe the risk or breach",
+     "state notification and legal duties",
+     "recommend safeguards",
+     "identify the type of IP at stake"
+    ],
+    "remedies": [
+     "notify affected customers and regulators as the law requires",
+     "encrypt data and restrict access to those who need it",
+     "publish a clear privacy policy and get consent"
+    ]
+   },
+   {
+    "code": "NF:150",
+    "title": "Discuss the importance of ethics in data mining",
+    "area": "NF",
+    "ideas": [
+     "data ethics",
+     "ethical use of information",
+     "informed consent",
+     "transparency in data collection",
+     "algorithmic bias",
+     "responsible data mining",
+     "customer data ethics",
+     "accuracy of information"
+    ],
+    "elements": [
+     "identify the information or data practice",
+     "decide whether it is honest, consented and fair",
+     "identify who could be harmed",
+     "recommend an ethical practice",
+     "identify what data and which law applies"
+    ],
+    "remedies": [
+     "tell people what data is collected and get their consent",
+     "report data and results accurately including bad news",
+     "anonymize or limit data to what is needed"
+    ]
+   },
+   {
+    "code": "OP:518",
+    "title": "Comply with strategies to protect digital customer data (e.g., information about customers, customers' credit-card numbers, passwords, customer transactions)",
+    "area": "OP",
+    "ideas": [
+     "data privacy",
+     "data breach",
+     "personally identifiable information",
+     "gdpr",
+     "ccpa",
+     "hipaa",
+     "coppa",
+     "privacy policy"
+    ],
+    "elements": [
+     "identify what data and which law applies",
+     "describe the risk or breach",
+     "state notification and legal duties",
+     "recommend safeguards",
+     "identify the asset or information to protect"
+    ],
+    "remedies": [
+     "notify affected customers and regulators as the law requires",
+     "encrypt data and restrict access to those who need it",
+     "publish a clear privacy policy and get consent"
+    ]
+   },
+   {
+    "code": "CR:017",
+    "title": "Explain the role of ethics in customer relationship management",
+    "area": "CR",
+    "ideas": [
+     "customer service",
+     "customer relations",
+     "customer relationship management",
+     "crm",
+     "customer satisfaction",
+     "customer loyalty",
+     "customer retention",
+     "service orientation"
+    ],
+    "elements": [
+     "identify the customer need or relationship issue",
+     "show a service-minded response",
+     "tie it to loyalty and business results",
+     "recommend a follow-up action",
+     "identify the information or data practice"
+    ],
+    "remedies": [
+     "train staff in service skills and empathy",
+     "follow up with customers and collect feedback",
+     "use CRM to track needs and history"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kestrel-air",
+  "company": "KESTREL AIR",
+  "level": "icdc",
+  "judge": "chief executive officer",
+  "hook": "Cut 18 small-town routes, some with no other air service?",
+  "role": "You are to assume the roles of the director of network planning and the director of community relations for KESTREL AIR, a regional airline with 90 aircraft serving 64 cities. The chief executive officer (judge) wants your team to recommend how KESTREL should respond to a pilot shortage that will force it to cut flights.",
+  "situation": "Like many airlines, KESTREL cannot hire pilots fast enough. Larger airlines are offering higher pay, and 70 KESTREL pilots have left in the past year. The airline will have to cut about 15% of its flights starting in six months. The network planning team has identified 18 routes to small cities that lose a combined $11 million a year. Cutting them would solve most of the pilot problem and return KESTREL to profit. For six of these cities, KESTREL is the only airline, and the nearest other airport is more than three hours away by car. Local hospitals, universities and two large manufacturers in those cities rely on the flights. Five of the six cities are served under a government program that pays KESTREL a subsidy to keep flying there. The program ends in 14 months unless it is renewed, and its future is uncertain. Mayors from several of the cities have contacted KESTREL, and a state senator has asked the airline to \"remember the communities that built it.\" KESTREL began 40 years ago as a two-plane airline in one of these towns. The chief executive officer (judge) is weighing the airline's survival against its responsibility to the communities it serves. Investors expect a plan within the month, and any change must be explained to employees, customers, communities and government officials at the same time.",
+  "task": "The chief executive officer (judge) wants your team to recommend which flights KESTREL AIR should cut or keep, explain how the change should be planned and managed, and explain how the airline should balance its business needs with its responsibility to the communities it serves.",
+  "questions": [
+   "Should we tell the six communities before or after we announce to investors?",
+   "If the government subsidy program is renewed, would your recommendation change?"
+  ],
+  "pis": [
+   {
+    "code": "SM:095",
+    "title": "Explain the nature of change management",
+    "area": "SM",
+    "ideas": [
+     "change management",
+     "change management lifecycle",
+     "organizational change",
+     "resistance to change",
+     "innovation",
+     "organizational learning",
+     "stakeholder buy-in",
+     "change agent"
+    ],
+    "elements": [
+     "state the reason for the change",
+     "identify who is affected and likely resistance",
+     "plan communication, training and rollout",
+     "measure adoption and reinforce",
+     "state the goal or objective"
+    ],
+    "remedies": [
+     "explain the reason and vision for change early",
+     "involve affected employees and address concerns",
+     "pilot, train and roll out in phases"
+    ]
+   },
+   {
+    "code": "SM:063",
+    "title": "Discuss the nature of managerial planning",
+    "area": "SM",
+    "ideas": [
+     "management",
+     "managerial planning",
+     "organizing",
+     "staffing",
+     "directing",
+     "managerial control",
+     "management functions",
+     "strategic planning"
+    ],
+    "elements": [
+     "state the goal or objective",
+     "plan and organize resources and roles",
+     "direct and staff people to execute",
+     "control by measuring results and correcting",
+     "describe the business model or activity"
+    ],
+    "remedies": [
+     "set clear measurable goals and a written plan",
+     "assign roles, resources and deadlines",
+     "track results against standards with regular reviews"
+    ]
+   },
+   {
+    "code": "EC:070",
+    "title": "Explain the role of business in society",
+    "area": "EC",
+    "ideas": [
+     "corporate social responsibility",
+     "csr",
+     "triple bottom line",
+     "stakeholder theory",
+     "shareholder theory",
+     "sustainability",
+     "philanthropy",
+     "community involvement"
+    ],
+    "elements": [
+     "identify the stakeholders affected",
+     "weigh profit against social and environmental impact",
+     "describe the long-term benefit or risk",
+     "recommend a CSR action",
+     "describe the business model or activity"
+    ],
+    "remedies": [
+     "adopt a CSR program tied to company values and community needs",
+     "source from ethical, sustainable suppliers",
+     "measure and publicly report social and environmental impact"
+    ]
+   },
+   {
+    "code": "EC:008",
+    "title": "Determine the relationship between government and business",
+    "area": "EC",
+    "ideas": [
+     "gross domestic product",
+     "gdp",
+     "inflation",
+     "deflation",
+     "recession",
+     "business cycle",
+     "unemployment rate",
+     "interest rates"
+    ],
+    "elements": [
+     "identify the economic indicator or system",
+     "explain what it measures and its direction",
+     "state how it affects business and customers",
+     "recommend how the business should adapt",
+     "identify the agency and its authority"
+    ],
+    "remedies": [
+     "adjust pricing and budgets as costs and demand change",
+     "reduce debt exposure when rates rise",
+     "diversify products and markets"
+    ]
+   },
+   {
+    "code": "EI:137",
+    "title": "Assess long-term value and impact of actions on others",
+    "area": "EI",
+    "ideas": [
+     "corporate social responsibility",
+     "csr",
+     "triple bottom line",
+     "stakeholder theory",
+     "shareholder theory",
+     "sustainability",
+     "philanthropy",
+     "community involvement"
+    ],
+    "elements": [
+     "identify the stakeholders affected",
+     "weigh profit against social and environmental impact",
+     "describe the long-term benefit or risk",
+     "recommend a CSR action",
+     "state the dilemma and the competing values"
+    ],
+    "remedies": [
+     "adopt a CSR program tied to company values and community needs",
+     "source from ethical, sustainable suppliers",
+     "measure and publicly report social and environmental impact"
+    ]
+   }
+  ]
+ }
+]

@@ -4,7 +4,7 @@ import { clustersFor } from "../data/piConceptGraph";
 import { coachFor } from "../data/piCoach";
 import { piTitle } from "../data/pis";
 import type { Level } from "../level";
-import { grade, type Grade, type Line, type Who } from "../grader";
+import type { Grade, Line, Who } from "../grader";
 import { extractEntities } from "../grader/entities";
 import { count, has, hits, norm, words } from "../grader/text";
 
@@ -15,10 +15,8 @@ import { count, has, hits, norm, words } from "../grader/text";
       indicator the first time it hears it, notes the numbers you bring, frowns at hedging,
       and, at State and ICDC, cuts in when an indicator is still missing halfway through or
       when one partner has held the floor too long.
-   2. Asking (pickQuestions): when you finish, it grades what it heard so far and turns the
-      weakest parts of the form into questions about THIS case. District asks the case's own
-      two questions; State swaps one for a probe at your weakest spot; ICDC asks two probes,
-      a stress test, and aims one at the quieter partner.
+   2. Asking (pickQuestions): the two questions printed in the case's judge packet, asked in
+      order after the presentation, the same at every level, just like competition.
    3. Weighing answers (judgeAnswers): each question knows what it was probing for, so the
       answer is checked for exactly that, tied to the case, with enough substance.
    4. The verdict (closing): a short spoken summary like a judge gives at the end: your
@@ -53,12 +51,6 @@ export interface AnswerCheck {
 /* ---------------- shared bits ---------------- */
 
 const HEDGE = ["maybe", "i guess", "kind of", "sort of", "not sure", "possibly", "i think maybe", "probably"];
-const COST = ["cost", "costs", "budget", "$", "dollars", "spend", "invest", "afford", "per month", "per year", "save", "savings"];
-const MEASURE = ["measure", "track", "goal", "target", "kpi", "survey", "metric", "percent", "%", "rate", "benchmark", "results", "within", "by the end"];
-const RISK = ["risk", "if it fails", "backup", "plan b", "contingency", "worst case", "downside", "liability", "lawsuit", "mitigate", "if that happens"];
-const DECIDE = ["we recommend", "first", "the most important", "priority", "we would start", "because", "tomorrow", "right away"];
-const UNIQUE = ["unlike", "different", "no one else", "nobody else", "new", "our own", "we call it", "named", "pilot", "partner with"];
-const WHOWHEN = ["manager", "owner", "hr", "team", "staff", "week", "month", "day", "quarter", "by"];
 
 const short = (code: string) => {
   const cl = clustersFor(code)[0];
@@ -66,7 +58,6 @@ const short = (code: string) => {
   const t = piTitle(code) || code;
   return t.length > 48 ? `${t.slice(0, 46).replace(/\s+\S*$/, "")}…` : t.toLowerCase();
 };
-const title = (code: string) => piTitle(code) || code;
 const company = (c: PracticeCase) => c.title;
 const pick = <T,>(xs: readonly T[], seed: number) => xs[Math.abs(seed) % xs.length];
 
@@ -160,99 +151,17 @@ export function reactTo(st: ListenState, c: PracticeCase, lines: Line[], line: L
 
 /* ---------------- 2. asking ---------------- */
 
-interface Gap {
-  probe: Probe;
-  severity: number;
-  code?: string;
-}
-
-function gaps(c: PracticeCase, g: Grade): Gap[] {
-  const out: Gap[] = [];
-  const pct = (id: string) => {
-    const max = RUBRIC.find((r) => r.id === id)?.max ?? 1;
-    return (g.rows[id]?.score ?? 0) / max;
-  };
-  RUBRIC.filter((r) => r.group === "pi").forEach((r, k) => {
-    const code = c.pis[k];
-    if (code) out.push({ probe: "pi", code, severity: (1 - pct(r.id)) * 1.25 });
-  });
-  out.push({ probe: "cost", severity: 1 - pct("practical") });
-  out.push({ probe: "measure", severity: 1 - pct("effective") });
-  out.push({ probe: "risk", severity: 1 - pct("critical") });
-  out.push({ probe: "decide", severity: 1 - pct("decision") });
-  out.push({ probe: "unique", severity: (1 - pct("unique")) * 0.8 });
-  return out.sort((a, b) => b.severity - a.severity);
-}
-
-function probeQ(c: PracticeCase, gap: Gap, level: Level, missed: boolean): JudgeQ {
-  const e = extractEntities(c);
-  const co = company(c);
-  const who = e.stakeholders[0] ?? "your staff";
-  const money = e.money[0] ? `$${e.money[0]}` : null;
-  switch (gap.probe) {
-    case "pi": {
-      const code = gap.code!;
-      const cl = clustersFor(code);
-      const keys = [...cl.flatMap((x) => [...x.canonical, ...x.colloquial, ...x.remedyKeys]), ...coachFor(code).keys];
-      const text = missed
-        ? level === "icdc"
-          ? `You didn't touch on ${short(code)}. If I'm the ${c.judge} at ${co}, why should that matter to me, and what would you actually do about it?`
-          : `I didn't hear much about ${short(code)}. How does it apply to ${co}?`
-        : level === "icdc"
-          ? `You mentioned ${short(code)}. Walk me through exactly how it affects ${who} here, and what you'd put in place.`
-          : `Can you say more about ${short(code)} and how it applies to our situation?`;
-      return { text, probe: "pi", code, keys: keys.length ? keys : title(code).toLowerCase().split(/\W+/).filter((w) => w.length > 4) };
-    }
-    case "cost":
-      return { text: level === "icdc" ? `What will your plan cost ${co}${money ? `, given the ${money} in front of us` : ""}, and who exactly is responsible for each step?` : "What would your plan cost, and who would be in charge of it?", probe: "cost", keys: [...COST, ...WHOWHEN] };
-    case "measure":
-      return { text: level === "icdc" ? "Six months from now, what number tells me this worked? How will you track it?" : "How would you know your plan is working?", probe: "measure", keys: MEASURE };
-    case "risk":
-      return { text: level === "icdc" ? "What's the biggest risk in your plan, and what do you do if it happens?" : "Is there any risk in your plan we should think about?", probe: "risk", keys: RISK };
-    case "decide":
-      return { text: "If you could only do one thing tomorrow morning, which would it be, and why?", probe: "decide", keys: DECIDE };
-    case "unique":
-      return { text: `What makes your idea different from what any other company in ${co}'s spot would do?`, probe: "unique", keys: UNIQUE };
-    default:
-      return { text: `Say I only approve half the budget. What do you cut, and what has to stay?`, probe: "stress", keys: [...DECIDE, ...COST, "cut", "keep", "stay", "essential", "phase"] };
-  }
-}
-
-/** The judge's two questions, chosen from what was (and wasn't) said. */
-export function pickQuestions(c: PracticeCase, lines: Line[], level: Level, names: Record<Who, string>): JudgeQ[] {
-  const scripted: JudgeQ[] = c.questions.map((text) => ({ text, probe: "scripted", keys: [] }));
-  if (level === "district") return scripted.slice(0, 2);
-
-  const present = lines.filter((l) => l.part === "present");
-  const g = grade(c, present, { minutes: Math.max(1, (present.at(-1)?.at ?? 60_000) / 60_000) });
-  const heard = new Set(piOrder(c, present.map((l) => l.text).join(" ")));
-  const list = gaps(c, g);
-  const qs: JudgeQ[] = [];
-  const top = list[0];
-
-  if (level === "state") {
-    qs.push(scripted[0]);
-    qs.push(probeQ(c, top, level, top.probe === "pi" && !heard.has(top.code!)));
-  } else {
-    qs.push(probeQ(c, top, level, top.probe === "pi" && !heard.has(top.code!)));
-    // second: the next gap of a different kind, or a stress test if everything else is strong
-    const second = list.find((x) => x.probe !== top.probe && x.severity > 0.35);
-    qs.push(second ? probeQ(c, second, level, second.probe === "pi" && !heard.has(second.code!)) : probeQ(c, { probe: "stress", severity: 0 }, level, false));
-  }
-
-  // aim one question at the quieter partner, like real judges do
-  const share = g.stats.share;
-  if (Math.min(share.a, share.b) < 0.35 && present.length) {
-    const quiet: Who = share.a < share.b ? "a" : "b";
-    const k = qs.length - 1;
-    qs[k] = { ...qs[k], to: quiet, text: `${names[quiet]}, ${qs[k].text.charAt(0).toLowerCase()}${qs[k].text.slice(1)}` };
-  }
-  return qs;
+/** The judge's questions: the two printed in the case's judge packet, asked after the
+    presentation in order, at every level, exactly as at a real competition. */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- same call shape as before; the packet decides
+export function pickQuestions(c: PracticeCase, _lines?: Line[], _level?: Level, _names?: Record<Who, string>): JudgeQ[] {
+  return c.questions.map((text) => ({ text, probe: "scripted" as const, keys: [] }));
 }
 
 /* ---------------- 3. weighing answers ---------------- */
 
-export function judgeAnswers(c: PracticeCase, qs: JudgeQ[], lines: Line[]): AnswerCheck[] {
+/** `ai`: the AI judge's 0–10 per answer; when present it decides whether each answer landed. */
+export function judgeAnswers(c: PracticeCase, qs: JudgeQ[], lines: Line[], ai?: number[]): AnswerCheck[] {
   const e = extractEntities(c);
   const caseWords = [...e.company, ...e.stakeholders, ...e.money, ...e.dispute].filter(Boolean);
   return qs.map((q, i) => {
@@ -262,11 +171,13 @@ export function judgeAnswers(c: PracticeCase, qs: JudgeQ[], lines: Line[]): Answ
     const w = words(text);
     const answered = w >= 6;
     const keyHits = q.keys.length ? hits(text, q.keys) : [];
-    const hit = q.probe === "scripted" ? w >= 25 : keyHits.length >= (q.probe === "pi" ? 2 : 1) && w >= 15;
+    const aiScore = ai?.[i];
+    const hit = aiScore !== undefined ? aiScore >= 6 : q.probe === "scripted" ? w >= 25 : keyHits.length >= (q.probe === "pi" ? 2 : 1) && w >= 15;
     const grounded = caseWords.some((x) => has(text, x));
     const rightPerson = !q.to || said.some((l) => l.who === q.to);
     let note: string;
-    if (q.probe === "scripted" && answered && !hit) note = "A thin answer. Answer the question in your first sentence, give one reason, then tie it to a fact from the case.";
+    if (aiScore !== undefined && answered) note = aiScore >= 8 ? "Strong: a direct answer with sound reasoning, tied to the case." : aiScore >= 6 ? "Good answer. To make it great, give the reason with a \"because\" and name a fact from the case." : aiScore >= 3 ? "Partly answered. Answer the exact question in your first sentence, then give one reason tied to the case." : "This didn't really answer what was asked. Lead with a direct answer, then one reason.";
+    else if (q.probe === "scripted" && answered && !hit) note = "A thin answer. Answer the question in your first sentence, give one reason, then tie it to a fact from the case.";
     else if (!answered) note = "No real answer came through. Even a short, direct answer beats silence: answer first, then give one reason.";
     else if (!rightPerson) note = "The judge asked one partner by name and the other answered. At ICDC that reads as one person carrying the team.";
     else if (hit && grounded) note = `Strong: you answered what was asked${keyHits.length ? ` (${keyHits.slice(0, 2).map((k) => `"${k}"`).join(", ")})` : ""} and tied it to the case.`;

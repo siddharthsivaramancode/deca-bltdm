@@ -7,6 +7,9 @@ import { grade, heardSoFar, type Grade, type Line, type Part, type Who } from "@
 import { hush, isMuted, setMuted, speak, useListener } from "@/lib/speech";
 import { send, useTeamEvent, type Seat } from "@/lib/team";
 import type { JudgeQ } from "@/lib/judge/brain";
+import { aiGrade, warmJudge } from "@/lib/judge/ai";
+import { bigJudge, bigWanted } from "@/lib/judge/big";
+import { RUBRIC } from "@/lib/data/event";
 import { BTN } from "./RoomShell";
 
 /* The fifteen minutes in front of the judge, for real: you talk, it writes down what you say and
@@ -19,6 +22,10 @@ export interface RoundResult {
   minutes: number;
   /** the questions the judge actually asked, with what each was probing for */
   asked: JudgeQ[];
+  /** the AI judge's 0–10 for each answer, when it ran */
+  answers?: number[];
+  /** the big judge's spoken feedback, when this device runs it */
+  verdict?: string;
 }
 
 const MS = 15 * 60_000;
@@ -152,31 +159,41 @@ export function LiveRound({
       // ticks you made by hand count as covered for the cap rules, even if the mic missed them
       local.covered = [...new Set([...local.covered, ...manual])];
 
-      // The judge's form comes from the AI when it is configured. If the request fails or the
-      // response is malformed, the script grade already in hand fills the form instead.
+      // The AI judge (a DECA-trained model running on this device) scores the indicators and the
+      // answers. If it can't run here, the script grade already in hand fills the form instead.
       let final = local;
+      let answers: number[] | undefined;
       try {
-        const res = await fetch("/api/grade", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ caseId: c.id, lines: ls, minutes, plan, names }),
-          signal: AbortSignal.timeout(40_000),
-        });
-        if (res.ok) {
-          const data = (await res.json()) as { ok?: boolean; grade?: Grade };
-          if (data?.ok && data.grade?.rows) {
-            final = {
-              ...local,
-              rows: data.grade.rows,
-              total: data.grade.total,
-              covered: [...new Set([...local.covered, ...(data.grade.covered ?? [])])],
-            };
-          }
-        }
+        onJudge?.("Thank you both. Give me a moment to fill in my form.");
+        const r = await Promise.race([
+          aiGrade(c, ls, local, qsRef.current.map((q) => q.text)),
+          new Promise<never>((_, no) => setTimeout(() => no(new Error("timeout")), 60_000)),
+        ]);
+        final = { ...r.grade, covered: [...new Set([...r.grade.covered, ...manual])] };
+        answers = r.answers;
       } catch {
-        // offline, timed out, or the route was unreachable: keep the script grade
+        // no model on this device (or it timed out): keep the script grade
       }
-      onDone({ lines: ls, grade: final, minutes, asked: qsRef.current });
+      // the big judge, if this device downloaded it: solution, competencies, overall, and the verdict
+      let verdict: string | undefined;
+      if (bigWanted()) {
+        try {
+          onJudge?.("One more moment while I write up my feedback.");
+          const qsText = qsRef.current.map((q) => q.text);
+          const b = await Promise.race([
+            bigJudge(c, ls, final, qsText, names),
+            new Promise<never>((_, no) => setTimeout(() => no(new Error("timeout")), 120_000)),
+          ]);
+          const rows = { ...final.rows, ...b.rows };
+          final = { ...final, rows, total: RUBRIC.reduce((t, r) => t + (rows[r.id]?.score ?? 0), 0) };
+          verdict = b.verdict || undefined;
+          // your partner sees the same form, even if their device can't run the big judge
+          if (pair) send("round:big", { rows, total: final.total, verdict, answers });
+        } catch {
+          // keep the small model's form
+        }
+      }
+      onDone({ lines: ls, grade: final, minutes, asked: qsRef.current, answers, verdict });
     },
     [c, plan, manual, onDone, onJudge, pair, names],
   );
@@ -194,6 +211,7 @@ export function LiveRound({
 
   // the judge opens the meeting, like the case says, then the floor is yours
   const begin = async () => {
+    warmJudge();
     const t = startAt ?? Date.now();
     setStartedAt(t);
     setNow(t);

@@ -1,0 +1,19 @@
+{
+ "before": {
+  "n": 556,
+  "mae": 4.26895517488185,
+  "spearman": 0.2769169849831924,
+  "within2": 0.302158273381295
+ },
+ "after": {
+  "n": 556,
+  "mae": 1.6789698409412404,
+  "spearman": 0.7784666465545764,
+  "within2": 0.7032374100719424
+ },
+ "base": "cross-encoder/ms-marco-MiniLM-L6-v2",
+ "hold_cases": [
+  "corner-slice",
+  "happy-tails"
+ ]
+}
