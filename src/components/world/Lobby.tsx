@@ -460,29 +460,9 @@ function Controller({
       partner.current.root.rotation.y = p.current.yaw;
       partner.current.pose(p.current.phase, pm, t + 1.3);
     } else if (partner.current) {
+      // no partner in the lobby right now: nobody follows you around
       wasReal.current = false;
-      partner.current.root.visible = real !== "away";
-      const goal = s.trail[Math.max(0, s.trail.length - 7)];
-      const gx = goal.x - p.current.x;
-      const gz = goal.z - p.current.z;
-      const d = Math.hypot(gx, gz);
-      // keep a friendly arm's length from you
-      const toMe = Math.hypot(s.x - p.current.x, s.z - p.current.z);
-      const pm = d > 0.35 && toMe > 1.15 ? Math.min(1, d / 1.2) : 0;
-      if (pm > 0) {
-        const step = SPEED * 1.05 * pm * dt;
-        p.current.x += (gx / d) * step;
-        p.current.z += (gz / d) * step;
-        p.current.yaw = lerpAngle(p.current.yaw, Math.atan2(gx, gz), 1 - Math.exp(-10 * dt));
-        p.current.phase += step / 0.28;
-        keepOut(p.current);
-      } else {
-        // idle: look at your partner
-        p.current.yaw = lerpAngle(p.current.yaw, Math.atan2(s.x - p.current.x, s.z - p.current.z), 1 - Math.exp(-3 * dt));
-      }
-      partner.current.root.position.set(p.current.x, 0, p.current.z);
-      partner.current.root.rotation.y = p.current.yaw;
-      partner.current.pose(p.current.phase, pm, t + 1.3);
+      partner.current.root.visible = false;
     }
 
     // camera: high three-quarter follow, pulled back on tall screens
@@ -504,7 +484,7 @@ function Controller({
     ROOMS.forEach((r, i) => place(labels.current.doors[i], r.x, 3.95, -4.9));
     place(labels.current.me, s.x, 1.6, s.z);
     place(labels.current.partner, p.current.x, 1.5, p.current.z);
-    if (labels.current.partner && real === "away") labels.current.partner.style.opacity = "0";
+    if (labels.current.partner && (!real || real === "away")) labels.current.partner.style.opacity = "0";
   });
   return null;
 }

@@ -11,8 +11,8 @@ import { useEffect, useState } from "react";
    see supabase/progress.sql). Each key carries the time it last changed, so when you sign in
    on a new device the newer copy of each key wins, key by key, and nothing is lost.
 
-   Sign-in is a one-time email link (or the 6-digit code from that email if the template
-   includes it). No passwords. Signed out, the app works exactly as before, on this device. */
+   You log in with an email and a password (or choose to play without an account, in which
+   case everything stays on this device as before). */
 
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -148,6 +148,8 @@ async function pullAndMerge(): Promise<boolean> {
 /* ---------------- account ---------------- */
 
 let started = false;
+let ready = false; // the stored session has been checked
+let quiet = false; // the login page merges itself and decides where to go; don't reload under it
 /** Call once on the client. Restores the session, merges, and keeps saving after every change. */
 export function startCloud() {
   if (started || !CLOUD || typeof window === "undefined") return;
@@ -159,7 +161,7 @@ export function startCloud() {
     session = s;
     status = s ? "idle" : "off";
     notify();
-    if (s && (fresh || was !== s.user.id)) {
+    if (s && (fresh || was !== s.user.id) && !quiet) {
       const changed = await pullAndMerge();
       // most rooms read their saved state once on mount; reload so they show the merged progress
       if (changed && !sessionStorage.getItem("verdict-merged")) {
@@ -168,17 +170,77 @@ export function startCloud() {
       }
     }
   };
-  sb.auth.getSession().then(({ data }) => onSession(data.session, true));
+  sb.auth.getSession().then(({ data }) => {
+    ready = true;
+    onSession(data.session, true);
+  });
   sb.auth.onAuthStateChange((event, s) => {
     if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") onSession(s, event === "SIGNED_IN");
   });
 }
 
-export async function sendLink(email: string) {
-  return cloudClient().auth.signInWithOtp({ email, options: { emailRedirectTo: `${location.origin}/world`, shouldCreateUser: true } });
+const GUEST = "verdict-guest"; // not a "verdict." key: never synced
+export const isGuest = () => typeof window !== "undefined" && localStorage.getItem(GUEST) === "1";
+export const playAsGuest = () => localStorage.setItem(GUEST, "1");
+
+const friendly = (m: string) =>
+  /invalid login/i.test(m)
+    ? "That email and password don't match."
+    : /already registered|already exists/i.test(m)
+      ? "There's already an account with that email. Log in instead."
+      : /not confirmed/i.test(m)
+        ? "Confirm your email first: open the link we sent you, then log in."
+        : /password should be|at least/i.test(m)
+          ? "Use a password with at least 6 characters."
+          : /rate|too many/i.test(m)
+            ? "Too many tries just now. Wait a minute and try again."
+            : "Something went wrong. Check your connection and try again.";
+
+/** Log in, then bring this device's progress and the account's together before playing. */
+export async function logIn(email: string, password: string): Promise<{ error?: string }> {
+  startCloud();
+  quiet = true;
+  const { data, error } = await cloudClient().auth.signInWithPassword({ email, password });
+  if (error || !data.session) {
+    quiet = false;
+    return { error: friendly(error?.message ?? "") };
+  }
+  session = data.session;
+  status = "idle";
+  await pullAndMerge();
+  quiet = false;
+  localStorage.removeItem(GUEST);
+  return {};
 }
-export async function verifyCode(email: string, token: string) {
-  return cloudClient().auth.verifyOtp({ email, token, type: "email" });
+
+/** Create an account. If the project asks people to confirm their email, there's no session yet. */
+export async function signUp(email: string, password: string): Promise<{ error?: string; confirm?: boolean }> {
+  startCloud();
+  quiet = true;
+  const { data, error } = await cloudClient().auth.signUp({ email, password, options: { emailRedirectTo: `${location.origin}/login` } });
+  if (error) {
+    quiet = false;
+    return { error: friendly(error.message) };
+  }
+  if (!data.session) {
+    quiet = false;
+    return { confirm: true };
+  }
+  session = data.session;
+  status = "idle";
+  await pullAndMerge();
+  quiet = false;
+  localStorage.removeItem(GUEST);
+  return {};
+}
+
+export async function sendReset(email: string): Promise<{ error?: string }> {
+  const { error } = await cloudClient().auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/login?reset=1` });
+  return error ? { error: friendly(error.message) } : {};
+}
+export async function setNewPassword(password: string): Promise<{ error?: string }> {
+  const { error } = await cloudClient().auth.updateUser({ password });
+  return error ? { error: friendly(error.message) } : {};
 }
 /** Signing out keeps everything on this device; it only stops syncing. */
 export async function signOut() {
@@ -199,5 +261,5 @@ export function useAccount() {
     };
   }, []);
   const last = typeof window !== "undefined" ? Number(localStorage.getItem(LAST) ?? 0) : 0;
-  return { email: session?.user.email ?? null, signedIn: !!session, status, last, available: CLOUD };
+  return { email: session?.user.email ?? null, signedIn: !!session, status, last, available: CLOUD, ready: ready || !CLOUD };
 }

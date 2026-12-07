@@ -437,7 +437,7 @@ function Cast({
       me.current.pose(phase.current, moving.current, t);
     }
 
-    /* ---- your partner: follows, then takes their place at the spot ---- */
+    /* ---- your partner: shown only when they're really in this room on their own device ---- */
     const last = trail.current[trail.current.length - 1];
     if (Math.hypot(last.x - s.x, last.z - s.z) > 0.15) {
       trail.current.push({ x: s.x, z: s.z });
@@ -453,7 +453,14 @@ function Cast({
     const gd = Math.hypot(gx, gz);
     const toMe = Math.hypot(s.x - pp.x, s.z - pp.z);
     let pm = gd > 0.2 && (spot || toMe > 1.1) ? Math.min(1, gd / 1.0) : 0;
+    const here = !!real && real !== "away";
     if (real && real !== "away") {
+      if (partner.current && !partner.current.root.visible) {
+        // they just walked in: appear where they are, don't slide in from somewhere else
+        pp.x = real.x;
+        pp.z = real.z;
+        pp.yaw = real.yaw;
+      }
       const k = 1 - Math.exp(-12 * dt);
       const dx = real.x - pp.x;
       const dz = real.z - pp.z;
@@ -473,7 +480,7 @@ function Cast({
       pp.yaw = lerpAngle(pp.yaw, spot ? spot.face : Math.atan2(s.x - pp.x, s.z - pp.z), 1 - Math.exp(-4 * dt));
     }
     if (partner.current) {
-      partner.current.root.visible = real !== "away";
+      partner.current.root.visible = here;
       partner.current.root.position.set(pp.x, 0, pp.z);
       partner.current.root.rotation.y = pp.yaw;
       partner.current.pose(pp.phase, pm, t + 1.3);

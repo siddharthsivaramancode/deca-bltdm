@@ -12,7 +12,7 @@ const LEVELS: { id: Profile["level"]; label: string }[] = [
   { id: "icdc", label: "ICDC" },
 ];
 
-const STEPS = ["name", "partner", "look"] as const;
+const STEPS = ["name", "look"] as const;
 
 export function Onboarding() {
   const router = useRouter();
@@ -43,7 +43,6 @@ export function Onboarding() {
   }, [step]);
 
   const canNext = step === 0 ? name.trim().length > 0 : true;
-  const partnerColor = COLORS[(COLORS.indexOf(color) + 3) % COLORS.length];
 
   const next = () => {
     if (!canNext) return;
@@ -56,8 +55,7 @@ export function Onboarding() {
 
   const prompts = [
     { q: "Who's on the case?", sub: "Your first name is plenty." },
-    { q: `Nice to meet you, ${name.trim() || "friend"}. Who's your partner?`, sub: "BLTDM is a team event. You can add them later." },
-    { q: "Pick your look.", sub: "And tell us where you're competing next." },
+    { q: `Nice to meet you, ${name.trim() || "friend"}. Pick your look.`, sub: "And tell us where you're competing next. Invite your partner from the lobby." },
   ];
 
   return (
@@ -68,20 +66,8 @@ export function Onboarding() {
         {/* the characters */}
         <div className="mb-2 flex items-end justify-center gap-1">
           <motion.div layout transition={{ type: "spring", stiffness: 300, damping: 20 }}>
-            <Bean color={color} size={step === 2 ? 118 : 96} wave={step === 0} />
+            <Bean color={color} size={step === 1 ? 118 : 96} wave={step === 0} />
           </motion.div>
-          <AnimatePresence>
-            {step >= 1 && (
-              <motion.div
-                initial={{ x: 60, opacity: 0, rotate: 10 }}
-                animate={{ x: 0, opacity: 1, rotate: 0 }}
-                exit={{ x: 60, opacity: 0 }}
-                transition={{ type: "spring", stiffness: 260, damping: 16 }}
-              >
-                <Bean color={partnerColor} size={step === 2 ? 104 : 88} wave={step === 1} />
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
 
         <form
@@ -122,16 +108,6 @@ export function Onboarding() {
                 />
               )}
               {step === 1 && (
-                <input
-                  ref={input}
-                  value={partner}
-                  onChange={(e) => setPartner(e.target.value.slice(0, 24))}
-                  placeholder="Partner's name"
-                  aria-label="Your partner's first name"
-                  className="mt-6 w-full rounded-2xl border-[3px] border-ink bg-white px-4 py-3.5 text-[18px] font-semibold text-ink outline-none placeholder:text-ink/30 focus:bg-mint/30"
-                />
-              )}
-              {step === 2 && (
                 <div className="mt-6 space-y-6">
                   <div role="radiogroup" aria-label="Your colour" className="flex flex-wrap gap-2.5">
                     {COLORS.map((c) => (
@@ -179,11 +155,6 @@ export function Onboarding() {
               <span />
             )}
             <div className="flex items-center gap-3">
-              {step === 1 && !partner && (
-                <button type="button" onClick={next} className="text-[14px] font-semibold text-ink/55 underline underline-offset-4 hover:text-ink">
-                  Solo for now
-                </button>
-              )}
               <button
                 type="submit"
                 disabled={!canNext}
