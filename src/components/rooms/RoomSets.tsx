@@ -3,6 +3,7 @@
 import { P } from "../world/P";
 import { toon } from "../world/toon";
 import { PRACTICE_CASES } from "@/lib/data/cases";
+import { NookExtras, PrepExtras } from "./sets2/extras";
 import { Beanbag, Chair, Cord, Dot, Frame, Glow, Laptop, Mug, Pin, Plant, RB, Rug, RugRect, Seat, Shell, Sign, Spines, StringLights, type Spine } from "./sets2/kit";
 
 /* The Study Nook and Prep Room sets. Same toon kit as the other rooms. */
@@ -48,6 +49,7 @@ export function NookSet() {
     <group>
       <Shell floor="#d6b38f" wall="#ece6fb" side="#f2edfc" plank="#c19a74" wain="#b9a8e6" trim="#f7f2ff" rail="#c99a74" />
       <StringLights x0={-7.4} x1={7.4} y={4.05} z={-4.4} sag={0.55} count={22} />
+      <NookExtras />
 
       {/* the indicator board: a corkboard of index cards joined with red string */}
       <group position={[NOOK_BOARD, 2.3, -4.42]}>
@@ -364,6 +366,7 @@ export function PrepSet() {
       <Shell floor="#cfe3d6" wall="#eef7f1" side="#f3faf5" plank="#b6d1c0" wain="#7fcfb5" trim="#ffffff" rail="#a6dcc8" />
       <Whiteboard />
       <CaseBoard />
+      <PrepExtras />
       <StringLights x0={-7.4} x1={7.4} y={4.1} z={-4.4} sag={0.5} count={22} colors={["#ffd978", "#a6dcc8", "#fff1c8", "#f5a9b8"]} />
 
       {/* the clock and a goals poster */}
@@ -475,7 +478,7 @@ export function PrepSet() {
       <Beanbag position={[7.0, 0, 1.6]} color="#f7d774" dark="#e3b94a" />
       <Beanbag position={[6.8, 0, 3.2]} color="#c4bdf2" dark="#9d90e3" />
       <Plant x={-6.9} z={-3.6} s={1.1} />
-      <Plant x={7.0} z={-2.2} s={0.9} pot="#8fb8f5" />
+      <Plant x={6.8} z={-1.2} s={0.9} pot="#8fb8f5" />
 
       {/* the door through to the Courtroom */}
       <group position={[PREP_DOOR[0], 0, PREP_DOOR[1]]}>

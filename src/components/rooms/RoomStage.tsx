@@ -4,6 +4,7 @@ import { partnerIn, publishPose, usePartnerLook } from "@/lib/team";
 import { useProfile } from "@/lib/profile";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
+import { closeCam, Enclosure, getView, steer } from "../world/view";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Character, type CharacterHandle } from "../world/Character";
 import { BowTie, Glasses } from "../world/JudgeBits";
@@ -92,6 +93,18 @@ export const SPOTS: Record<Variant, Spot[]> = {
 const BODY = 0.3;
 type Box = [number, number, number, number]; // x0, z0, x1, z1
 const DESKS: [number, number][] = [-3.9, -1.3, 1.3, 3.9].flatMap((x) => [0.0, 1.8].map((z) => [x, z] as [number, number]));
+/** Wall and wainscot colors for the closed-in views. */
+const ROOM_WALL: Record<Variant, [string, string]> = {
+  library: ["#e4d6f0", "#8e6a9a"],
+  trophy: ["#fbe3d4", "#f0b79a"],
+  nook: ["#efe4fa", "#cdb2e8"],
+  prep: ["#e2f4ec", "#a6dcc8"],
+  test: ["#fbf1df", "#e9cfa6"],
+  drill: ["#fff0d6", "#f7c948"],
+  court: ["#f3e6d4", "#a8734f"],
+  buzz: ["#ffe9da", "#ffb27a"],
+};
+
 const WORLD: Record<Variant, { bounds: Box; boxes: Box[] }> = {
   buzz: { bounds: [-7.3, -1.5, 7.3, 5.8], boxes: [[-1.45, 0.85, 1.45, 1.65]] },
   drill: { bounds: [-7.3, -1.5, 7.3, 5.8], boxes: [[-1.1, 0.85, 1.1, 1.4], [-3.3, -2.0, -1.9, -1.0]] },
@@ -221,6 +234,7 @@ function Cast({
   const camGoal = useMemo(() => new THREE.Vector3(), []);
   const lookGoal = useMemo(() => new THREE.Vector3(), []);
   const look = useRef(new THREE.Vector3(0, 1.2, 0));
+  const camYaw = useRef(Math.PI);
   const { camera, size } = useThree();
   const N = NPC[variant];
 
@@ -239,8 +253,18 @@ function Cast({
       s.yaw = lerpAngle(s.yaw, spot.face, 1 - Math.exp(-8 * dt));
       s.target = null;
     } else {
+      const view = getView();
       let dx = s.input.x;
       let dz = -s.input.y;
+      let steered = false;
+      if (view !== "top" && Math.hypot(dx, dz) > 0.05) {
+        const g = steer(view, s.input, s.yaw, dt);
+        s.yaw = g.yaw;
+        dx = g.dx;
+        dz = g.dz;
+        steered = true;
+        s.target = null;
+      }
       if (!dx && !dz && s.target) {
         dx = s.target.x - s.x;
         dz = s.target.z - s.z;
@@ -260,7 +284,7 @@ function Cast({
         const step = 3.1 * amount * dt;
         s.x += (dx / Math.hypot(dx, dz)) * step;
         s.z += (dz / Math.hypot(dx, dz)) * step;
-        s.yaw = lerpAngle(s.yaw, Math.atan2(dx, dz), 1 - Math.exp(-12 * dt));
+        if (!steered) s.yaw = lerpAngle(s.yaw, Math.atan2(dx, dz), 1 - Math.exp(-12 * dt));
         phase.current += step / 0.3;
       }
       collide(variant, s);
@@ -350,6 +374,7 @@ function Cast({
     }
 
     /* ---- camera: follow you around, then frame the spot ---- */
+    const view = getView();
     if (spot) {
       const c = spot.cam;
       camGoal.set(c.pos[0], c.pos[1] + (portrait ? 1.2 : 0), c.pos[2] + (portrait ? 3.2 : 0));
@@ -358,10 +383,14 @@ function Cast({
       const wide = variant === "library" || variant === "nook" || variant === "prep" || variant === "trophy" ? 1 : 0; // the library is wider: pull back so you see the shelves and the desk
       camGoal.set(s.x * (wide ? 0.35 : 0.6), (portrait ? 6.4 : 4.4) + wide * 0.8, s.z + (portrait ? 9.5 : 6.6) + wide * 2.4);
       lookGoal.set(s.x * 0.6, 1.0, s.z - 2.6);
+      if (view !== "top") closeCam(view, s, camYaw, dt, camGoal, lookGoal, { x0: -7.7, x1: 7.7, z0: -4.2, z1: 6.15 }, 1.45);
     }
-    camera.position.lerp(camGoal, 1 - Math.exp(-3 * dt));
-    look.current.lerp(lookGoal, 1 - Math.exp(-3 * dt));
+    if (view === "top" || spot) camYaw.current = s.yaw;
+    const ck = view === "first" && !spot ? 1 - Math.exp(-14 * dt) : 1 - Math.exp(-3 * dt);
+    camera.position.lerp(camGoal, ck);
+    look.current.lerp(lookGoal, ck);
     camera.lookAt(look.current);
+    if (me.current) me.current.root.visible = !(view === "first" && !spot);
 
     /* ---- pin the speech bubble over the NPC's head ---- */
     const el = bubble.current;
@@ -451,6 +480,7 @@ export default function RoomStage({ variant, walk, ...rest }: RoomStageProps) {
         </>
       )}
       <RoomDecor variant={variant} />
+      <Enclosure x0={-8.0} x1={8.0} z0={-4.6} z1={6.4} h={5.6} wall={ROOM_WALL[variant][0]} wain={ROOM_WALL[variant][1]} />
       <Floor walk={walk} />
       <Rings variant={variant} walk={walk} />
       <Cast variant={variant} walk={walk} {...rest} />

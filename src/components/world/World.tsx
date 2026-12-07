@@ -14,6 +14,7 @@ import { partnerColorOf, useProfile } from "@/lib/profile";
 import { useJoystick } from "../useJoystick";
 import { XPHud } from "./XPHud";
 import { Emotes } from "./Emotes";
+import { ViewButton } from "./view";
 import { Docket } from "../Docket";
 import { createLobbyState, type LobbyLabels, type LobbyState } from "./Lobby";
 
@@ -263,7 +264,8 @@ export function World() {
       </AnimatePresence>
 
       {profile && !entering && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-[5.25rem] flex justify-center px-3 md:bottom-24">
+        <div className="pointer-events-none absolute inset-x-0 bottom-[5.25rem] flex flex-wrap justify-center gap-1.5 px-3 md:bottom-24">
+          <ViewButton />
           <Emotes myName={profile.name} partnerName={partnerName} myColor={profile.color} partnerColor={partnerColor} />
         </div>
       )}

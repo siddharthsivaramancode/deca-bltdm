@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { P } from "../../world/P";
 import { INK, toon } from "../../world/toon";
+import { useView } from "../../world/view";
 import { Sign } from "../LibrarySet";
 import { Apple, Bell, Books, Bookshelf, Bulletin, Cable, Chair, Desk, DeskLamp, Flag, FloorPlant, PaperStack, PencilCup, Picture, RB, Rug, Stool, WallTrim } from "./Kit";
 
@@ -17,6 +18,9 @@ const DESK_XS = [-3.9, -1.3, 1.3, 3.9];
 const DESK_ZS = [0.0, 1.8];
 
 function Shell({ floor, wall }: { floor: string; wall: string }) {
+  // in the closed-in views the Enclosure's walls (inner face at x = +-8.0) take over, so these
+  // low side walls step back behind them (they still plug the gap at the back corners)
+  const sx = useView() === "top" ? 8.1 : 8.155;
   return (
     <group>
       <P color={floor} position={[0, -0.2, 0]} line={0.05}>
@@ -26,7 +30,7 @@ function Shell({ floor, wall }: { floor: string; wall: string }) {
         <boxGeometry args={[16, 5.6, 0.25]} />
       </P>
       {[-1, 1].map((s) => (
-        <P key={s} color="#f3dcc6" position={[s * 8.1, 1.2, -0.5]} line={0.05}>
+        <P key={s} color="#f3dcc6" position={[s * sx, 1.2, -0.5]} line={0.05}>
           <boxGeometry args={[0.25, 2.4, 12]} />
         </P>
       ))}
@@ -70,8 +74,8 @@ export function TestSet() {
     <group>
       <Shell floor="#d9b48c" wall="#fbeedd" />
       <WallTrim position={[0, 0, -5.05]} len={16} wain={1.1} top={5.4} color="#d9b48c" panelEvery={1.6} />
-      <WallTrim position={[-7.97, 0, -0.5]} rotation={Math.PI / 2} len={12} wain={0.8} top={2.4} color="#e0c3a2" panelEvery={1.5} />
-      <WallTrim position={[7.97, 0, -0.5]} rotation={-Math.PI / 2} len={12} wain={0.8} top={2.4} color="#e0c3a2" panelEvery={1.5} />
+      <WallTrim position={[-7.995, 0, -0.5]} rotation={Math.PI / 2} len={12} wain={0.8} top={2.4} color="#e0c3a2" panelEvery={1.5} />
+      <WallTrim position={[7.995, 0, -0.5]} rotation={-Math.PI / 2} len={12} wain={0.8} top={2.4} color="#e0c3a2" panelEvery={1.5} />
       <ChalkBoard />
       {/* the aisle runner and a mat in front of the proctor */}
       <Rug position={[0, 0, 3.6]} w={1.2} d={3.4} field="#9fd6e8" border="#fff6e9" />
@@ -247,8 +251,8 @@ export function DrillSet() {
       <Shell floor="#e9c49a" wall="#fbeedd" />
       <PadWall position={[0, 0, -5.075]} len={16} colors={["#f7d774", "#e86f5b"]} />
       <WallTrim position={[0, 0, -5.07]} len={16} wain={0} top={5.4} crownOn color="#fbeedd" panelEvery={4} />
-      <PadWall position={[-7.975, 0, -0.5]} rotation={Math.PI / 2} len={12} colors={["#f7d774", "#e86f5b"]} />
-      <PadWall position={[7.975, 0, -0.5]} rotation={-Math.PI / 2} len={12} colors={["#f7d774", "#e86f5b"]} />
+      <PadWall position={[-7.99, 0, -0.5]} rotation={Math.PI / 2} len={12} colors={["#f7d774", "#e86f5b"]} />
+      <PadWall position={[7.99, 0, -0.5]} rotation={-Math.PI / 2} len={12} colors={["#f7d774", "#e86f5b"]} />
 
       <Stopwatch />
       <Easel />

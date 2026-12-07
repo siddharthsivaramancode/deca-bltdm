@@ -11,6 +11,7 @@ import { LevelPicker } from "../LevelPicker";
 import { TeamPill } from "../TeamPill";
 import { AccountPill } from "../AccountPill";
 import type { Reaction } from "./JudgeStage";
+import { ViewButton } from "../world/view";
 import { SPOTS, createWalk, type Variant, type WalkState } from "./RoomStage";
 
 const RoomStage = dynamic(() => import("./RoomStage"), { ssr: false });
@@ -175,6 +176,11 @@ export function WalkShell({
 
       {/* bottom: a hint while walking, the activity once you're at a spot */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:p-6">
+        {!at && (
+          <div className="mx-auto mb-2 flex max-w-2xl justify-end">
+            <ViewButton />
+          </div>
+        )}
         <AnimatePresence mode="popLayout" initial={false}>
           {at ? (
             <motion.div

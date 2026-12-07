@@ -4,6 +4,7 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { P } from "../../world/P";
 import { toon, toonGradient } from "../../world/toon";
+import { useView } from "../../world/view";
 import "../../world/Stage"; // registers <roundedBoxGeometry />
 
 /* Shared furniture kit for the Library, Study Nook, Prep Room and Trophy Room. Everything is soft-cornered
@@ -115,6 +116,7 @@ export function Spines({ items, geo = "box" }: { items: Spine[]; geo?: "box" | "
 
 export function Shell({ floor, wall, side, plank, wain, trim = "#fff6e9", rail = "#c99a74" }: { floor: string; wall: string; side: string; plank: string; wain: string; trim?: string; rail?: string }) {
   const planks = useMemo(() => Array.from({ length: 15 }, (_, i) => -7 + i), []);
+  const close = useView() !== "top";
   return (
     <>
       <P color={floor} position={[0, -0.2, 0]} line={0.05}>
@@ -148,6 +150,14 @@ export function Shell({ floor, wall, side, plank, wain, trim = "#fff6e9", rail =
           <RB color={rail} position={[s * 7.9, 1.08, -0.6]} size={[0.12, 0.09, 11.9]} r={0.03} line={0.02} />
           <RB color={rail} position={[s * 7.9, 0.1, -0.6]} size={[0.14, 0.2, 11.9]} r={0.03} line={0.02} />
           <RB color={trim} position={[s * 8.1, 2.84, -0.6]} size={[0.42, 0.12, 12.2]} r={0.04} line={0.03} />
+          {/* in the close views the side walls run all the way to the front wall: the same wainscot, rail and skirting, butted exactly against the ones above */}
+          {close && (
+            <>
+              <RB color={wain} position={[s * 7.93, 0.55, 5.825]} size={[0.07, 0.95, 1.05]} r={0.02} line={0.02} />
+              <RB color={rail} position={[s * 7.9, 1.08, 5.875]} size={[0.12, 0.09, 1.05]} r={0.03} line={0.02} />
+              <RB color={rail} position={[s * 7.9, 0.1, 5.875]} size={[0.14, 0.2, 1.05]} r={0.03} line={0.02} />
+            </>
+          )}
         </group>
       ))}
     </>
@@ -438,5 +448,72 @@ export function Pin({ position, color = "#e86f5b" }: { position: V3; color?: str
     <Dot color={color} position={position}>
       <sphereGeometry args={[0.03, 8, 6]} />
     </Dot>
+  );
+}
+
+/* ---------------- wall units ---------------- */
+
+const BOOKS = ["#e9c49a", "#c4bdf2", "#9fd6e8", "#f5a9b8", "#a6dcc8", "#f7d774", "#ffb27a", "#8fb8f5", "#e86f5b", "#7fcfb5"];
+
+/** A bookcase (or a trophy display) standing against a wall. `position` is the point on the wall, `ry` turns it so
+    its local +z points into the room: pi/2 on the left wall, -pi/2 on the right, pi on the front wall. */
+export function WallCase({ position, ry = 0, w = 2, h = 2.2, seed = 0, fill = "books", wood = "#b98560", dark = "#8f5f40", glass = false, topColor = "#c99a74" }: { position: V3; ry?: number; w?: number; h?: number; seed?: number; fill?: "books" | "trophies" | "binders"; wood?: string; dark?: string; glass?: boolean; topColor?: string }) {
+  const D = 0.46;
+  const rows = Math.max(2, Math.round(h / 0.55));
+  const slot = (h - 0.16) / rows;
+  const { books, bases, cups } = useMemo(() => {
+    const rnd = (i: number) => (((i + 1) * 9301 + 49297 + seed * 233) % 233280) / 233280;
+    const books: Spine[] = [];
+    const bases: Spine[] = [];
+    const cups: Spine[] = [];
+    for (let r = 0; r < rows; r++) {
+      const y0 = 0.16 + r * slot + 0.025;
+      if (fill === "trophies") {
+        const n = Math.max(2, Math.floor((w - 0.3) / 0.5));
+        for (let k = 0; k < n; k++) {
+          const x = -w / 2 + 0.15 + ((k + 0.5) * (w - 0.3)) / n;
+          const gold = (k + r + seed) % 3 === 0 ? "#d9deea" : "#f7c948";
+          const tall = 0.14 + rnd(k + r * 7) * 0.12;
+          bases.push({ p: [x, y0 + 0.03, 0.26], s: [0.2, 0.06, 0.2], c: "#8f5f40" });
+          bases.push({ p: [x, y0 + 0.09 + tall / 2, 0.26], s: [0.04, tall, 0.04], c: gold });
+          cups.push({ p: [x, y0 + 0.09 + tall + 0.07, 0.26], s: [0.1, 0.1, 0.1], c: gold });
+        }
+      } else {
+        let x = -w / 2 + 0.1;
+        let k = 0;
+        while (x < w / 2 - 0.14) {
+          const bw = (fill === "binders" ? 0.1 : 0.06) + rnd(k + r * 13) * 0.05;
+          const bh = Math.min(slot - 0.1, (fill === "binders" ? 0.38 : 0.28) + rnd(k * 3 + r) * 0.2);
+          if (rnd(k + r * 5 + 3) > 0.93) x += 0.22; // a small gap
+          if (x + bw > w / 2 - 0.1) break;
+          books.push({ p: [x + bw / 2, y0 + bh / 2, 0.26], s: [bw, bh, 0.3], c: BOOKS[(k + r * 3 + seed) % BOOKS.length] });
+          x += bw + 0.012;
+          k++;
+        }
+      }
+    }
+    return { books, bases, cups };
+  }, [w, rows, slot, fill, seed]);
+  return (
+    <group position={position} rotation={[0, ry, 0]}>
+      <RB color={dark} position={[0, h / 2, 0.05]} size={[w, h, 0.06]} r={0.02} line={0.03} />
+      {[-1, 1].map((s) => (
+        <RB key={s} color={wood} position={[(s * (w - 0.1)) / 2, h / 2, D / 2 + 0.02]} size={[0.1, h, D]} r={0.03} line={0.03} />
+      ))}
+      <RB color={dark} position={[0, 0.08, D / 2 + 0.04]} size={[w + 0.04, 0.16, D + 0.04]} r={0.03} line={0.03} />
+      <RB color={topColor} position={[0, h + 0.04, D / 2 + 0.04]} size={[w + 0.12, 0.09, D + 0.1]} r={0.03} line={0.03} />
+      {Array.from({ length: rows - 1 }, (_, i) => (
+        <RB key={i} color={wood} position={[0, 0.16 + (i + 1) * slot, D / 2 + 0.03]} size={[w - 0.1, 0.05, D - 0.04]} r={0.015} line={0.025} />
+      ))}
+      <Spines items={books} />
+      <Spines items={bases} />
+      <Spines items={cups} geo="sphere" />
+      {glass && (
+        <mesh position={[0, h / 2 + 0.08, D + 0.01]} raycast={() => {}}>
+          <boxGeometry args={[w - 0.2, h - 0.1, 0.02]} />
+          <meshBasicMaterial color="#cfeaf7" transparent opacity={0.16} depthWrite={false} />
+        </mesh>
+      )}
+    </group>
   );
 }

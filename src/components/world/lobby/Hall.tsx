@@ -3,7 +3,7 @@
 import { P } from "../P";
 import { toon } from "../toon";
 import { ROOMS } from "@/lib/rooms";
-import { Art, Chandelier, Glow, Inst, Pendant, RB, type Item, type Stage, type V3 } from "./kit";
+import { Art, Chandelier, Inst, Pendant, RB, type Item, type Stage, type V3 } from "./kit";
 
 const WOOD = "#e9c49a";
 const WALL = "#fbeedd";
@@ -11,11 +11,11 @@ export const GAPS = [-9.9, -6.6, -3.3, 0, 3.3, 6.6, 9.9];
 
 /* --- instanced layers, built once --- */
 const PLANKS: Item[] = Array.from({ length: 25 }, (_, i) => ({ p: [-12 + i, 0.005, 0] as V3 }));
-const STRIPES: Item[] = Array.from({ length: 52 }, (_, i) => ({ p: [-12.75 + i * 0.5, 2.85, -4.99] as V3 }));
+const STRIPES: Item[] = Array.from({ length: 52 }, (_, i) => ({ p: [-12.75 + i * 0.5, 2.85, -4.975] as V3 }));
 const PANELS: Item[] = Array.from({ length: 32 }, (_, i) => -12.4 + i * 0.8)
   .filter((x) => ROOMS.every((r) => Math.abs(x - r.x) > 1.2))
   .map((x) => ({ p: [x, 0.62, -4.96] as V3 }));
-const RUG_DIAMONDS: Item[] = Array.from({ length: 22 }, (_, i) => ({ p: [-10.5 + i, 0.05, -1.6] as V3, r: [-Math.PI / 2, 0, Math.PI / 4] as V3, c: i % 2 ? "#f7d774" : "#fff6e9" }));
+const RUG_DIAMONDS: Item[] = Array.from({ length: 22 }, (_, i) => ({ p: [-10.5 + i, 0.05, -1.6] as V3, r: [0, Math.PI / 4, 0] as V3, c: i % 2 ? "#f7d774" : "#fff6e9" }));
 const FRINGE: Item[] = [-1, 1].flatMap((s) => Array.from({ length: 8 }, (_, i) => ({ p: [s * 11.62, 0.03, -2.3 + i * 0.2] as V3 })));
 
 function Floor() {
@@ -33,7 +33,7 @@ function Floor() {
       </mesh>
       {/* long runner rug along the doors: coral, cream and butter border, diamonds, fringe */}
       <RB size={[23, 0.03, 1.7]} r={0.015} color="#e86f5b" position={[0, 0.02, -1.6]} />
-      <RB size={[22.5, 0.01, 1.4]} r={0.005} color="#c95643" position={[0, 0.04, -1.6]} line={0} />
+      <RB size={[22.5, 0.01, 1.4]} r={0.005} color="#c95643" position={[0, 0.043, -1.6]} line={0} />
       <mesh position={[0, 0.047, -2.22]} material={toon("#f7d774")}>
         <boxGeometry args={[22.2, 0.01, 0.08]} />
       </mesh>
@@ -90,10 +90,10 @@ function Walls({ stage }: { stage: Stage }) {
       {/* side walls, cut low so we can see in */}
       {[-1, 1].map((s) => (
         <group key={s}>
-          <P color="#f3dcc6" position={[s * 13.12, 1.2, 0]} line={0.05}>
-            <boxGeometry args={[0.25, 2.4, 10.4]} />
+          <P color="#f3dcc6" position={[s * 13.12, 1.2, -0.1]} line={0.05}>
+            <boxGeometry args={[0.25, 2.4, 10.2]} />
           </P>
-          <RB size={[0.34, 0.12, 10.5]} r={0.04} color="#fff6e9" position={[s * 13.1, 2.44, 0]} line={0.025} />
+          <RB size={[0.34, 0.12, 10.2]} r={0.04} color="#fff6e9" position={[s * 13.1, 2.44, -0.1]} line={0.025} />
           <RB size={[0.06, 1.0, 10]} r={0.02} color="#e7cdb0" position={[s * 12.97, 0.55, 0]} line={0} />
           <RB size={[0.08, 0.1, 10]} r={0.02} color={trim} position={[s * 12.96, 1.08, 0]} line={0.02} />
           <group position={[s * 12.94, 1.7, 2.6]} rotation={[0, -s * Math.PI / 2, 0]}>
@@ -126,12 +126,6 @@ function Window({ x }: { x: number }) {
       <mesh position={[0, 3.35, 0.12]} rotation={[0, 0, Math.PI / 2]} material={toon("#2b2540")}>
         <cylinderGeometry args={[0.02, 0.02, 1.5, 6]} />
       </mesh>
-      {/* sun patch on the floor, with window bars */}
-      <group position={[0.35, 0.052, 2.0]} rotation={[-Math.PI / 2, 0, 0.18]}>
-        <Glow color="#ffe9a8" opacity={0.2}>
-          <planeGeometry args={[1.2, 2.2]} />
-        </Glow>
-      </group>
       {/* radiator bench below */}
       <RB size={[1.2, 0.44, 0.4]} r={0.08} color="#a6dcc8" position={[0, 0.3, 0.3]} />
       <RB size={[1.1, 0.14, 0.36]} r={0.06} color="#f5a9b8" position={[0, 0.58, 0.3]} line={0.02} />

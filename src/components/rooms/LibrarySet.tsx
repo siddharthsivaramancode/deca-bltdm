@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { P } from "../world/P";
 import { DECA_BOOKS, SHELVES } from "@/lib/data/library";
+import { LibraryExtras } from "./sets2/extras";
 import { BankerLamp, Chair, Dot, Frame, Glow, OpenBook, Plant, RB, Rug, RugRect, Sconce, Seat, Shell, Sign, Spines, type Spine, type V3 } from "./sets2/kit";
 
 export { Sign };
@@ -248,17 +249,14 @@ export function LibrarySet() {
       <Window x={5.2} />
       <Sconce position={[3.6, 2.5, -4.47]} />
       <Sconce position={[6.8, 2.5, -4.47]} />
-      <Frame position={[7.4, 3.9, -4.45]} w={0.8} h={1.0} lines={4} accent="#f7d774" />
-      <Frame position={[3.55, 4.1, -4.45]} w={0.9} h={0.7} lines={3} accent="#2f9b78" />
+      <Frame position={[3.55, 3.7, -4.45]} w={0.9} h={0.7} lines={3} accent="#2f9b78" />
       {/* side walls: framed diplomas */}
-      {[-1.4, 0.2, 1.8].map((z, i) => (
-        <Frame key={z} position={[-7.9, 2.0 + (i % 2) * 0.1, z - 0.8]} rotation={[0, Math.PI / 2, 0]} w={0.8} h={0.62} lines={3} accent="#8fb8f5" />
-      ))}
+      <Frame position={[-7.9, 2.1, 2.0]} rotation={[0, Math.PI / 2, 0]} w={0.8} h={0.62} lines={3} accent="#8fb8f5" />
       {[-1.8, -0.5, 0.9].map((z, i) => (
         <Frame key={z} position={[7.9, 1.9 + (i % 2) * 0.15, z]} rotation={[0, -Math.PI / 2, 0]} w={0.9} h={1.1} lines={4} accent="#e86f5b" />
       ))}
       <Sconce position={[7.92, 2.2, -3.2]} rotation={[0, -Math.PI / 2, 0]} />
-      <Sconce position={[-7.92, 2.2, -2.2]} rotation={[0, Math.PI / 2, 0]} />
+      <Sconce position={[-7.92, 2.2, -0.85]} rotation={[0, Math.PI / 2, 0]} />
       <LibraryDesk />
       <ReadingTable />
       {/* reading corner: armchair, side table with lamp and a stack of books */}
@@ -278,6 +276,7 @@ export function LibrarySet() {
       <Plant x={6.9} z={2.8} s={1.15} />
       <Plant x={-7.0} z={-3.6} s={0.9} pot="#8fb8f5" />
       <Plant x={3.0} z={-3.35} s={0.7} pot="#f7d774" />
+      <LibraryExtras />
     </group>
   );
 }

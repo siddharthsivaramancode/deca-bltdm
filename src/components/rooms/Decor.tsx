@@ -7,6 +7,8 @@ import { P } from "../world/P";
 import { INK, toon } from "../world/toon";
 import { Sign } from "./LibrarySet";
 import { Bookshelf, Bulletin, Cable, Chair, DeskLamp, Flag, FloorPlant, PaperStack, PencilCup, Picture, Plant, RB, Rug, Stool, WallTrim } from "./sets/Kit";
+import { useView } from "../world/view";
+import { BuzzFill, CourtFill, DrillFill, TestFill } from "./sets/ExamFill";
 import type { Variant } from "./RoomStage";
 
 /* Set dressing for the walk-in rooms: windows with drifting clouds, clocks that tell the real
@@ -451,7 +453,7 @@ function Rail({ x0, x1, z, h = 0.9, color = "#a8734f" }: { x0: number; x1: numbe
   );
 }
 
-function StudioCam({ position, rotation = 0 }: { position: V3; rotation?: number }) {
+export function StudioCam({ position, rotation = 0 }: { position: V3; rotation?: number }) {
   const head = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
     if (head.current) head.current.rotation.y = Math.sin(clock.elapsedTime * 0.4 + position[0]) * 0.25;
@@ -501,7 +503,7 @@ function Spotlight({ position, aim = 0 }: { position: V3; aim?: number }) {
   );
 }
 
-function Laptop({ position, rotation = 0 }: { position: V3; rotation?: number }) {
+export function Laptop({ position, rotation = 0 }: { position: V3; rotation?: number }) {
   return (
     <group position={position} rotation={[0, rotation, 0]}>
       <P color="#c0c6cf" position={[0, 0.015, 0]} line={0.012}>
@@ -519,7 +521,7 @@ function Laptop({ position, rotation = 0 }: { position: V3; rotation?: number })
   );
 }
 
-function WaterCooler({ position }: { position: V3 }) {
+export function WaterCooler({ position }: { position: V3 }) {
   return (
     <group position={position}>
       <P color="#fff6e9" position={[0, 0.55, 0]} line={0.03}>
@@ -539,7 +541,7 @@ function WaterCooler({ position }: { position: V3 }) {
   );
 }
 
-function CoatRack({ position }: { position: V3 }) {
+export function CoatRack({ position }: { position: V3 }) {
   return (
     <group position={position}>
       <P color="#8f5f40" position={[0, 0.9, 0]} line={0.02}>
@@ -591,26 +593,59 @@ export const DECOR_BOXES: Partial<Record<Variant, [number, number, number, numbe
   library: [
     [-7.1, -1.6, -6.1, -0.8], // book cart
     [6.6, -2.2, 7.3, -1.4], // globe
+    [-4.22, 4.45, -2.98, 5.2], // carrels
+    [-2.82, 4.45, -1.58, 5.2],
+    [2.38, 4.45, 3.62, 5.2],
+    [3.78, 4.45, 5.02, 5.2],
+    [5.75, 4.2, 6.85, 5.0], // returns cart
+    [-6.15, 5.6, -5.05, 6.1], // newspaper rack
   ],
   trophy: [
     [-6.45, 3.1, -3.95, 3.7], // bench
     [-7.4, -4.1, -6.7, -3.4], // fern
+    [3.8, 4.1, 6.2, 4.7], // right bench
   ],
   nook: [
     [-2.65, 0.45, -1.95, 1.15],
     [1.95, 0.4, 2.65, 1.1],
+    [-5.4, 2.5, -4.6, 3.3], // floor cushion
+    [-5.8, 5.45, -3.4, 6.4], // front sofa
+    [4.1, 4.6, 5.1, 5.6], // snack table
+    [6.1, 5.65, 6.9, 6.4], // mini fridge
+    [2.35, 3.95, 3.65, 5.25], // beanbag
   ],
   prep: [
     [6.9, -2.9, 7.5, -2.3],
     [-7.5, -3.1, -6.9, -2.5],
     [-1.35, -1.25, 1.35, -0.75],
+    [-2.3, -0.05, -1.8, 0.45], // end chairs
+    [1.8, -0.05, 2.3, 0.45],
+    [-7.9, 0.9, -6.9, 3.1], // lounge sofa
+    [-7.65, 3.4, -7.05, 4.0], // side table
+    [6.35, 0.95, 7.65, 2.25], // beanbags
+    [6.15, 2.55, 7.45, 3.85],
+    [6.05, 5.65, 7.35, 6.4], // printer station
   ],
-  test: [[-7.5, -2.1, -6.9, -1.5]],
+  test: [
+    [-7.5, -2.1, -6.9, -1.5],
+    [-8.0, 3.2, -7.45, 5.8], // lockers
+    [-7.4, 2.65, -6.8, 3.25], // recycling bin
+    [6.45, 0.4, 7.4, 1.3], // supply cart
+    [6.75, 4.9, 7.4, 5.5], // recycling bin
+    [-5.4, 4.85, -3.8, 5.65], // sign-in table
+    [-2.1, 5.7, -1.3, 6.3], // plant
+    [1.3, 5.7, 2.1, 6.3], // plant
+    [4.65, 5.15, 5.15, 5.65], // flag stand
+  ],
   drill: [
     [-7.0, -0.4, -6.2, 2.4], // bench
     [-6.1, 2.8, -5.1, 4.0], // rolled mats
     [4.95, 3.45, 5.65, 3.95], // ball crate
     [6.4, -1.5, 7.4, -0.5], // trophy shelf
+    [6.1, 3.75, 7.9, 5.75], // bleachers
+    [-2.9, 5.65, -2.3, 6.25], // water cooler
+    [-4.85, 4.35, -3.35, 5.15], // jump boxes
+    [2.0, 5.65, 2.6, 6.25], // plant
   ],
   court: [
     [-6.3, 4.95, -3.1, 5.65],
@@ -622,6 +657,10 @@ export const DECOR_BOXES: Partial<Record<Variant, [number, number, number, numbe
     [-6.3, 3.9, -3.1, 4.6],
     [3.1, 3.9, 6.3, 4.6],
     [3.0, -1.4, 4.2, -0.6],
+    [-4.2, -1.4, -3.0, -0.6], // court reporter
+    [6.1, 1.3, 7.4, 2.2], // bailiff desk
+    [-2.2, 5.65, -1.5, 6.3], // coat rack
+    [1.5, 5.65, 2.2, 6.3], // plant
   ],
   buzz: [
     [-5.9, 4.9, -3.1, 5.5],
@@ -631,6 +670,9 @@ export const DECOR_BOXES: Partial<Record<Variant, [number, number, number, numbe
     [2.65, 0.95, 3.75, 1.55],
     [-6.3, 3.2, -5.7, 3.8],
     [5.7, 3.2, 6.3, 3.8],
+    [-7.95, 4.1, -6.0, 5.9], // audience bleachers
+    [1.1, 3.85, 2.3, 4.65], // camera dolly
+    [6.1, 3.85, 6.95, 5.55], // prize table
   ],
 };
 
@@ -640,18 +682,23 @@ const TROPHY_DESK_Z = -1.9;
 const BACK = -4.47; // front face of the back wall in the library, nook and prep room
 const BACK_TALL = -5.07; // ...and in the test, drill, buzzer and court rooms
 
+/** Court side-wall wainscot and crown; the crown (at 5.0) only exists in the closed-in views. */
+function CourtTrim() {
+  const close = useView() !== "top";
+  return (
+    <>
+      <WallTrim position={[-7.995, 0, -0.5]} rotation={Math.PI / 2} len={12} wain={1.1} top={5.0} color="#a8734f" rail="#c99a74" crown="#8f5f40" crownOn={close} />
+      <WallTrim position={[7.995, 0, -0.5]} rotation={-Math.PI / 2} len={12} wain={1.1} top={5.0} color="#a8734f" rail="#c99a74" crown="#8f5f40" crownOn={close} />
+    </>
+  );
+}
+
 export function RoomDecor({ variant }: { variant: Variant }) {
   switch (variant) {
     case "library":
       return (
         <group>
           <Boards color="#b07a55" />
-          <WallTrim position={[0, 0, BACK]} len={16} wain={1.0} top={5.3} color="#d9b48c" />
-          <WallTrim position={[-7.97, 0, -0.5]} rotation={Math.PI / 2} len={12} wain={0.8} top={2.4} color="#d9b48c" />
-          <Rug position={[0, 0, 1.9]} w={5.4} d={2.8} field="#a6dcc8" border="#fff6e9" stripe="#f7d774" />
-          <Rug position={[-5.2, 0, 3.1]} w={2.2} d={1.5} field="#f5a9b8" border="#fff6e9" rotation={0.2} />
-          <Bulletin position={[5.2, 3.7, BACK + 0.04]} w={1.4} h={0.9} seed={4} />
-          <Picture position={[-2.9, 3.6, BACK + 0.04]} w={1.0} h={0.75} frame="#8f5f40" />
           <FloorPlant position={[7.0, 0, 1.2]} s={0.95} pot="#f5a9b8" />
           <Stool position={[-3.6, 0, 2.6]} color="#f7d774" />
           <DeskLamp position={[5.0, 1.07, -0.6]} rotation={2.6} shade="#a6dcc8" />
@@ -661,22 +708,8 @@ export function RoomDecor({ variant }: { variant: Variant }) {
             <Pendant key={x} position={[x, 4.4 + i * 0.25, -2.7]} shade={["#f7d774", "#a6dcc8", "#f5a9b8"][i]} drop={1.8} />
           ))}
           <Poster position={[-7.0, 2.4, BACK + 0.03]} w={1.3} h={1.7} bg="#fff6e9" text="Read it twice" stripe="#f7d774" />
-          <Poster position={[3.5, 2.5, BACK + 0.03]} rotation={[0, 0, 0.04]} w={1.05} h={0.75} bg="#f5a9b8" text="Shh!" />
           <Clock position={[7.2, 3.9, BACK + 0.05]} r={0.4} rim="#8fb8f5" />
           <Window position={[-7.96, 1.6, 0.4]} rotation={[0, Math.PI / 2, 0]} w={1.8} h={1.2} curtains="#c4bdf2" />
-          {/* a library ladder leaning on the ICDC case */}
-          <group position={[2.65, 0, -3.15]} rotation={[0.18, -0.35, 0]}>
-            {[-0.22, 0.22].map((x) => (
-              <P key={x} color="#c99a74" position={[x, 1.85, 0]} line={0.02}>
-                <boxGeometry args={[0.06, 3.7, 0.06]} />
-              </P>
-            ))}
-            {Array.from({ length: 9 }, (_, i) => (
-              <P key={i} color="#c99a74" position={[0, 0.3 + i * 0.4, 0]} line={0.012}>
-                <boxGeometry args={[0.44, 0.04, 0.05]} />
-              </P>
-            ))}
-          </group>
           {/* book cart */}
           <group position={[-6.6, 0, -1.2]} rotation={[0, 0.3, 0]}>
             <P color="#8fb8f5" position={[0, 0.55, 0]} line={0.03}>
@@ -697,33 +730,23 @@ export function RoomDecor({ variant }: { variant: Variant }) {
           <Mug position={[5.65, 1.07, -0.25]} color="#f5a9b8" />
           <Cat position={[-6.45, 0.6, 2.55]} rotation={0.9} />
           <BookStack position={[-5.3, 0, 3.6]} n={5} rotation={0.5} />
-          <Fern position={[-7.1, 0, -3.8]} scale={0.9} />
         </group>
       );
     case "trophy":
       return (
         <group>
           <Boards color="#c99068" />
-          <WallTrim position={[0, 0, BACK]} len={16} wain={1.0} top={5.3} color="#f0b79a" />
-          <WallTrim position={[-7.97, 0, -0.5]} rotation={Math.PI / 2} len={12} wain={0.8} top={2.4} color="#f0b79a" />
-          <WallTrim position={[7.97, 0, -0.5]} rotation={-Math.PI / 2} len={12} wain={0.8} top={2.4} color="#f0b79a" />
-          <Rug position={[0, 0, 0.8]} w={6.0} d={2.6} field="#f7d774" border="#fff6e9" stripe="#e86f5b" />
-          <Bulletin position={[-6.4, 3.4, BACK + 0.04]} w={1.5} h={1.0} seed={8} />
-          <Picture position={[6.4, 3.4, BACK + 0.04]} w={1.0} h={0.75} frame="#e86f5b" sky="#f5a9b8" />
           <FloorPlant position={[7.0, 0, 3.3]} s={0.95} pot="#a6dcc8" />
           <Stool position={[-3.4, 0, 3.5]} color="#9fd6e8" />
           <Baseboard z={BACK + 0.03} color="#e86f5b" />
-          <Pennants x0={-7.6} x1={7.6} y={4.5} z={BACK + 0.06} n={20} />
           <Pendant position={[TROPHY_CASE_X, 4.4, -2.2]} shade="#f7d774" drop={1.8} />
           <Pendant position={[0, 4.6, -1.0]} shade="#f5a9b8" drop={1.8} />
           <Pendant position={[TROPHY_BOARD_X, 4.4, -2.2]} shade="#a6dcc8" drop={1.8} />
           <Poster position={[0, 3.2, BACK + 0.03]} w={1.6} h={1.0} bg="#f7d774" text="Keep going" stripe="#e86f5b" />
-          <Clock position={[-1.9, 3.3, BACK + 0.05]} r={0.4} rim="#f7c948" />
           <Window position={[-7.96, 1.6, 0.6]} rotation={[0, Math.PI / 2, 0]} w={1.8} h={1.2} curtains="#f5a9b8" />
           <Window position={[7.96, 1.6, 0.6]} rotation={[0, -Math.PI / 2, 0]} w={1.8} h={1.2} curtains="#a6dcc8" />
           <Bench position={[-5.2, 0, 3.4]} len={2.4} color="#e9c49a" />
           <Mug position={[-0.9, 1.07, TROPHY_DESK_Z]} color="#9fd6e8" />
-          <Fern position={[-7.05, 0, -3.75]} scale={0.9} />
           <BookStack position={[5.2, 0, 3.6]} n={4} rotation={0.4} />
         </group>
       );
@@ -731,22 +754,13 @@ export function RoomDecor({ variant }: { variant: Variant }) {
       return (
         <group>
           <Boards color="#b8916c" />
-          <WallTrim position={[0, 0, BACK]} len={16} wain={1.0} top={5.3} color="#cdb2e8" />
-          <WallTrim position={[-7.97, 0, -0.5]} rotation={Math.PI / 2} len={12} wain={0.8} top={2.4} color="#cdb2e8" />
-          <Rug position={[0, 0, 1.2]} w={6.8} d={3.6} field="#f5a9b8" border="#fff6e9" stripe="#c4bdf2" />
-          <Picture position={[-3.2, 3.2, BACK + 0.04]} w={0.9} h={0.7} frame="#a98bd6" />
-          <Picture position={[3.2, 3.2, BACK + 0.04]} w={0.9} h={0.7} frame="#a98bd6" sky="#f5a9b8" />
           <FloorPlant position={[-7.0, 0, 0.6]} s={1.0} pot="#f7d774" />
           <FloorPlant position={[7.0, 0, -3.6]} s={0.9} pot="#c4bdf2" />
           <Stool position={[-4.0, 0, 3.5]} color="#a6dcc8" />
           <Baseboard z={BACK + 0.03} color="#a98bd6" />
-          <StringLights x0={-7.6} x1={7.6} y={4.3} z={BACK + 0.08} n={22} />
-          <Window position={[0, 2.75, BACK + 0.03]} w={1.6} h={1.3} curtains="#f5a9b8" />
-          <Poster position={[6.2, 2.6, BACK + 0.03]} rotation={[0, 0, -0.05]} w={1.3} h={1.0} bg="#f7d774" text="Say it out loud" />
-          <Poster position={[-6.4, 2.5, BACK + 0.03]} rotation={[0, 0, 0.04]} w={1.1} h={1.3} bg="#a6dcc8" text="Flip. Check." stripe="#fff6e9" />
           <Clock position={[-6.4, 3.8, BACK + 0.05]} r={0.32} rim="#c4bdf2" />
           <Cat position={[-5.6, 0.78, 2.2]} rotation={-0.4} color="#c4bdf2" />
-          <Mug position={[0.3, 0.39, 1.4]} color="#f5a9b8" />
+          <Mug position={[0.3, 0.42, 1.4]} color="#f5a9b8" />
           <Cushion position={[-2.3, 0.14, 0.8]} color="#f7d774" />
           <Cushion position={[2.3, 0.14, 0.75]} color="#a6dcc8" />
           <BookStack position={[6.0, 0, 0.6]} n={4} rotation={-0.4} />
@@ -757,29 +771,14 @@ export function RoomDecor({ variant }: { variant: Variant }) {
       return (
         <group>
           <Boards color="#b6d3c1" tiles step={1.0} />
-          <WallTrim position={[0, 0, BACK]} len={16} wain={1.0} top={5.3} color="#a6dcc8" />
-          <Rug position={[0, 0, 1.4]} w={5.0} d={2.6} field="#fff6e9" border="#7fcfb5" stripe="#f7d774" />
-          <Bulletin position={[-5.6, 3.2, BACK + 0.04]} w={1.5} h={1.0} seed={11} />
-          <Picture position={[0, 3.9, BACK + 0.04]} w={1.1} h={0.8} frame="#7fcfb5" />
+          <Bulletin position={[-7.1, 3.2, BACK + 0.04]} w={1.3} h={1.0} seed={11} />
           <FloorPlant position={[7.0, 0, 3.4]} s={0.95} pot="#e86f5b" />
-          <DeskLamp position={[1.1, 0.83, -0.8]} rotation={-0.6} shade="#f7d774" />
+          <DeskLamp position={[0.55, 0.83, -0.3]} rotation={-0.6} shade="#f7d774" />
           <PaperStack position={[-0.4, 0.83, 0.35]} n={4} rotation={0.2} />
           <PencilCup position={[0.9, 0.83, 0.5]} />
           <Baseboard z={BACK + 0.03} color="#7fcfb5" />
           <Pendant position={[-3.4, 4.3, -2.6]} shade="#7fcfb5" drop={1.8} />
           <Pendant position={[3.4, 4.3, -2.6]} shade="#f7d774" drop={1.8} />
-          {[
-            [2.55, 2.45, "#f7d774"],
-            [3.05, 2.5, "#f5a9b8"],
-            [2.6, 1.95, "#9fd6e8"],
-            [3.1, 1.95, "#a6dcc8"],
-            [3.55, 2.25, "#ffb27a"],
-          ].map(([x, y, c], i) => (
-            <P key={i} color={c as string} position={[x as number, y as number, BACK + 0.03]} rotation={[0, 0, (i % 3) * 0.07 - 0.07]} line={0.012}>
-              <boxGeometry args={[0.4, 0.38, 0.02]} />
-            </P>
-          ))}
-          <Poster position={[-3.2, 2.5, BACK + 0.03]} w={1.3} h={1.0} bg="#f7d774" text="30 minutes" stripe="#e86f5b" />
           <Window position={[7.96, 1.6, 0.6]} rotation={[0, -Math.PI / 2, 0]} w={1.8} h={1.2} curtains="#a6dcc8" />
           <Laptop position={[-1.1, 0.83, -0.35]} rotation={0.2} />
           <Mug position={[0.45, 0.83, 0.45]} color="#f7d774" />
@@ -796,12 +795,11 @@ export function RoomDecor({ variant }: { variant: Variant }) {
       return (
         <group>
           <Boards color="#c49c74" />
-          <Baseboard z={BACK_TALL + 0.03} color="#b98560" />
           <Poster position={[-6.0, 2.5, BACK_TALL + 0.03]} w={1.4} h={1.1} bg="#f5a9b8" text="No phones" stripe="#fff6e9" />
           <Poster position={[6.3, 2.3, BACK_TALL + 0.03]} rotation={[0, 0, -0.04]} w={1.3} h={1.0} bg="#9fd6e8" text="Read every option" />
           <Clock position={[4.6, 3.6, BACK_TALL + 0.05]} r={0.45} rim="#9fd6e8" />
           {[-1, 1].map((sd) =>
-            [-2.0, 2.2].map((z) => <Window key={`${sd}${z}`} position={[sd * 7.96, 1.45, z]} rotation={[0, (-sd * Math.PI) / 2, 0]} w={1.6} h={1.0} />),
+            [-2.0, 2.2].map((z) => <Window key={`${sd}${z}`} position={[sd * 7.96, 1.55, z]} rotation={[0, (-sd * Math.PI) / 2, 0]} w={1.6} h={0.9} />),
           )}
           {[-3, 0, 3].map((x) => (
             <Pendant key={x} position={[x, 4.4, -3.6]} shade="#fff6e9" drop={1.6} />
@@ -819,6 +817,7 @@ export function RoomDecor({ variant }: { variant: Variant }) {
           ))}
           <Bin position={[-7.2, 0, -1.8]} />
           <Fern position={[7.1, 0, -3.8]} scale={0.95} />
+          <TestFill />
         </group>
       );
     case "drill":
@@ -832,7 +831,6 @@ export function RoomDecor({ variant }: { variant: Variant }) {
           <mesh position={[0, 0.006, 2.8]} rotation={[-Math.PI / 2, 0, 0]} material={toon("#e86f5b")}>
             <planeGeometry args={[16, 0.1]} />
           </mesh>
-          <Baseboard z={BACK_TALL + 0.03} color="#e86f5b" />
           <Pennants x0={-7.6} x1={7.6} y={4.9} z={BACK_TALL + 0.06} n={20} />
           <Poster position={[-5.0, 2.7, BACK_TALL + 0.03]} w={2.0} h={1.0} bg="#e86f5b" text="Reps win" ink="#fff6e9" />
           <Poster position={[5.0, 2.7, BACK_TALL + 0.03]} w={2.0} h={1.0} bg="#9fd6e8" text="Fast + right" />
@@ -857,22 +855,22 @@ export function RoomDecor({ variant }: { variant: Variant }) {
             <Trophy position={[0, 1.1, -0.15]} />
             <Trophy position={[0.1, 1.1, 0.2]} color="#c0c6cf" s={0.8} />
           </group>
-          <Window position={[7.96, 1.45, 2.4]} rotation={[0, -Math.PI / 2, 0]} w={1.6} h={1.0} />
+          <Window position={[7.96, 1.8, 2.4]} rotation={[0, -Math.PI / 2, 0]} w={1.6} h={0.6} />
           <Clock position={[-2.6, 4.2, BACK_TALL + 0.05]} r={0.32} rim="#f7d774" />
+          <DrillFill />
         </group>
       );
     case "court":
       return (
         <group>
           <Boards color="#c08f66" />
-          <WallTrim position={[-7.97, 0, -0.5]} rotation={Math.PI / 2} len={12} wain={1.1} top={5.0} color="#a8734f" rail="#c99a74" crown="#8f5f40" />
-          <WallTrim position={[7.97, 0, -0.5]} rotation={-Math.PI / 2} len={12} wain={1.1} top={5.0} color="#a8734f" rail="#c99a74" crown="#8f5f40" />
+          <CourtTrim />
           {/* the well and the aisle */}
           <Rug position={[0, 0, 1.1]} w={4.6} d={2.8} field="#8f3f3a" border="#f7d774" stripe="#a8534b" />
           <Rug position={[0, 0, 4.7]} w={1.3} d={2.4} field="#8f3f3a" border="#f7d774" />
           {/* law books and framed portraits on the back wall */}
-          <Bookshelf position={[-6.4, 0, BACK_TALL + 0.25]} w={1.7} h={2.3} rows={5} seed={3} wood="#8f5f40" />
-          <Bookshelf position={[6.4, 0, BACK_TALL + 0.25]} w={1.7} h={2.3} rows={5} seed={6} wood="#8f5f40" />
+          <Bookshelf position={[-6.4, 0, BACK_TALL + 0.3]} w={1.7} h={2.3} rows={5} seed={3} wood="#8f5f40" />
+          <Bookshelf position={[6.4, 0, BACK_TALL + 0.3]} w={1.7} h={2.3} rows={5} seed={6} wood="#8f5f40" />
           <Picture position={[-4.4, 3.2, BACK_TALL + 0.05]} w={0.8} h={1.0} frame="#f7d774" sky="#c9b8a2" hill="#8f5f40" />
           <Picture position={[4.4, 3.2, BACK_TALL + 0.05]} w={0.8} h={1.0} frame="#f7d774" sky="#c9b8a2" hill="#8f5f40" />
           {/* flags by the bench */}
@@ -907,7 +905,7 @@ export function RoomDecor({ variant }: { variant: Variant }) {
           <PaperStack position={[3.3, 0.9, -1.0]} n={4} rotation={0.4} />
           <Cable pts={[[3.6, 0.9, -1.2], [3.7, 0.012, -1.45], [2.8, 0.012, -1.6], [1.9, 0.012, -1.0]]} />
           <Plant position={[3.0, 0.9, -0.85]} s={0.45} />
-          <Baseboard z={BACK_TALL + 0.04} color="#8f5f40" />
+          <Baseboard z={BACK_TALL + 0.12} color="#8f5f40" />
           {/* the bar: a rail between the well and the gallery, with a gap to walk through */}
           <Rail x0={-7.3} x1={-2.3} z={3.0} />
           <Rail x0={2.3} x1={7.3} z={3.0} />
@@ -934,17 +932,21 @@ export function RoomDecor({ variant }: { variant: Variant }) {
           <Clock position={[6.6, 4.3, BACK_TALL + 0.05]} r={0.4} rim="#a8734f" />
           <Fern position={[-7.2, 0, -1.2]} />
           <Fern position={[7.2, 0, -1.4]} scale={0.9} />
-          <Window position={[-7.96, 1.45, 1.0]} rotation={[0, Math.PI / 2, 0]} w={1.6} h={1.0} curtains="#e86f5b" />
-          <Window position={[7.96, 1.45, 1.0]} rotation={[0, -Math.PI / 2, 0]} w={1.6} h={1.0} curtains="#e86f5b" />
+          {[1.0, 4.6].map((z) => (
+            <group key={z}>
+              <Window position={[-7.96, 1.75, z]} rotation={[0, Math.PI / 2, 0]} w={1.6} h={0.8} curtains="#e86f5b" />
+              <Window position={[7.96, 1.75, z]} rotation={[0, -Math.PI / 2, 0]} w={1.6} h={0.8} curtains="#e86f5b" />
+            </group>
+          ))}
+          <CourtFill />
         </group>
       );
     case "buzz":
       return (
         <group>
           <Boards color="#d4ad84" />
-          {/* the stage circle
-          <WallTrim position={[-7.97, 0, -0.5]} rotation={Math.PI / 2} len={12} wain={0.9} top={2.4} color="#ffb27a" />
-          <WallTrim position={[7.97, 0, -0.5]} rotation={-Math.PI / 2} len={12} wain={0.9} top={2.4} color="#ffb27a" />
+          <WallTrim position={[-7.995, 0, -0.5]} rotation={Math.PI / 2} len={12} wain={0.9} top={2.4} color="#ffb27a" />
+          <WallTrim position={[7.995, 0, -0.5]} rotation={-Math.PI / 2} len={12} wain={0.9} top={2.4} color="#ffb27a" />
           <Rug position={[0, 0, 1.7]} w={9.6} d={2.6} field="#c4bdf2" border="#f7d774" stripe="#a99be0" />
           {/* lighting truss across the stage */}
           <group position={[0, 5.6, -1.0]}>
@@ -984,7 +986,7 @@ export function RoomDecor({ variant }: { variant: Variant }) {
           <Cable pts={[[-6.9, 0.012, 0.9], [-6.2, 0.012, 1.8], [-5.5, 0.012, 3.0]]} />
           <FloorPlant position={[7.0, 0, 0.4]} s={0.95} pot="#ffb27a" />
           {/* the stage circle under the podiums */}
-          <mesh position={[0, 0.006, 1.6]} rotation={[-Math.PI / 2, 0, 0]} material={toon("#ffb27a")}>
+          <mesh position={[0, 0.028, 1.6]} rotation={[-Math.PI / 2, 0, 0]} material={toon("#ffb27a")}>
             <ringGeometry args={[3.9, 4.05, 56]} />
           </mesh>
           <Pennants x0={-7.6} x1={7.6} y={5.2} z={BACK_TALL + 0.06} n={22} />
@@ -1015,6 +1017,7 @@ export function RoomDecor({ variant }: { variant: Variant }) {
             <Sign text="ON AIR" w={1.1} h={0.34} color="#fff6e9" position={[0, 0, 0.05]} />
           </group>
           <Clock position={[-5.6, 4.2, BACK_TALL + 0.05]} r={0.36} rim="#ffb27a" />
+          <BuzzFill />
         </group>
       );
   }

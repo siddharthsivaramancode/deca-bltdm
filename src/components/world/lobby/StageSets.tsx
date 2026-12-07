@@ -54,7 +54,7 @@ function District() {
 }
 
 /* ---------- state: convention centre ---------- */
-const CARPET: Item[] = Array.from({ length: 20 }, (_, i) => ({ p: [-9.5 + i, 0.034, 0.9] as V3, r: [-Math.PI / 2, 0, Math.PI / 4] as V3, c: i % 2 ? "#f7d774" : "#8fb8f5" }));
+const CARPET: Item[] = Array.from({ length: 20 }, (_, i) => ({ p: [-9.5 + i, 0.021, 0.9] as V3, r: [0, Math.PI / 4, 0] as V3, c: i % 2 ? "#f7d774" : "#8fb8f5" }));
 
 function Banner({ x, c1, c2 }: { x: number; c1: string; c2: string }) {
   return (
@@ -82,10 +82,10 @@ function Banner({ x, c1, c2 }: { x: number; c1: string; c2: string }) {
   );
 }
 
-function Booth({ x }: { x: number }) {
+function Booth({ x, z = 0.9 }: { x: number; z?: number }) {
   const c = x < 0 ? "#8fb8f5" : "#f5a9b8";
   return (
-    <group position={[x, 0, 3.9]}>
+    <group position={[x, 0, z]}>
       <P color={c} position={[0, 0.4, 0]} line={0.03}>
         <cylinderGeometry args={[0.55, 0.62, 0.8, 18]} />
       </P>
@@ -130,14 +130,14 @@ function Riser({ icdc }: { icdc: boolean }) {
 function State() {
   return (
     <group>
-      <RB size={[21, 0.012, 3.6]} r={0.005} color="#2f4c8a" position={[0, 0.025, 1.3]} line={0} />
+      <RB size={[21, 0.012, 3.6]} r={0.005} color="#2f4c8a" position={[0, 0.012, 1.3]} line={0} />
       <Inst items={CARPET} shadow={false}>
         <boxGeometry args={[0.3, 0.006, 0.3]} />
       </Inst>
       <Banner x={-6.6} c1="#2f4c8a" c2="#8fb8f5" />
       <Banner x={6.6} c1="#e86f5b" c2="#f5a9b8" />
-      <Booth x={-4.9} />
-      <Booth x={4.9} />
+      <Booth x={-5.2} />
+      <Booth x={5.2} />
       <Riser icdc={false} />
       {/* curtain backdrop on the side wall */}
       <RB size={[0.1, 2.3, 2.4]} r={0.04} color="#2f4c8a" position={[-12.9, 1.2, -0.4]} line={0.03} />
@@ -165,7 +165,7 @@ function Beam({ pos, tilt = 0, h = 5.5, r = 0.9, color = "#fff1c0" }: { pos: V3;
 function Icdc() {
   return (
     <group>
-      <RB size={[21, 0.012, 3.6]} r={0.005} color="#1f2f57" position={[0, 0.025, 1.3]} line={0} />
+      <RB size={[21, 0.012, 3.6]} r={0.005} color="#1f2f57" position={[0, 0.012, 1.3]} line={0} />
       <Inst items={CARPET.map((c, i) => ({ ...c, c: i % 2 ? "#f7c948" : "#3d5fa8" }))} shadow={false}>
         <boxGeometry args={[0.3, 0.006, 0.3]} />
       </Inst>
@@ -176,7 +176,7 @@ function Icdc() {
         <planeGeometry args={[2.8, 1.7]} />
       </mesh>
       {[0, 1, 2, 3, 4].map((i) => (
-        <mesh key={i} position={[-12.79, 0.8 + i * 0.12 + (i % 2) * 0.15, -1.3 + i * 0.45]} rotation={[0, Math.PI / 2, 0]} material={toon(i % 2 ? "#f7d774" : "#fff6e9", "#f7d774")}>
+        <mesh key={i} position={[-12.77, 0.8 + i * 0.12 + (i % 2) * 0.15, -1.3 + i * 0.45]} rotation={[0, Math.PI / 2, 0]} material={toon(i % 2 ? "#f7d774" : "#fff6e9", "#f7d774")}>
           <planeGeometry args={[0.28, 0.3 + (i % 3) * 0.3]} />
         </mesh>
       ))}
@@ -187,8 +187,8 @@ function Icdc() {
       <Inst items={FLAGS} double shadow={false}>
         <planeGeometry args={[0.55, 0.34]} />
       </Inst>
-      <Booth x={-4.9} />
-      <Booth x={4.9} />
+      <Booth x={-5.2} />
+      <Booth x={5.2} />
       {/* spotlight beams */}
       <Beam pos={[-6, 6.2, -1]} tilt={0.1} />
       <Beam pos={[6, 6.2, -1]} tilt={-0.1} />
@@ -207,7 +207,7 @@ export function stageObstacles(stage: Stage) {
   if (stage === "district") return [{ x: -11.6, z: -0.4, r: 1.0 }];
   return [
     { x: -11.6, z: -0.4, r: 1.15 },
-    { x: -4.9, z: 3.9, r: 0.8 },
-    { x: 4.9, z: 3.9, r: 0.8 },
+    { x: -5.2, z: 0.9, r: 0.8 },
+    { x: 5.2, z: 0.9, r: 0.8 },
   ];
 }

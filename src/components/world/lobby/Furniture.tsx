@@ -4,26 +4,16 @@ import { P } from "../P";
 import { toon } from "../toon";
 import * as THREE from "three";
 import { Plant, RB, type Stage } from "./kit";
+import { Bench, FRONT_OBSTACLES, FrontHall } from "./FrontHall";
+import { Label } from "./Label";
 
+const PI = Math.PI;
 const VASE = [[0.09, 0], [0.12, 0.1], [0.05, 0.22], [0.06, 0.3]].map(([x, y]) => new THREE.Vector2(x, y));
-
-function Bench({ x }: { x: number }) {
-  return (
-    <group position={[x, 0, 2.6]} rotation={[0, x < 0 ? Math.PI / 2 : -Math.PI / 2, 0]}>
-      <RB size={[1.9, 0.14, 0.6]} r={0.06} color="#a6dcc8" position={[0, 0.52, 0]} />
-      <RB size={[1.9, 0.5, 0.12]} r={0.06} color="#8fcab4" position={[0, 0.8, -0.26]} line={0.025} />
-      {[-0.8, 0.8].map((dx) => (
-        <RB key={dx} size={[0.1, 0.46, 0.5]} r={0.04} color="#4f8f86" position={[dx, 0.23, 0]} line={0.02} />
-      ))}
-      <RB size={[0.5, 0.1, 0.4]} r={0.05} color="#f5a9b8" position={[-0.5, 0.64, 0]} rotation={[0, 0.15, 0]} line={0.02} />
-    </group>
-  );
-}
 
 /** Lounge: sofa, two poufs, coffee table with a mug and a magazine. Faces the front. */
 function Lounge({ x }: { x: number }) {
   return (
-    <group position={[x, 0, 3.2]}>
+    <group position={[x, 0, 2.4]}>
       <RB size={[3.0, 0.02, 2.2]} r={0.01} color="#c4bdf2" position={[0, 0.02, 0.6]} line={0.02} />
       <group position={[0, 0, 0]}>
         <RB size={[2.0, 0.42, 0.9]} r={0.12} color="#e86f5b" position={[0, 0.3, 0]} />
@@ -70,7 +60,7 @@ function Desk({ x, stage }: { x: number; stage: Stage }) {
   const body = stage === "district" ? "#e9c49a" : stage === "state" ? "#8fb8f5" : "#2f4c8a";
   return (
     <group position={[x, 0, 3.5]}>
-      <RB size={[3.0, 0.02, 1.7]} r={0.01} color="#9fd6e8" position={[0, 0.02, 0.2]} line={0.02} />
+      <RB size={[3.0, 0.02, 1.5]} r={0.01} color="#9fd6e8" position={[0, 0.02, 0.1]} line={0.02} />
       <RB size={[2.8, 1.0, 0.8]} r={0.1} color={body} position={[0, 0.5, 0]} />
       {[-0.9, 0, 0.9].map((dx) => (
         <RB key={dx} size={[0.7, 0.62, 0.04]} r={0.03} color="#fff6e9" position={[dx, 0.5, 0.41]} line={0.015} />
@@ -93,8 +83,22 @@ function Desk({ x, stage }: { x: number; stage: Stage }) {
       <group position={[1.2, 1.1, 0.2]} scale={0.5}>
         <Plant pot="#f2a65a" />
       </group>
+      {/* check-in: name badge tray, badges and a tent sign */}
+      <RB size={[0.55, 0.04, 0.22]} r={0.015} color="#2f4c8a" position={[-0.45, 1.13, 0.28]} line={0.02} />
+      {["#e86f5b", "#f7d774", "#7fcfb5", "#f5a9b8", "#8fb8f5"].map((c, i) => (
+        <RB key={c} size={[0.08, 0.11, 0.012]} r={0.005} color={c} position={[-0.65 + i * 0.1, 1.2, 0.3]} rotation={[-0.25, 0, 0]} line={0.01} />
+      ))}
+      {[0.05, 0.4].map((dx) => (
+        <mesh key={dx} position={[dx - 0.15, 1.13, 0.25]} rotation={[PI / 2, 0, 0]} material={toon("#e86f5b")}>
+          <torusGeometry args={[0.04, 0.008, 6, 12]} />
+        </mesh>
+      ))}
+      <group position={[0.95, 1.2, 0.3]} rotation={[0, -0.12, 0]}>
+        <RB size={[0.46, 0.17, 0.03]} r={0.015} color="#fff6e9" rotation={[-0.15, 0, 0]} line={0.02} />
+        <Label w={0.4} h={0.12} position={[0, 0, 0.022]} rotation={[-0.15, 0, 0]} lines={[{ t: "CHECK-IN", size: 0.7, color: "#e86f5b" }]} />
+      </group>
       {/* little info sign on the front */}
-      <group position={[-1.0, 0, 0.9]}>
+      <group position={[1.45, 0, 0.8]}>
         <RB size={[0.04, 0.5, 0.04]} r={0.01} color="#8f5f40" position={[0, 0.25, 0]} line={0} />
         <RB size={[0.5, 0.5, 0.06]} r={0.1} color="#fff6e9" position={[0, 0.75, 0]} line={0.03} />
         <mesh position={[0, 0.88, 0.04]} material={toon("#3a82a8")}>
@@ -214,13 +218,14 @@ export function Furniture({ stage }: { stage: Stage }) {
   return (
     <group>
       {[-11.4, 11.4].map((x) => (
-        <Bench key={x} x={x} />
+        <Bench key={x} x={x} z={2.6} ry={x < 0 ? PI / 2 : -PI / 2} />
       ))}
       <Lounge x={-8.5} />
       <Desk x={8.6} stage={stage} />
       <WaterCooler />
       <CenterWall stage={stage} />
       <GapPieces />
+      <FrontHall />
     </group>
   );
 }
@@ -238,11 +243,15 @@ export const BASE_OBSTACLES = [
   { x: 0, z: -4.6, r: 0.55 },
   { x: 12.2, z: -0.6, r: 0.75 },
   // lounge
-  { x: -9.3, z: 3.2, r: 0.75 },
-  { x: -7.7, z: 3.2, r: 0.75 },
-  { x: -8.5, z: 4.3, r: 0.4 },
+  { x: -9.3, z: 2.4, r: 0.75 },
+  { x: -7.7, z: 2.4, r: 0.75 },
+  { x: -8.5, z: 3.5, r: 0.4 },
+  { x: -10.05, z: 2.95, r: 0.35 },
+  { x: -6.95, z: 2.95, r: 0.35 },
   // reception desk
   { x: 7.4, z: 3.5, r: 0.7 },
   { x: 8.6, z: 3.5, r: 0.7 },
   { x: 9.8, z: 3.5, r: 0.7 },
+  // front half: lounge, cabinets, kiosk, benches, plants
+  ...FRONT_OBSTACLES,
 ];

@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { P } from "../world/P";
 import { INK } from "../world/toon";
 import { useTrophies, type Achievement } from "@/lib/trophies";
+import { TrophyExtras } from "./sets2/extras";
 import { BankerLamp, Dot, Glow, Mug, Plant, RB, Rug, Shell, Sign, Spines, type Spine, type V3 } from "./sets2/kit";
 
 /* The Trophy Room: a glass trophy case on the left, the score wall on the right, a podium at the back and
@@ -465,6 +466,7 @@ export function TrophySet() {
       <TrophyCase />
       <ScoreWall />
       <Podium />
+      <TrophyExtras />
       <Banner x={-1.9} color="#e86f5b" text="Verdict" />
       <Banner x={1.9} color="#2f9b78" text="Go team" />
       <Plant x={-7.1} z={-3.7} s={1.1} />

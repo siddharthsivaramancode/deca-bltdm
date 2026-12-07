@@ -16,6 +16,7 @@ import { ROOMS, type Room, type RoomId } from "@/lib/rooms";
 import { P } from "./P";
 import { Character, type CharacterHandle } from "./Character";
 import { INK, toon } from "./toon";
+import { closeCam, Enclosure, getView, steer } from "./view";
 
 /* The lobby of the practice building: a long cut-away hall, one door per room.
    Floor x: -13..13, z: -5..5. Back wall (with the doors) at z = -5. */
@@ -260,6 +261,8 @@ function Controller({
   const look = useRef(new THREE.Vector3());
   const lastNear = useRef<RoomId | null>(null);
   const v = useMemo(() => new THREE.Vector3(), []);
+  const camYaw = useRef(state.current.yaw);
+  const lookGoal = useMemo(() => new THREE.Vector3(), []);
   const goalPt = useMemo(() => ({ x: 0, z: 0 }), []);
   const wasReal = useRef(false);
 
@@ -270,9 +273,20 @@ function Controller({
     const SPEED = 4.2;
 
     // desired direction: screen-space input, else auto-walk to a door
+    const view = getView();
     let dx = s.input.x;
     let dz = -s.input.y;
     let amount = Math.min(1, Math.hypot(dx, dz));
+    let steered = false;
+    if (view !== "top" && amount > 0.05 && !s.entering) {
+      const g = steer(view, s.input, s.yaw, dt);
+      s.yaw = g.yaw;
+      dx = g.dx;
+      dz = g.dz;
+      amount = g.amount;
+      steered = true;
+      if (amount <= 0.05) s.target = null;
+    }
     if (amount > 0.05) s.target = null;
     else if (s.target && !s.entering) {
       const room = ROOMS.find((r) => r.id === s.target)!;
@@ -293,7 +307,7 @@ function Controller({
       const len = Math.hypot(dx, dz) || 1;
       dx /= len;
       dz /= len;
-      s.yaw = lerpAngle(s.yaw, Math.atan2(dx, dz), 1 - Math.exp(-14 * dt));
+      if (!steered) s.yaw = lerpAngle(s.yaw, Math.atan2(dx, dz), 1 - Math.exp(-14 * dt));
       const step = SPEED * amount * dt;
       s.x += dx * step;
       s.z += dz * step;
@@ -374,12 +388,21 @@ function Controller({
 
     // camera: high three-quarter follow, pulled back on tall screens
     const portrait = size.width < size.height;
-    const goal = v.set(s.x * (portrait ? 0.95 : 0.75), portrait ? 13.5 : 7.4, s.z + (portrait ? 15 : 9.2));
+    const goal = v;
+    if (view === "top") {
+      goal.set(s.x * (portrait ? 0.95 : 0.75), portrait ? 13.5 : 7.4, s.z + (portrait ? 15 : 9.2));
+      lookGoal.set(s.x * (portrait ? 0.92 : 0.8), 1.7, s.z - 2.6);
+      camYaw.current = s.yaw;
+    } else {
+      closeCam(view, s, camYaw, dt, goal, lookGoal, { x0: -12.7, x1: 12.7, z0: -4.6, z1: 4.75 }, 1.45);
+    }
     if (!cam.current) cam.current = goal.clone();
-    cam.current.lerp(goal, 1 - Math.exp(-4 * dt));
+    const k = view === "first" ? 1 - Math.exp(-14 * dt) : 1 - Math.exp(-4 * dt);
+    cam.current.lerp(goal, k);
     camera.position.copy(cam.current);
-    look.current.lerp(new THREE.Vector3(s.x * (portrait ? 0.92 : 0.8), 1.7, s.z - 2.6), 1 - Math.exp(-5 * dt));
+    look.current.lerp(lookGoal, view === "first" ? k : 1 - Math.exp(-5 * dt));
     camera.lookAt(look.current);
+    if (me.current) me.current.root.visible = view !== "first";
 
     // DOM labels
     const place = (el: HTMLDivElement | null, x: number, y: number, z: number) => {
@@ -427,6 +450,7 @@ export default function Lobby({
         <Door key={r.id} room={r} stage={stage} />
       ))}
       <Furniture stage={stage} />
+      <Enclosure x0={-13} x1={13} z0={-5} z1={5} h={4.8} sideFrom={2.4} wall="#f6e3cf" wain="#e7cdb0" />
       <StageLayer stage={stage} />
       <Character ref={me} color={color} look={profile?.look} />
       <Character ref={partner} color={partnerColor} scale={0.94} look={partnerLook} />
