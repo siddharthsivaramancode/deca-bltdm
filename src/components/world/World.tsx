@@ -5,11 +5,12 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { LevelPicker } from "../LevelPicker";
 import { TeamPill } from "../TeamPill";
-import { useTeam } from "@/lib/team";
+import { usePartnerPlace, useTeam } from "@/lib/team";
+import { AccountPill } from "@/components/AccountPill";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ROOMS, roomById, type RoomId } from "@/lib/rooms";
-import { COLORS, useProfile } from "@/lib/profile";
+import { partnerColorOf, useProfile } from "@/lib/profile";
 import { useJoystick } from "../useJoystick";
 import { createLobbyState, type LobbyLabels, type LobbyState } from "./Lobby";
 
@@ -107,10 +108,30 @@ export function World() {
   const onNear = useCallback((id: RoomId | null) => setNear(id), []);
 
   const { partner: teamMate } = useTeam();
+  const place = usePartnerPlace();
   const partnerColor = useMemo(() => {
-    if (!profile) return COLORS[3];
-    return COLORS[(COLORS.indexOf(profile.color) + 3) % COLORS.length];
-  }, [profile]);
+    // their own colour when they're online, unless it's the same as yours
+    if (teamMate?.color && teamMate.color !== profile?.color) return teamMate.color;
+    return partnerColorOf(profile?.color);
+  }, [profile, teamMate?.color]);
+  const partnerName = teamMate?.name || profile?.partner || "Your partner";
+
+  // say when your partner walks into a room, or comes back out
+  const [toast, setToast] = useState<string | null>(null);
+  const lastPlace = useRef<string | null>(null);
+  useEffect(() => {
+    const prev = lastPlace.current;
+    lastPlace.current = place;
+    if (!prev || !place || prev === place) return;
+    const msg = place === "lobby" ? `${partnerName} is back in the lobby` : `${partnerName} went into the ${roomById(place as RoomId)?.name ?? "next room"}`;
+    setToast(msg);
+    const t = setTimeout(() => setToast(null), 3800);
+    return () => clearTimeout(t);
+  }, [place, partnerName]);
+  const dot = (id: RoomId) =>
+    place === id ? (
+      <span aria-label={`${partnerName} is here`} title={`${partnerName} is here`} className="ml-0.5 inline-block h-3 w-3 shrink-0 rounded-full border-2 border-ink" style={{ background: partnerColor }} />
+    ) : null;
 
   const nearRoom = near ? roomById(near) : null;
   const enteringRoom = entering ? roomById(entering) : null;
@@ -144,6 +165,7 @@ export function World() {
               style={{ background: near === r.id ? r.color : "var(--cream)" }}
             >
               {r.name}
+              {dot(r.id)}
             </button>
           </div>
         ))}
@@ -154,7 +176,7 @@ export function World() {
             </div>
             <div ref={(el) => void (labels.current.partner = el)} className="absolute left-0 top-0" style={{ opacity: 0 }}>
               <span className="rounded-full border-2 border-ink bg-cream px-2 py-0.5 text-[11px] font-bold text-ink">
-                {teamMate?.name || profile.partner || "Partner"}
+                {partnerName}
               </span>
             </div>
           </>
@@ -180,6 +202,7 @@ export function World() {
             </span>
           </Link>
           <TeamPill />
+          <AccountPill />
           <LevelPicker />
           </div>
         )}
@@ -216,6 +239,22 @@ export function World() {
         )}
       </AnimatePresence>
 
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            key={toast}
+            initial={{ opacity: 0, y: -10, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8 }}
+            role="status"
+            className="pointer-events-none absolute left-1/2 top-[4.5rem] -translate-x-1/2 whitespace-nowrap rounded-full border-[2.5px] border-ink bg-cream px-4 py-2 text-[14px] font-[750] text-ink shadow-[0_3px_0_var(--ink)] md:top-[5.5rem]"
+          >
+            <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full border-2 border-ink align-middle" style={{ background: partnerColor }} />
+            {toast}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {stick && (
         <div className="pointer-events-none fixed" style={{ left: stick.ox - 44, top: stick.oy - 44 }}>
           <div className="relative h-[88px] w-[88px] rounded-full border-[2.5px] border-ink/60 bg-cream/50">
@@ -241,7 +280,11 @@ export function World() {
             >
               <span className="h-11 w-11 shrink-0 rounded-[14px] border-[2.5px] border-ink" style={{ background: nearRoom.color }} />
               <div className="min-w-0 flex-1">
-                <div className="text-[16px] font-[800] leading-tight text-ink">{nearRoom.name}</div>
+                <div className="flex items-center gap-1.5 text-[16px] font-[800] leading-tight text-ink">
+                  {nearRoom.name}
+                  {dot(nearRoom.id)}
+                  {place === nearRoom.id && <span className="text-[12px] font-bold text-ink/55">{partnerName} is in here</span>}
+                </div>
                 <div className="truncate text-[13px] text-ink/65">{nearRoom.does}</div>
               </div>
               <button
@@ -270,6 +313,7 @@ export function World() {
                 >
                   <span className="h-5 w-5 rounded-full border-2 border-ink" style={{ background: r.color }} />
                   {walkingTo === r.id ? `Walking to the ${r.name}` : r.name}
+                  {dot(r.id)}
                 </button>
               ))}
             </motion.nav>

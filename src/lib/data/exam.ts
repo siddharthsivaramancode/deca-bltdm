@@ -246,3 +246,19 @@ export function buildDrill(area: InstructionalAreaId | "mix", level: Level, coun
 export function drillSize(area: InstructionalAreaId): number {
   return written.filter((q) => q.area === area).length + VOCAB.filter((t) => t.area === area).length * 2;
 }
+
+let byId: Map<string, ExamQ> | null = null;
+
+/** Look a question up again by id (choices come back freshly shuffled). Covers the written bank and
+    the word-bank questions (ids "t-<term>-<0|1>"); returns null for anything it can't find. */
+export function questionById(id: string): ExamQ | null {
+  if (id.startsWith("t-")) {
+    const cut = id.lastIndexOf("-");
+    const term = VOCAB.find((t) => t.term === id.slice(2, cut));
+    const style = id.slice(cut + 1);
+    return term && (style === "0" || style === "1") ? fromTerm(term, Number(style)) : null;
+  }
+  if (!byId) byId = new Map(written.map((q) => [q.id, q]));
+  const q = byId.get(id);
+  return q ? mix(q) : null;
+}

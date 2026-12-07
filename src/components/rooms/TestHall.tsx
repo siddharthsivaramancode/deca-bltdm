@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { buildExam, examStatus, type ExamQ } from "@/lib/data/exam";
 import { AREAS } from "@/lib/data/vocab";
+import { recordAnswer, useMissCounts } from "@/lib/misses";
 import { useProfile } from "@/lib/profile";
 import { loadTests, saveTest, type TestRun } from "@/lib/progress";
 import type { InstructionalAreaId } from "@/lib/types";
@@ -31,6 +32,7 @@ const fmt = (ms: number) => {
 
 export function TestHall() {
   const { profile } = useProfile();
+  const miss = useMissCounts();
   const [level, setLevel] = useState<Level>("district");
   const [trainingFor] = useLevel();
   const [mode, setMode] = useState<keyof typeof MODES>("quick");
@@ -78,6 +80,7 @@ export function TestHall() {
     let right = 0;
     qs.forEach((q, i) => {
       const ok = answers[i] === q.answer;
+      recordAnswer(q.id, ok); // a blank counts as a miss
       if (ok) right++;
       const b = (byArea[q.area] ??= { right: 0, total: 0 });
       b.total++;
@@ -322,6 +325,11 @@ export function TestHall() {
             <p className="mt-2 text-[15px] text-ink/75">
               {last.right} of {last.total} right. The Courtroom uses this score to project your total for the event.
             </p>
+            {miss.due > 0 && (
+              <Link href="/drill" className="mt-4 inline-block rounded-full border-2 border-ink bg-blush px-3 py-1 text-[13.5px] font-[800] shadow-[0_3px_0_var(--ink)]">
+                {miss.due} {miss.due === 1 ? "miss" : "misses"} due today
+              </Link>
+            )}
             <div className="mt-6 space-y-2.5">
               {areaRows.map((r) => (
                 <div key={r.a}>
@@ -349,6 +357,7 @@ export function TestHall() {
           {qs.some((q, i) => answers[i] !== q.answer) && (
             <div className={`${CARD} p-5`}>
               <div className="text-[13px] font-bold text-ink/50">Review what you missed</div>
+              <p className="mt-0.5 text-[13px] text-ink/60">These are saved to your misses and come back tomorrow in the Drill Hall.</p>
               <ul className="mt-2 divide-y-2 divide-dashed divide-ink/15">
                 {qs.map((q, i) =>
                   answers[i] === q.answer ? null : (

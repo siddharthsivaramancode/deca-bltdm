@@ -4,6 +4,7 @@ import { useCallback, useEffect, useEffectEvent, useSyncExternalStore } from "re
 import { createClient, type RealtimeChannel } from "@supabase/supabase-js";
 import { latestExamScore } from "./progress";
 import { loadProfile, useProfile } from "./profile";
+import { ROOMS } from "./rooms";
 
 /* Playing with your partner. One of you makes a team and shares the code or link; the other
    joins. From then on you see each other online, share the same case, notes, split and prep
@@ -22,6 +23,7 @@ export interface Member {
   seat: Seat;
   exam: number | null;
   room: string;
+  color?: string;
 }
 interface Msg {
   t: string;
@@ -150,8 +152,10 @@ interface State {
   team: Saved | null;
   members: Member[];
   connected: boolean;
+  /** a partner we can hear right now even though presence hasn't (or no longer) listed them */
+  ghost: Member | null;
 }
-const EMPTY: State = { team: null, members: [], connected: false };
+const EMPTY: State = { team: null, members: [], connected: false, ghost: null };
 let state: State = EMPTY;
 const subs = new Set<() => void>();
 const emit = () => subs.forEach((f) => f());
@@ -177,11 +181,30 @@ function meNow(): Member {
     seat: t.seat,
     name: p?.name || (t.seat === "a" ? "Partner 1" : "Partner 2"),
     exam: latestExamScore(),
+    color: p?.color,
     room: typeof window !== "undefined" ? window.location.pathname : "/",
   };
 }
 
+let ghostTimer: ReturnType<typeof setTimeout> | null = null;
+/** Any message from the partner proves they're here, whatever presence says. */
+function heardFromPartner(from: string) {
+  const me = state.team;
+  if (!me || from === me.id) return;
+  if (ghostTimer) clearTimeout(ghostTimer);
+  ghostTimer = setTimeout(() => {
+    ghostTimer = null;
+    if (state.ghost) set({ ghost: null });
+  }, 4500);
+  if (state.members.some((x) => x.id !== me.id)) {
+    if (state.ghost) set({ ghost: null });
+    return;
+  }
+  if (state.ghost?.id !== from) set({ ghost: { id: from, name: "Your partner", seat: me.seat === "a" ? "b" : "a", exam: null, room: "/world" } });
+}
+
 function deliver(m: Msg) {
+  heardFromPartner(m.from);
   if (m.t === "__set") {
     mergeShared(m.p as Record<string, { v: unknown; at: number }>);
     return;
@@ -189,6 +212,8 @@ function deliver(m: Msg) {
   if (m.t === "__hello") {
     // a partner just arrived: catch them up on everything we share
     transport?.send({ t: "__set", from: state.team!.id, p: shared });
+    // and show them where we're standing right away, so they appear at once (no waiting for our next move)
+    if (lastPoseMsg) transport?.send({ t: "pose", from: state.team!.id, p: lastPoseMsg });
     return;
   }
   handlers.get(m.t)?.forEach((h) => h(m.p, m.from));
@@ -205,7 +230,7 @@ function connect() {
   if (!t || typeof window === "undefined") return;
   const make = ONLINE ? supabaseTransport : localTransport;
   transport = make(t.code, meNow(), deliver, (members) => {
-    set({ members });
+    set({ members, ...(members.some((x) => x.id !== state.team?.id) ? { ghost: null } : {}) });
     // two of you ended up in the same seat (say, both tabs joined from one link): the newer id moves over
     const me = state.team;
     const clash = me && members.find((m) => m.id !== me.id && m.seat === me.seat);
@@ -216,7 +241,7 @@ function connect() {
       transport?.track(meNow());
     }
   }, (ok) => {
-    set({ connected: ok });
+    set({ connected: ok, ...(ok ? {} : { ghost: null }) });
     if (ok) {
       backoff = 2000;
       transport?.send({ t: "__hello", from: t.id });
@@ -256,7 +281,7 @@ export function createTeam() {
   boot();
   const team: Saved = { code: newCode(), id: rid(), seat: "a" };
   writeSeat(team);
-  set({ team, members: [] });
+  set({ team, members: [], ghost: null });
   connect();
   return team.code;
 }
@@ -268,7 +293,7 @@ export function joinTeam(code: string) {
   inherited = false;
   const team: Saved = { code: c, id: rid(), seat: "b" };
   writeSeat(team);
-  set({ team, members: [] });
+  set({ team, members: [], ghost: null });
   connect();
 }
 export function leaveTeam() {
@@ -277,7 +302,7 @@ export function leaveTeam() {
   transport?.close();
   transport = null;
   writeSeat(null);
-  set({ team: null, members: [], connected: false });
+  set({ team: null, members: [], connected: false, ghost: null });
 }
 export function send(t: string, p?: unknown) {
   if (!state.team) return;
@@ -296,7 +321,7 @@ export function useTeam() {
     () => EMPTY,
   );
   const me = s.team ? s.members.find((m) => m.id === s.team!.id) ?? null : null;
-  const partner = s.team ? s.members.find((m) => m.id !== s.team!.id) ?? null : null;
+  const partner = s.team ? s.members.find((m) => m.id !== s.team!.id) ?? s.ghost : null;
   return { ...s, me, partner, seat: s.team?.seat ?? null, online: ONLINE };
 }
 
@@ -377,29 +402,66 @@ export interface Pose {
   moving: number;
 }
 let partnerPose: (Pose & { at: number }) | null = null;
+let lastPoseMsg: Pose | null = null;
+const STALE = 4000;
+const poseSubs = new Set<() => void>();
+let poseRoom: string | null = null; // the room the partner's latest fresh pose is in
+let poseTimer: ReturnType<typeof setTimeout> | null = null;
+const setPoseRoom = (r: string | null) => {
+  if (r === poseRoom) return;
+  poseRoom = r;
+  poseSubs.forEach((f) => f());
+};
 if (!handlers.has("pose")) handlers.set("pose", new Set());
 handlers.get("pose")!.add((p) => {
-  partnerPose = { ...(p as Pose), at: Date.now() };
+  const q = p as Pose;
+  if (!q || typeof q.room !== "string" || !Number.isFinite(q.x) || !Number.isFinite(q.z)) return;
+  partnerPose = { ...q, yaw: Number.isFinite(q.yaw) ? q.yaw : 0, moving: Number.isFinite(q.moving) ? q.moving : 0, at: Date.now() };
+  setPoseRoom(q.room);
+  if (poseTimer) clearTimeout(poseTimer);
+  poseTimer = setTimeout(() => setPoseRoom(null), STALE); // no word for a few seconds: treat them as gone from that room
 });
 
 let lastPose = 0;
 let lastKey = "";
-/** Call every frame with where you are; it sends a few times a second while you're on a team. */
+/** Call every frame with where you are; it sends ~5 times a second (more when you're moving). */
 export function publishPose(room: string, x: number, z: number, yaw: number, moving: number) {
   if (!state.team || !transport) return;
   const now = Date.now();
   const key = `${room}|${x.toFixed(2)}|${z.toFixed(2)}|${yaw.toFixed(1)}`;
-  if (now - lastPose < 200 || (key === lastKey && now - lastPose < 1000)) return;
+  lastPoseMsg = { room, x, z, yaw, moving };
+  if (now - lastPose < 100 || (key === lastKey && now - lastPose < 1000)) return;
   lastPose = now;
   lastKey = key;
-  transport.send({ t: "pose", from: state.team.id, p: { room, x, z, yaw, moving } satisfies Pose });
+  transport.send({ t: "pose", from: state.team.id, p: lastPoseMsg });
 }
 
+const partnerOnline = () => !!state.team && (state.members.some((m) => m.id !== state.team!.id) || !!state.ghost);
+
 /** Your real partner, if they're in this room right now; "away" if they're online somewhere else;
-    null when there's no partner online (then the rooms show the usual stand-in). */
+    null when there's no partner online or we haven't heard from them lately (then the rooms show the usual stand-in). */
 export function partnerIn(room: string): Pose | "away" | null {
-  const online = !!state.team && state.members.some((m) => m.id !== state.team!.id);
-  if (!online) return null;
-  if (partnerPose && Date.now() - partnerPose.at < 3000 && partnerPose.room === room) return partnerPose;
-  return "away";
+  if (!partnerOnline()) return null;
+  if (partnerPose && Date.now() - partnerPose.at < STALE) return partnerPose.room === room ? partnerPose : "away";
+  return null;
+}
+
+/** Where your partner is right now: "lobby", a room id ("court", "prep", ...), or null if unknown or offline.
+    Rooms without a live pose (test hall, trophy room) are read from the page they have open. */
+export function usePartnerPlace(): string | null {
+  const { partner } = useTeam();
+  const live = useSyncExternalStore(
+    (f) => {
+      poseSubs.add(f);
+      return () => poseSubs.delete(f);
+    },
+    () => poseRoom,
+    () => null,
+  );
+  if (!partner) return null;
+  if (live) return live;
+  const path = partner.room;
+  if (path === "/world") return "lobby";
+  const hit = ROOMS.find((r) => r.href === path);
+  return hit ? hit.id : null;
 }

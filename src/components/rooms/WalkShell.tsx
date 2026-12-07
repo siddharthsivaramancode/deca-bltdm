@@ -9,6 +9,7 @@ import { partnerColorOf, useProfile } from "@/lib/profile";
 import { Stick, useJoystick } from "../useJoystick";
 import { LevelPicker } from "../LevelPicker";
 import { TeamPill } from "../TeamPill";
+import { AccountPill } from "../AccountPill";
 import type { Reaction } from "./JudgeStage";
 import { SPOTS, createWalk, type Variant, type WalkState } from "./RoomStage";
 
@@ -161,6 +162,7 @@ export function WalkShell({
           Lobby
         </Link>
         <div className="flex items-center gap-2">
+          {room === "trophy" && <AccountPill />}
           <TeamPill />
           <LevelPicker />
           <span className="rounded-full border-[2.5px] border-ink px-3 py-1 text-[14px] font-[800] shadow-[0_3px_0_var(--ink)]" style={{ background: r.color }}>

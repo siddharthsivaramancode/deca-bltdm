@@ -353,6 +353,8 @@ function Controller({
   const look = useRef(new THREE.Vector3());
   const lastNear = useRef<RoomId | null>(null);
   const v = useMemo(() => new THREE.Vector3(), []);
+  const goalPt = useMemo(() => ({ x: 0, z: 0 }), []);
+  const wasReal = useRef(false);
 
   useFrame(({ clock }, raw) => {
     const dt = Math.min(raw, 0.05);
@@ -435,8 +437,19 @@ function Controller({
     if (partner.current && real && real !== "away") {
       // your real partner, walking around the lobby on their own device
       const k = 1 - Math.exp(-12 * dt);
-      const dx = real.x - p.current.x;
-      const dz = real.z - p.current.z;
+      // trust their spot, but keep it inside the hall and out of the furniture like yours
+      goalPt.x = real.x;
+      goalPt.z = real.z;
+      keepOut(goalPt);
+      if (!wasReal.current) {
+        // they just showed up: appear where they actually are, no sliding in from the follower's spot
+        p.current.x = goalPt.x;
+        p.current.z = goalPt.z;
+        p.current.yaw = real.yaw;
+      }
+      wasReal.current = true;
+      const dx = goalPt.x - p.current.x;
+      const dz = goalPt.z - p.current.z;
       p.current.x += dx * k;
       p.current.z += dz * k;
       p.current.yaw = lerpAngle(p.current.yaw, real.yaw, k);
@@ -447,6 +460,7 @@ function Controller({
       partner.current.root.rotation.y = p.current.yaw;
       partner.current.pose(p.current.phase, pm, t + 1.3);
     } else if (partner.current) {
+      wasReal.current = false;
       partner.current.root.visible = real !== "away";
       const goal = s.trail[Math.max(0, s.trail.length - 7)];
       const gx = goal.x - p.current.x;

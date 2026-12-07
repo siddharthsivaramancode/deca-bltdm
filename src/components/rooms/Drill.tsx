@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { buildDrill, drillSize, type ExamQ } from "@/lib/data/exam";
+import { buildDrill, drillSize, questionById, type ExamQ } from "@/lib/data/exam";
+import { dueLabel, dueNow, recordAnswer, useMissCounts, type Outcome } from "@/lib/misses";
 import { AREAS } from "@/lib/data/vocab";
 import type { InstructionalAreaId } from "@/lib/types";
 import { BTN } from "./RoomShell";
@@ -16,7 +17,9 @@ const SET = 10;
 const LETTERS = ["A", "B", "C", "D"];
 const BESTS = "verdict.drill.v1";
 type Topic = InstructionalAreaId | "mix";
-type Phase = "intro" | "go" | "done";
+type Phase = "intro" | "go" | "done" | "empty";
+type Mode = "drill" | "review";
+const REVIEW_MAX = 20;
 type Best = Partial<Record<Topic, { right: number; total: number; at: number }>>;
 
 const TOPICS: { id: Topic; name: string }[] = [
@@ -32,7 +35,10 @@ export function Drill() {
   const [set, setSet] = useState<ExamQ[]>([]);
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
-  const [log, setLog] = useState<{ q: ExamQ; ok: boolean; ms: number }[]>([]);
+  const [log, setLog] = useState<{ q: ExamQ; ok: boolean; ms: number; out: Outcome | null }[]>([]);
+  const [mode, setMode] = useState<Mode>("drill");
+  const [summon, setSummon] = useState<{ spot: string; at: number } | undefined>();
+  const miss = useMissCounts();
   const [shownAt, setShownAt] = useState(0);
   const [reaction, setReaction] = useState<Reaction>(null);
   const [bests, setBests] = useState<Best>({});
@@ -49,17 +55,26 @@ export function Drill() {
   }, []);
 
   const start = useCallback(() => {
-    setSet(buildDrill(topic, "association", SET));
+    const built =
+      mode === "review"
+        ? dueNow()
+            .slice(0, REVIEW_MAX)
+            .map((id) => questionById(id))
+            .filter((x): x is ExamQ => !!x)
+        : buildDrill(topic, "association", SET);
+    setSet(built);
     setI(0);
     setPicked(null);
     setLog([]);
     setReaction(null);
     setShownAt(performance.now());
-    setPhase("go");
-  }, [topic]);
+    setPhase(built.length ? "go" : "empty");
+  }, [topic, mode]);
 
   const reset = useCallback(() => {
     setPhase("intro");
+    setMode("drill");
+    setSummon(undefined);
     setPicked(null);
     setReaction(null);
   }, []);
@@ -69,7 +84,8 @@ export function Drill() {
       if (!q || picked !== null) return;
       const ok = k === q.answer;
       setPicked(k);
-      setLog((l) => [...l, { q, ok, ms: performance.now() - shownAt }]);
+      const out = recordAnswer(q.id, ok);
+      setLog((l) => [...l, { q, ok, ms: performance.now() - shownAt, out }]);
       setReaction({ kind: ok ? "yes" : "no", at: performance.now() });
     },
     [q, picked, shownAt],
@@ -81,7 +97,7 @@ export function Drill() {
       const total = set.length;
       const got = log.filter((l) => l.ok).length;
       const prev = bests[topic];
-      if (!prev || got / total > prev.right / prev.total) {
+      if (mode === "drill" && (!prev || got / total > prev.right / prev.total)) {
         const nb = { ...bests, [topic]: { right: got, total, at: Date.now() } };
         setBests(nb);
         localStorage.setItem(BESTS, JSON.stringify(nb));
@@ -93,7 +109,7 @@ export function Drill() {
     }
     setPicked(null);
     setReaction(null);
-  }, [picked, i, set.length, log, bests, topic]);
+  }, [picked, i, set.length, log, bests, topic, mode]);
 
   // 1–4 answers, Enter moves on
   useEffect(() => {
@@ -110,13 +126,16 @@ export function Drill() {
     return () => window.removeEventListener("keydown", key);
   }, [phase, picked, choose, next]);
 
+  const reviewing = mode === "review";
   const says =
-    phase === "intro" ? (
+    phase === "empty" ? (
+      <p className="text-[16px] font-[750] leading-snug">Nothing due. Misses from your tests and drills land here.</p>
+    ) : phase === "intro" ? (
       <p className="text-[16px] font-[750] leading-snug">Step up to the drill stand. Ten quick ones, and I&apos;ll tell you why after every answer.</p>
     ) : phase === "go" ? (
       picked === null ? (
         <p className="text-[16px] font-[750] leading-snug">
-          {i === 0 ? "Clock's running. " : ""}
+          {reviewing ? "Back for another look. " : i === 0 ? "Clock's running. " : ""}
           {q ? AREAS[q.area].name : ""}, question {i + 1} of {set.length}. Go!
         </p>
       ) : (
@@ -124,7 +143,11 @@ export function Drill() {
       )
     ) : (
       <p className="text-[16px] font-[750] leading-snug">
-        {right >= 8 ? "That's judge-ready. Same time tomorrow." : right >= 5 ? "Solid. Read the reasons on the ones you missed." : "Every miss is a rule you know now. Run it back."}
+        {reviewing
+          ? right === set.length
+            ? "Every one of them. That's how it sticks."
+            : "The ones you missed will come back. That's the point."
+          : right >= 8 ? "That's judge-ready. Same time tomorrow." : right >= 5 ? "Solid. Read the reasons on the ones you missed." : "Every miss is a rule you know now. Run it back."}
       </p>
     );
 
@@ -139,8 +162,19 @@ export function Drill() {
       reaction={reaction}
       onArrive={start}
       onLeave={reset}
+      summon={summon}
       hint={
         <>
+          <button
+            onClick={() => {
+              setMode("review");
+              setSummon({ spot: "stand", at: Date.now() });
+            }}
+            className="mb-3 flex w-full items-center justify-between gap-2 rounded-2xl border-[2.5px] border-ink bg-blush px-3 py-2 text-left text-[14px] font-[800] shadow-[0_3px_0_var(--ink)] active:translate-y-0.5 active:shadow-none"
+          >
+            <span>Review your misses</span>
+            <span className="rounded-full border-2 border-ink bg-cream px-2 text-[12.5px] tabular-nums">{miss.due} due today</span>
+          </button>
           <p className="text-[15px] font-[800]">Pick a topic, then walk to the drill stand.</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {TOPICS.map((t) => {
@@ -161,7 +195,18 @@ export function Drill() {
       }
     >
       {(_, leave) =>
-        phase === "go" && q ? (
+        phase === "empty" ? (
+          <div>
+            <div className="text-[13px] font-bold text-ink/55">Your misses</div>
+            <p className="mt-1 text-[17px] font-[750] leading-snug">Nothing due. Misses from your tests and drills land here.</p>
+            {miss.waiting > 0 && <p className="mt-1 text-[14px] text-ink/65">{miss.waiting} more {miss.waiting === 1 ? "is" : "are"} waiting for their day.</p>}
+            <div className="mt-4">
+              <button onClick={leave} className={`${BTN} bg-white`}>
+                Step away
+              </button>
+            </div>
+          </div>
+        ) : phase === "go" && q ? (
           <div>
             <div className="flex items-center justify-between gap-2">
               <div className="flex gap-1" aria-hidden>
@@ -179,6 +224,7 @@ export function Drill() {
             <span className="mt-3 inline-block rounded-full border-2 border-ink px-2 py-0.5 text-[12px] font-bold" style={{ background: AREAS[q.area].color }}>
               {AREAS[q.area].name}
             </span>
+            {reviewing && <span className="ml-2 text-[12.5px] font-[750] text-ink/55">Your misses</span>}
             <h2 className="mt-2 text-[17px] font-[750] leading-snug md:text-[19px]">{q.stem}</h2>
             <ul className="mt-3 space-y-2">
               {q.choices.map((c, k) => {
@@ -226,21 +272,22 @@ export function Drill() {
           <div>
             <div className="flex items-baseline justify-between gap-3">
               <div>
-                <div className="text-[13px] font-bold text-ink/55">{topicName}</div>
+                <div className="text-[13px] font-bold text-ink/55">{reviewing ? "Your misses" : topicName}</div>
                 <div className="font-display text-[56px] font-[820] leading-none tabular-nums">
                   {right}/{set.length}
                 </div>
               </div>
               <div className="text-right text-[13px] font-semibold text-ink/60">
                 about {secs}s a question
-                {bests[topic] && (
+                {!reviewing && bests[topic] && (
                   <div>
                     best {bests[topic]!.right}/{bests[topic]!.total}
                   </div>
                 )}
               </div>
             </div>
-            {log.some((l) => !l.ok) && (
+            {reviewing && <ReviewSummary log={log} />}
+            {!reviewing && log.some((l) => !l.ok) && (
               <div className="mt-3 space-y-2">
                 <div className="text-[13px] font-[800]">Worth a second look</div>
                 {log
@@ -253,10 +300,13 @@ export function Drill() {
                   ))}
               </div>
             )}
+            {!reviewing && log.some((l) => !l.ok) && <p className="mt-3 text-[13px] font-semibold text-ink/60">Saved to your misses. They come back tomorrow.</p>}
             <div className="mt-4 flex flex-wrap gap-2">
-              <button onClick={start} className={`${BTN} bg-butter`}>
-                Run it again
-              </button>
+              {!reviewing && (
+                <button onClick={start} className={`${BTN} bg-butter`}>
+                  Run it again
+                </button>
+              )}
               <button onClick={leave} className={`${BTN} bg-white`}>
                 Step away
               </button>
@@ -266,4 +316,17 @@ export function Drill() {
       }
     </WalkShell>
   );
+}
+
+function ReviewSummary({ log }: { log: { ok: boolean; out: Outcome | null }[] }) {
+  const mastered = log.filter((l) => l.out?.mastered).length;
+  const byDay = new Map<string, number>();
+  for (const l of log) {
+    if (!l.out || l.out.mastered) continue;
+    const k = dueLabel(l.out.dueAt);
+    byDay.set(k, (byDay.get(k) ?? 0) + 1);
+  }
+  const parts = [...byDay].map(([day, n]) => `${n} back for ${day}`);
+  if (mastered) parts.push(`${mastered} mastered`);
+  return <p className="mt-3 rounded-2xl border-2 border-ink bg-white p-3 text-[15px] font-[750]">{parts.length ? parts.join(", ") : "All done."}</p>;
 }
