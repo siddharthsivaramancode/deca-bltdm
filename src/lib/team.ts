@@ -465,3 +465,23 @@ export function usePartnerPlace(): string | null {
   const hit = ROOMS.find((r) => r.href === path);
   return hit ? hit.id : null;
 }
+
+/* ---------- partner's outfit (so each of you sees the other's blazer, tie, glasses...) ---------- */
+
+/** The partner's saved look, shared through the team's synced values. Also publishes your own. */
+export function usePartnerLook(): Partial<import("./profile").Look> | undefined {
+  const { profile } = useProfile();
+  const { team } = useTeam();
+  const seat = team?.seat ?? null;
+  const other = seat === "a" ? "b" : "a";
+  const [theirs] = useShared<Partial<import("./profile").Look> | null>(`look.${other}`, null);
+  const mine = profile?.look;
+  const key = JSON.stringify(mine ?? null);
+  useEffect(() => {
+    if (!seat || !mine) return;
+    const cur = shared[`look.${seat}`]?.v;
+    if (JSON.stringify(cur ?? null) !== key) setShared(`look.${seat}`, mine);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seat, key]);
+  return seat ? theirs ?? undefined : undefined;
+}

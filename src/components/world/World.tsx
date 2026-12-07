@@ -12,6 +12,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { ROOMS, roomById, type RoomId } from "@/lib/rooms";
 import { partnerColorOf, useProfile } from "@/lib/profile";
 import { useJoystick } from "../useJoystick";
+import { XPHud } from "./XPHud";
+import { Emotes } from "./Emotes";
+import { Docket } from "../Docket";
 import { createLobbyState, type LobbyLabels, type LobbyState } from "./Lobby";
 
 const Lobby = dynamic(() => import("./Lobby"), { ssr: false });
@@ -201,6 +204,10 @@ export function World() {
               {profile.name} &amp; {profile.partner || "partner"}
             </span>
           </Link>
+          <div className="relative flex flex-col items-end gap-2">
+            <XPHud />
+            <Docket />
+          </div>
           <TeamPill />
           <AccountPill />
           <LevelPicker />
@@ -254,6 +261,12 @@ export function World() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {profile && !entering && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-[5.25rem] flex justify-center px-3 md:bottom-24">
+          <Emotes myName={profile.name} partnerName={partnerName} myColor={profile.color} partnerColor={partnerColor} />
+        </div>
+      )}
 
       {stick && (
         <div className="pointer-events-none fixed" style={{ left: stick.ox - 44, top: stick.oy - 44 }}>

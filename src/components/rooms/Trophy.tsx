@@ -40,6 +40,27 @@ function Line({ points, color, label, mark }: { points: number[]; color: string;
   );
 }
 
+function TrophyList({ list }: { list: TrophyData["achievements"] }) {
+  return (
+    <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+        {list.map((a) => (
+          <li key={a.id} className={`flex items-start gap-3 rounded-2xl border-[2.5px] border-ink p-2.5 ${a.earned ? "bg-[#fff3c4] shadow-[0_3px_0_var(--ink)]" : "bg-white/60"}`}>
+            <span aria-hidden className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full border-[2.5px] border-ink text-[17px]" style={{ background: a.earned ? "#f7c948" : "#d9d5e3" }}>
+              {a.earned ? "★" : "?"}
+            </span>
+            <span className="min-w-0">
+              <span className={`block text-[14.5px] font-[820] leading-tight ${a.earned ? "" : "text-ink/55"}`}>{a.name}</span>
+              <span className="block text-[13px] leading-snug text-ink/70">{a.how}</span>
+              <span className="mt-0.5 block text-[13px] font-[750] text-ink/60">
+                {a.earned ? `Won ${fmtDate(a.at)}`.trim() : a.progress ? `Not yet · ${a.progress}` : "Not yet"}
+              </span>
+            </span>
+          </li>
+        ))}
+    </ul>
+  );
+}
+
 function Case({ d, leave }: { d: TrophyData; leave: () => void }) {
   return (
     <div>
@@ -49,22 +70,11 @@ function Case({ d, leave }: { d: TrophyData; leave: () => void }) {
         </h2>
         <button onClick={leave} className="text-[13px] font-[750] underline underline-offset-2">Step back</button>
       </div>
-      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-        {d.achievements.map((a) => (
-          <li key={a.id} className={`flex items-start gap-3 rounded-2xl border-[2.5px] border-ink p-2.5 ${a.earned ? "bg-[#fff3c4] shadow-[0_3px_0_var(--ink)]" : "bg-white/60"}`}>
-            <span aria-hidden className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full border-[2.5px] border-ink text-[17px]" style={{ background: a.earned ? "#f7c948" : "#d9d5e3" }}>
-              {a.earned ? "★" : "?"}
-            </span>
-            <span className="min-w-0">
-              <span className={`block text-[14.5px] font-[820] leading-tight ${a.earned ? "" : "text-ink/55"}`}>{a.name}</span>
-              <span className="block text-[12.5px] leading-snug text-ink/65">{a.how}</span>
-              <span className="mt-0.5 block text-[11.5px] font-[750] text-ink/50">
-                {a.earned ? `Won ${fmtDate(a.at)}`.trim() : a.progress ? `Not yet · ${a.progress}` : "Not yet"}
-              </span>
-            </span>
-          </li>
-        ))}
-      </ul>
+      <TrophyList list={d.achievements} />
+      <h3 className="mt-5 text-[17px] font-[820]">
+        Milestones <span className="text-[14px] font-[750] text-ink/60">{d.milestonesEarned} of {d.milestones.length} won</span>
+      </h3>
+      <TrophyList list={d.milestones} />
     </div>
   );
 }

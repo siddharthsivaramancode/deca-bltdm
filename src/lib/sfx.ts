@@ -19,7 +19,10 @@ export type Sfx =
   | "streak"
   | "pop"
   | "whoosh"
-  | "cheer";
+  | "cheer"
+  | "scribble"
+  | "stamp"
+  | "sticker";
 
 let ctx: AudioContext | null = null;
 const ac = () => {
@@ -84,6 +87,15 @@ const SOUNDS: Record<Sfx, (a: AudioContext, t: number) => void> = {
     noise(a, t, 0.25, 0.05, 1500);
     tone(a, 440, t, 0.3, "sine", 0.08, 880);
   },
+  scribble: (a, t) => {
+    noise(a, t, 0.07, 0.035, 3000);
+    noise(a, t + 0.09, 0.07, 0.03, 3500);
+  },
+  stamp: (a, t) => {
+    tone(a, 110, t, 0.16, "triangle", 0.12, 60);
+    noise(a, t, 0.05, 0.08, 900);
+  },
+  sticker: (a, t) => tone(a, 740, t, 0.07, "sine", 0.05, 1100),
   cheer: (a, t) => {
     noise(a, t, 0.9, 0.05, 900);
     [784, 988, 1175].forEach((f, i) => tone(a, f, t + 0.1 + i * 0.07, 0.25, "triangle", 0.07));

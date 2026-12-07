@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { buildDrill, drillSize, questionById, type ExamQ } from "@/lib/data/exam";
+import { award, trackDocket, XP } from "@/lib/xp";
 import { dueLabel, dueNow, recordAnswer, useMissCounts, type Outcome } from "@/lib/misses";
 import { AREAS } from "@/lib/data/vocab";
 import type { InstructionalAreaId } from "@/lib/types";
@@ -102,6 +103,9 @@ export function Drill() {
         setBests(nb);
         localStorage.setItem(BESTS, JSON.stringify(nb));
       }
+      award(got * XP.examQuestion + (mode === "drill" ? XP.drill : 0), mode === "drill" ? "Finished a drill" : "Finished a review");
+      trackDocket("question", total);
+      if (mode === "drill") trackDocket("drill");
       setPhase("done");
     } else {
       setI(i + 1);

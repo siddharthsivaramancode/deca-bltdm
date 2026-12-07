@@ -6,6 +6,7 @@ import { useFrame } from "@react-three/fiber";
 import { P } from "../world/P";
 import { INK, toon } from "../world/toon";
 import { Sign } from "./LibrarySet";
+import { Bookshelf, Bulletin, Cable, Chair, DeskLamp, Flag, FloorPlant, PaperStack, PencilCup, Picture, Plant, RB, Rug, Stool, WallTrim } from "./sets/Kit";
 import type { Variant } from "./RoomStage";
 
 /* Set dressing for the walk-in rooms: windows with drifting clouds, clocks that tell the real
@@ -61,7 +62,7 @@ export function Clock({ position, r = 0.45, rim = "#e86f5b" }: { position: V3; r
   );
 }
 
-/** A window: frame, sky, a cloud drifting past, and optional curtains. */
+/** A window: frame, sky, a cloud drifting past, a sun beam into the room, sill and optional curtains. */
 export function Window({ position, rotation = [0, 0, 0], w = 1.8, h = 1.4, curtains }: { position: V3; rotation?: V3; w?: number; h?: number; curtains?: string }) {
   const cloud = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
@@ -69,9 +70,7 @@ export function Window({ position, rotation = [0, 0, 0], w = 1.8, h = 1.4, curta
   });
   return (
     <group position={position} rotation={rotation}>
-      <P color="#ffffff" line={0.035}>
-        <boxGeometry args={[w + 0.16, h + 0.16, 0.08]} />
-      </P>
+      <RB size={[w + 0.2, h + 0.2, 0.08]} r={0.04} color="#ffffff" line={0.035} />
       <mesh position={[0, -h * 0.22, 0.045]} material={toon("#cfeaf7")}>
         <boxGeometry args={[w, h * 0.56, 0.01]} />
       </mesh>
@@ -99,15 +98,30 @@ export function Window({ position, rotation = [0, 0, 0], w = 1.8, h = 1.4, curta
       <mesh position={[0, 0, 0.09]} material={toon("#ffffff")}>
         <boxGeometry args={[w, 0.06, 0.03]} />
       </mesh>
-      <P color="#ffffff" position={[0, -h / 2 - 0.12, 0.1]} line={0.025}>
-        <boxGeometry args={[w + 0.4, 0.08, 0.22]} />
-      </P>
+      {/* sill, with a little pot on it */}
+      <RB size={[w + 0.44, 0.07, 0.24]} r={0.025} color="#ffffff" position={[0, -h / 2 - 0.14, 0.1]} line={0.025} />
+      <Plant position={[-w * 0.3, -h / 2 - 0.1, 0.1]} s={0.28} pot="#f5a9b8" />
+      {/* a header above */}
+      <RB size={[w + 0.36, 0.1, 0.14]} r={0.03} color="#ffffff" position={[0, h / 2 + 0.16, 0.06]} line={0.02} />
+      {/* warm light falling into the room */}
+      <mesh position={[0, -h * 0.3, 1.25]} rotation={[0.55, 0, 0]}>
+        <boxGeometry args={[w * 0.95, h * 0.9, 2.4]} />
+        <meshBasicMaterial color="#fff1c2" transparent opacity={0.05} depthWrite={false} />
+      </mesh>
       {curtains &&
         [-1, 1].map((sd) => (
-          <P key={sd} color={curtains} position={[sd * (w / 2 + 0.12), 0, 0.14]} line={0.025}>
-            <boxGeometry args={[0.32, h + 0.4, 0.06]} />
-          </P>
+          <group key={sd} position={[sd * (w / 2 + 0.16), 0.02, 0.14]}>
+            <RB size={[0.34, h + 0.5, 0.07]} r={0.03} color={curtains} line={0.025} />
+            {[-0.1, 0.1].map((o) => (
+              <mesh key={o} position={[o, 0, 0.04]} material={toon("#ffffff")}>
+                <boxGeometry args={[0.012, h + 0.3, 0.005]} />
+              </mesh>
+            ))}
+          </group>
         ))}
+      <mesh position={[0, h / 2 + 0.3, 0.14]} rotation={[0, 0, Math.PI / 2]} material={toon("#8f5f40")}>
+        <cylinderGeometry args={[0.025, 0.025, w + 0.9, 8]} />
+      </mesh>
     </group>
   );
 }
@@ -343,16 +357,16 @@ export function Pennants({ x0, x1, y, z, n = 14 }: { x0: number; x1: number; y: 
 export function Bench({ position, rotation = 0, len = 2.4, color = "#c99a74" }: { position: V3; rotation?: number; len?: number; color?: string }) {
   return (
     <group position={position} rotation={[0, rotation, 0]}>
-      <P color={color} position={[0, 0.45, 0]} line={0.03}>
-        <boxGeometry args={[len, 0.09, 0.5]} />
-      </P>
-      <P color={color} position={[0, 0.8, 0.24]} line={0.03}>
-        <boxGeometry args={[len, 0.5, 0.07]} />
-      </P>
+      <RB size={[len, 0.09, 0.5]} r={0.035} color={color} position={[0, 0.45, 0]} line={0.03} />
+      <RB size={[len - 0.1, 0.46, 0.07]} r={0.035} color={color} position={[0, 0.82, 0.24]} rotation={[-0.06, 0, 0]} line={0.03} />
+      {[-0.25, 0, 0.25].map((x) => (
+        <RB key={x} size={[0.03, 0.34, 0.03]} r={0.01} color="#8f5f40" position={[x * len * 0.7, 0.6, 0.22]} line={0.01} />
+      ))}
       {[-1, 1].map((sd) => (
-        <P key={sd} color="#8f5f40" position={[(sd * (len - 0.2)) / 2, 0.22, 0]} line={0.02}>
-          <boxGeometry args={[0.08, 0.44, 0.45]} />
-        </P>
+        <group key={sd} position={[(sd * (len - 0.2)) / 2, 0, 0]}>
+          <RB size={[0.08, 0.44, 0.45]} r={0.03} color="#8f5f40" position={[0, 0.22, 0]} line={0.02} />
+          <RB size={[0.1, 0.07, 0.5]} r={0.03} color="#8f5f40" position={[0, 0.66, 0.02]} line={0.02} />
+        </group>
       ))}
     </group>
   );
@@ -505,26 +519,6 @@ function Laptop({ position, rotation = 0 }: { position: V3; rotation?: number })
   );
 }
 
-function Chair({ position, rotation = 0, color = "#7fcfb5" }: { position: V3; rotation?: number; color?: string }) {
-  return (
-    <group position={position} rotation={[0, rotation, 0]}>
-      <P color={color} position={[0, 0.45, 0]} line={0.025}>
-        <boxGeometry args={[0.5, 0.07, 0.48]} />
-      </P>
-      <P color={color} position={[0, 0.8, -0.22]} line={0.025}>
-        <boxGeometry args={[0.5, 0.6, 0.06]} />
-      </P>
-      {[-0.2, 0.2].map((x) =>
-        [-0.18, 0.18].map((z) => (
-          <P key={`${x}${z}`} color="#8f5f40" position={[x, 0.21, z]} line={0.01}>
-            <boxGeometry args={[0.05, 0.42, 0.05]} />
-          </P>
-        )),
-      )}
-    </group>
-  );
-}
-
 function WaterCooler({ position }: { position: V3 }) {
   return (
     <group position={position}>
@@ -570,8 +564,14 @@ function Bin({ position, color = "#8fb8f5" }: { position: V3; color?: string }) 
       <P color={color} position={[0, 0.25, 0]} line={0.025}>
         <cylinderGeometry args={[0.22, 0.18, 0.5, 14, 1, true]} />
       </P>
+      <P color={color} position={[0, 0.5, 0]} line={0.015} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.22, 0.02, 6, 16]} />
+      </P>
       <mesh position={[0.02, 0.42, 0.03]} material={toon("#ffffff")}>
         <icosahedronGeometry args={[0.08, 0]} />
+      </mesh>
+      <mesh position={[-0.06, 0.38, -0.02]} material={toon("#f7d774")}>
+        <icosahedronGeometry args={[0.06, 0]} />
       </mesh>
     </group>
   );
@@ -608,9 +608,15 @@ export const DECOR_BOXES: Partial<Record<Variant, [number, number, number, numbe
   test: [[-7.5, -2.1, -6.9, -1.5]],
   drill: [
     [-7.0, -0.4, -6.2, 2.4], // bench
+    [-6.1, 2.8, -5.1, 4.0], // rolled mats
+    [4.95, 3.45, 5.65, 3.95], // ball crate
     [6.4, -1.5, 7.4, -0.5], // trophy shelf
   ],
   court: [
+    [-6.3, 4.95, -3.1, 5.65],
+    [3.1, 4.95, 6.3, 5.65],
+    [-7.3, -0.9, -6.0, 2.1], // jury box
+    [5.9, -0.9, 6.95, 0.5], // witness stand
     [-7.3, 2.9, -2.3, 3.1],
     [2.3, 2.9, 7.3, 3.1],
     [-6.3, 3.9, -3.1, 4.6],
@@ -618,6 +624,9 @@ export const DECOR_BOXES: Partial<Record<Variant, [number, number, number, numbe
     [3.0, -1.4, 4.2, -0.6],
   ],
   buzz: [
+    [-5.9, 4.9, -3.1, 5.5],
+    [3.1, 4.9, 5.9, 5.5],
+    [-7.3, 0.2, -6.5, 1.0],
     [-3.75, 0.95, -2.65, 1.55],
     [2.65, 0.95, 3.75, 1.55],
     [-6.3, 3.2, -5.7, 3.8],
@@ -637,6 +646,16 @@ export function RoomDecor({ variant }: { variant: Variant }) {
       return (
         <group>
           <Boards color="#b07a55" />
+          <WallTrim position={[0, 0, BACK]} len={16} wain={1.0} top={5.3} color="#d9b48c" />
+          <WallTrim position={[-7.97, 0, -0.5]} rotation={Math.PI / 2} len={12} wain={0.8} top={2.4} color="#d9b48c" />
+          <Rug position={[0, 0, 1.9]} w={5.4} d={2.8} field="#a6dcc8" border="#fff6e9" stripe="#f7d774" />
+          <Rug position={[-5.2, 0, 3.1]} w={2.2} d={1.5} field="#f5a9b8" border="#fff6e9" rotation={0.2} />
+          <Bulletin position={[5.2, 3.7, BACK + 0.04]} w={1.4} h={0.9} seed={4} />
+          <Picture position={[-2.9, 3.6, BACK + 0.04]} w={1.0} h={0.75} frame="#8f5f40" />
+          <FloorPlant position={[7.0, 0, 1.2]} s={0.95} pot="#f5a9b8" />
+          <Stool position={[-3.6, 0, 2.6]} color="#f7d774" />
+          <DeskLamp position={[5.0, 1.07, -0.6]} rotation={2.6} shade="#a6dcc8" />
+          <PaperStack position={[5.9, 1.07, -0.15]} n={4} rotation={0.3} />
           <Baseboard z={BACK + 0.03} color="#8f5f40" />
           {[-4.8, -1.6, 1.6].map((x, i) => (
             <Pendant key={x} position={[x, 4.4 + i * 0.25, -2.7]} shade={["#f7d774", "#a6dcc8", "#f5a9b8"][i]} drop={1.8} />
@@ -685,6 +704,14 @@ export function RoomDecor({ variant }: { variant: Variant }) {
       return (
         <group>
           <Boards color="#c99068" />
+          <WallTrim position={[0, 0, BACK]} len={16} wain={1.0} top={5.3} color="#f0b79a" />
+          <WallTrim position={[-7.97, 0, -0.5]} rotation={Math.PI / 2} len={12} wain={0.8} top={2.4} color="#f0b79a" />
+          <WallTrim position={[7.97, 0, -0.5]} rotation={-Math.PI / 2} len={12} wain={0.8} top={2.4} color="#f0b79a" />
+          <Rug position={[0, 0, 0.8]} w={6.0} d={2.6} field="#f7d774" border="#fff6e9" stripe="#e86f5b" />
+          <Bulletin position={[-6.4, 3.4, BACK + 0.04]} w={1.5} h={1.0} seed={8} />
+          <Picture position={[6.4, 3.4, BACK + 0.04]} w={1.0} h={0.75} frame="#e86f5b" sky="#f5a9b8" />
+          <FloorPlant position={[7.0, 0, 3.3]} s={0.95} pot="#a6dcc8" />
+          <Stool position={[-3.4, 0, 3.5]} color="#9fd6e8" />
           <Baseboard z={BACK + 0.03} color="#e86f5b" />
           <Pennants x0={-7.6} x1={7.6} y={4.5} z={BACK + 0.06} n={20} />
           <Pendant position={[TROPHY_CASE_X, 4.4, -2.2]} shade="#f7d774" drop={1.8} />
@@ -704,6 +731,14 @@ export function RoomDecor({ variant }: { variant: Variant }) {
       return (
         <group>
           <Boards color="#b8916c" />
+          <WallTrim position={[0, 0, BACK]} len={16} wain={1.0} top={5.3} color="#cdb2e8" />
+          <WallTrim position={[-7.97, 0, -0.5]} rotation={Math.PI / 2} len={12} wain={0.8} top={2.4} color="#cdb2e8" />
+          <Rug position={[0, 0, 1.2]} w={6.8} d={3.6} field="#f5a9b8" border="#fff6e9" stripe="#c4bdf2" />
+          <Picture position={[-3.2, 3.2, BACK + 0.04]} w={0.9} h={0.7} frame="#a98bd6" />
+          <Picture position={[3.2, 3.2, BACK + 0.04]} w={0.9} h={0.7} frame="#a98bd6" sky="#f5a9b8" />
+          <FloorPlant position={[-7.0, 0, 0.6]} s={1.0} pot="#f7d774" />
+          <FloorPlant position={[7.0, 0, -3.6]} s={0.9} pot="#c4bdf2" />
+          <Stool position={[-4.0, 0, 3.5]} color="#a6dcc8" />
           <Baseboard z={BACK + 0.03} color="#a98bd6" />
           <StringLights x0={-7.6} x1={7.6} y={4.3} z={BACK + 0.08} n={22} />
           <Window position={[0, 2.75, BACK + 0.03]} w={1.6} h={1.3} curtains="#f5a9b8" />
@@ -722,6 +757,14 @@ export function RoomDecor({ variant }: { variant: Variant }) {
       return (
         <group>
           <Boards color="#b6d3c1" tiles step={1.0} />
+          <WallTrim position={[0, 0, BACK]} len={16} wain={1.0} top={5.3} color="#a6dcc8" />
+          <Rug position={[0, 0, 1.4]} w={5.0} d={2.6} field="#fff6e9" border="#7fcfb5" stripe="#f7d774" />
+          <Bulletin position={[-5.6, 3.2, BACK + 0.04]} w={1.5} h={1.0} seed={11} />
+          <Picture position={[0, 3.9, BACK + 0.04]} w={1.1} h={0.8} frame="#7fcfb5" />
+          <FloorPlant position={[7.0, 0, 3.4]} s={0.95} pot="#e86f5b" />
+          <DeskLamp position={[1.1, 0.83, -0.8]} rotation={-0.6} shade="#f7d774" />
+          <PaperStack position={[-0.4, 0.83, 0.35]} n={4} rotation={0.2} />
+          <PencilCup position={[0.9, 0.83, 0.5]} />
           <Baseboard z={BACK + 0.03} color="#7fcfb5" />
           <Pendant position={[-3.4, 4.3, -2.6]} shade="#7fcfb5" drop={1.8} />
           <Pendant position={[3.4, 4.3, -2.6]} shade="#f7d774" drop={1.8} />
@@ -763,15 +806,6 @@ export function RoomDecor({ variant }: { variant: Variant }) {
           {[-3, 0, 3].map((x) => (
             <Pendant key={x} position={[x, 4.4, -3.6]} shade="#fff6e9" drop={1.6} />
           ))}
-          <BookStack position={[-0.8, 1.07, -2.9]} n={3} />
-          <group position={[0.9, 1.07, -2.9]}>
-            <P color="#e86f5b" position={[0, 0.1, 0]} line={0.015}>
-              <sphereGeometry args={[0.1, 14, 10]} />
-            </P>
-            <mesh position={[0, 0.22, 0]} material={toon("#5fb98f")}>
-              <boxGeometry args={[0.02, 0.06, 0.02]} />
-            </mesh>
-          </group>
           {(
             [
               [-3.9, 0],
@@ -831,6 +865,48 @@ export function RoomDecor({ variant }: { variant: Variant }) {
       return (
         <group>
           <Boards color="#c08f66" />
+          <WallTrim position={[-7.97, 0, -0.5]} rotation={Math.PI / 2} len={12} wain={1.1} top={5.0} color="#a8734f" rail="#c99a74" crown="#8f5f40" />
+          <WallTrim position={[7.97, 0, -0.5]} rotation={-Math.PI / 2} len={12} wain={1.1} top={5.0} color="#a8734f" rail="#c99a74" crown="#8f5f40" />
+          {/* the well and the aisle */}
+          <Rug position={[0, 0, 1.1]} w={4.6} d={2.8} field="#8f3f3a" border="#f7d774" stripe="#a8534b" />
+          <Rug position={[0, 0, 4.7]} w={1.3} d={2.4} field="#8f3f3a" border="#f7d774" />
+          {/* law books and framed portraits on the back wall */}
+          <Bookshelf position={[-6.4, 0, BACK_TALL + 0.25]} w={1.7} h={2.3} rows={5} seed={3} wood="#8f5f40" />
+          <Bookshelf position={[6.4, 0, BACK_TALL + 0.25]} w={1.7} h={2.3} rows={5} seed={6} wood="#8f5f40" />
+          <Picture position={[-4.4, 3.2, BACK_TALL + 0.05]} w={0.8} h={1.0} frame="#f7d774" sky="#c9b8a2" hill="#8f5f40" />
+          <Picture position={[4.4, 3.2, BACK_TALL + 0.05]} w={0.8} h={1.0} frame="#f7d774" sky="#c9b8a2" hill="#8f5f40" />
+          {/* flags by the bench */}
+          <Flag position={[-4.0, 0, -4.4]} color="#8fb8f5" h={2.5} />
+          <Flag position={[4.0, 0, -4.4]} color="#e86f5b" h={2.5} />
+          {/* jury box on the left wall */}
+          <group position={[-6.65, 0, 0.6]} rotation={[0, Math.PI / 2, 0]}>
+            <RB size={[3.0, 0.1, 1.15]} r={0.03} color="#a8734f" position={[0, 0.05, 0]} line={0.03} />
+            <RB size={[3.0, 0.95, 0.07]} r={0.03} color="#b98560" position={[0, 0.55, 0.55]} line={0.03} />
+            <RB size={[3.1, 0.07, 0.14]} r={0.03} color="#8f5f40" position={[0, 1.05, 0.55]} line={0.03} />
+            {[-1.0, 0, 1.0].map((x, i) => (
+              <group key={x}>
+                <Chair position={[x, 0.12, 0.15]} rotation={Math.PI} color={["#e86f5b", "#f7d774", "#9fd6e8"][i]} h={0.95} />
+                <Chair position={[x, 0.42, -0.3]} rotation={Math.PI} color={["#9fd6e8", "#e86f5b", "#f7d774"][i]} h={0.95} />
+              </group>
+            ))}
+            <RB size={[3.0, 0.3, 0.4]} r={0.03} color="#8f5f40" position={[0, 0.15, -0.38]} line={0.02} />
+          </group>
+          {/* witness stand on the right */}
+          <group position={[6.5, 0, -0.2]} rotation={[0, -Math.PI / 2, 0]}>
+            <RB size={[1.0, 0.25, 0.9]} r={0.04} color="#a8734f" position={[0, 0.125, 0]} line={0.03} />
+            <RB size={[0.95, 0.9, 0.08]} r={0.035} color="#b98560" position={[0, 0.7, 0.4]} line={0.03} />
+            <RB size={[0.08, 0.9, 0.7]} r={0.035} color="#b98560" position={[-0.44, 0.7, 0.05]} line={0.03} />
+            <RB size={[0.08, 0.9, 0.7]} r={0.035} color="#b98560" position={[0.44, 0.7, 0.05]} line={0.03} />
+            <RB size={[1.05, 0.06, 0.16]} r={0.025} color="#8f5f40" position={[0, 1.18, 0.4]} line={0.02} />
+            <Chair position={[0, 0.25, -0.1]} rotation={Math.PI} color="#8f3f3a" />
+          </group>
+          {/* a second row of gallery pews */}
+          <Bench position={[-4.7, 0, 5.25]} len={3.0} color="#a8734f" />
+          <Bench position={[4.7, 0, 5.25]} len={3.0} color="#a8734f" />
+          {/* clerk's desk dressing */}
+          <PaperStack position={[3.3, 0.9, -1.0]} n={4} rotation={0.4} />
+          <Cable pts={[[3.6, 0.9, -1.2], [3.7, 0.012, -1.45], [2.8, 0.012, -1.6], [1.9, 0.012, -1.0]]} />
+          <Plant position={[3.0, 0.9, -0.85]} s={0.45} />
           <Baseboard z={BACK_TALL + 0.04} color="#8f5f40" />
           {/* the bar: a rail between the well and the gallery, with a gap to walk through */}
           <Rail x0={-7.3} x1={-2.3} z={3.0} />
@@ -866,6 +942,47 @@ export function RoomDecor({ variant }: { variant: Variant }) {
       return (
         <group>
           <Boards color="#d4ad84" />
+          {/* the stage circle
+          <WallTrim position={[-7.97, 0, -0.5]} rotation={Math.PI / 2} len={12} wain={0.9} top={2.4} color="#ffb27a" />
+          <WallTrim position={[7.97, 0, -0.5]} rotation={-Math.PI / 2} len={12} wain={0.9} top={2.4} color="#ffb27a" />
+          <Rug position={[0, 0, 1.7]} w={9.6} d={2.6} field="#c4bdf2" border="#f7d774" stripe="#a99be0" />
+          {/* lighting truss across the stage */}
+          <group position={[0, 5.6, -1.0]}>
+            <RB size={[13, 0.12, 0.12]} r={0.04} color="#3a3554" line={0.03} />
+            {[-5, -2.5, 0, 2.5, 5].map((x, i) => (
+              <group key={x} position={[x, -0.15, 0]} rotation={[0.4, 0, 0]}>
+                <P color="#3a3554" line={0.02}>
+                  <cylinderGeometry args={[0.1, 0.14, 0.26, 12]} />
+                </P>
+                <mesh position={[0, -0.14, 0]} material={toon("#fff3c4", "#fff3c4")}>
+                  <cylinderGeometry args={[0.12, 0.12, 0.02, 12]} />
+                </mesh>
+                <mesh position={[0, -0.4, 0]}>
+                  <cylinderGeometry args={[0.12, 0.45, 0.8, 12, 1, true]} />
+                  <meshBasicMaterial color={["#ffcf6e", "#f5a9b8", "#9fd6e8", "#a6dcc8", "#ffcf6e"][i]} transparent opacity={0.07} depthWrite={false} side={THREE.DoubleSide} />
+                </mesh>
+              </group>
+            ))}
+          </group>
+          {/* audience seats and a monitor stack */}
+          {[-1, 1].map((sd) => (
+            <group key={sd} position={[sd * 4.5, 0, 5.2]}>
+              {[-0.9, 0, 0.9].map((x, i) => (
+                <Chair key={x} position={[x, 0, 0]} rotation={Math.PI} color={["#f5a9b8", "#9fd6e8", "#f7d774"][(i + (sd > 0 ? 1 : 0)) % 3]} />
+              ))}
+            </group>
+          ))}
+          <group position={[-6.9, 0, 0.6]}>
+            <RB size={[0.8, 0.5, 0.6]} r={0.04} color="#3a3554" position={[0, 0.25, 0]} line={0.03} />
+            <RB size={[0.7, 0.45, 0.6]} r={0.04} color="#3a3554" position={[0, 0.75, 0]} line={0.03} />
+            <mesh position={[0.31, 0.75, 0]} rotation={[0, Math.PI / 2, 0]} material={toon("#9fd6e8", "#9fd6e8")}>
+              <planeGeometry args={[0.5, 0.3]} />
+            </mesh>
+          </group>
+          <Cable pts={[[-6, 0.012, 3.2], [-4.6, 0.012, 2.6], [-3.4, 0.012, 1.8], [-3.2, 0.012, 1.4]]} />
+          <Cable pts={[[6, 0.012, 3.2], [4.6, 0.012, 2.6], [3.4, 0.012, 1.8], [3.2, 0.012, 1.4]]} />
+          <Cable pts={[[-6.9, 0.012, 0.9], [-6.2, 0.012, 1.8], [-5.5, 0.012, 3.0]]} />
+          <FloorPlant position={[7.0, 0, 0.4]} s={0.95} pot="#ffb27a" />
           {/* the stage circle under the podiums */}
           <mesh position={[0, 0.006, 1.6]} rotation={[-Math.PI / 2, 0, 0]} material={toon("#ffb27a")}>
             <ringGeometry args={[3.9, 4.05, 56]} />

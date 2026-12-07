@@ -1,16 +1,18 @@
 "use client";
 
-import { partnerIn, publishPose } from "@/lib/team";
+import { partnerIn, publishPose, usePartnerLook } from "@/lib/team";
+import { useProfile } from "@/lib/profile";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { P } from "../world/P";
 import { Character, type CharacterHandle } from "../world/Character";
 import { BowTie, Glasses } from "../world/JudgeBits";
-import { INK, toon } from "../world/toon";
+import { toon } from "../world/toon";
+import { StageFX, StageLights, useStageQuality } from "../world/Stage";
+import { DrillSet, TestSet } from "./sets/ExamSets";
 import { Bench, JUDGE, Room, TeamSpot, type Reaction } from "./JudgeStage";
 import { DECOR_BOXES, RoomDecor } from "./Decor";
-import { LIB_DESK, LIB_SHELVES, LibrarySet } from "./LibrarySet";
+import { LIB_DESK, LIB_SHELVES, LIB_TABLE, LibrarySet } from "./LibrarySet";
 import { TROPHY_BOARD, TROPHY_CASE, TROPHY_DESK, TrophySet } from "./TrophySet";
 import { NOOK_BOARD, NOOK_ROLES, NOOK_WALL, NookSet, PREP_DOOR, PREP_SHELF, PREP_TABLE, PrepSet } from "./RoomSets";
 
@@ -107,6 +109,7 @@ const WORLD: Record<Variant, { bounds: Box; boxes: Box[] }> = {
     boxes: [
       ...LIB_SHELVES.map((b) => [b.x - 1.3, -4.2, b.x + 1.3, -3.3] as Box),
       [LIB_DESK[0] - 1.2, LIB_DESK[1] - 0.5, LIB_DESK[0] + 1.2, LIB_DESK[1] + 0.5],
+      LIB_TABLE,
       [-7.2, 2.0, -5.8, 3.2],
       [6.5, 2.4, 7.3, 3.2],
     ],
@@ -146,159 +149,6 @@ function lerpAngle(a: number, b: number, k: number) {
   let d = ((b - a + Math.PI) % (Math.PI * 2)) - Math.PI;
   if (d < -Math.PI) d += Math.PI * 2;
   return a + d * k;
-}
-
-/* ---------------- the Test Hall and Drill Hall sets ---------------- */
-
-function Desk({ x, z, mine }: { x: number; z: number; mine?: string }) {
-  return (
-    <group position={[x, 0, z]}>
-      <P color={mine ? "#fff6e9" : "#e9c49a"} position={[0, 0.74, 0]} line={0.03}>
-        <boxGeometry args={[1.15, 0.07, 0.75]} />
-      </P>
-      {[-0.5, 0.5].map((dx) =>
-        [-0.3, 0.3].map((dz) => (
-          <P key={`${dx}${dz}`} color="#8f5f40" position={[dx, 0.36, dz]} line={0.015}>
-            <boxGeometry args={[0.06, 0.72, 0.06]} />
-          </P>
-        )),
-      )}
-      {/* chair behind it */}
-      <P color={mine ?? "#c4bdf2"} position={[0, 0.45, 0.62]} line={0.025}>
-        <boxGeometry args={[0.5, 0.07, 0.45]} />
-      </P>
-      <P color={mine ?? "#c4bdf2"} position={[0, 0.78, 0.84]} line={0.025}>
-        <boxGeometry args={[0.5, 0.6, 0.06]} />
-      </P>
-      {mine && (
-        <>
-          {/* the exam paper and a pencil, waiting */}
-          <P color="#ffffff" position={[0, 0.79, 0]} rotation={[0, 0.1, 0]} line={0.012}>
-            <boxGeometry args={[0.42, 0.02, 0.56]} />
-          </P>
-          <P color="#f7c948" position={[0.3, 0.8, 0.05]} rotation={[0, 0.5, Math.PI / 2]} line={0.01}>
-            <cylinderGeometry args={[0.02, 0.02, 0.3, 6]} />
-          </P>
-        </>
-      )}
-    </group>
-  );
-}
-
-function TestSet() {
-  return (
-    <group>
-      <P color="#d9b48c" position={[0, -0.2, 0]} line={0.05}>
-        <boxGeometry args={[16, 0.4, 13]} />
-      </P>
-      <P color="#fbeedd" position={[0, 2.6, -5.2]} line={0.05}>
-        <boxGeometry args={[16, 5.6, 0.25]} />
-      </P>
-      {/* chalkboard */}
-      <P color="#3e5c50" position={[0, 2.5, -5.0]} line={0.05}>
-        <boxGeometry args={[6, 2.2, 0.1]} />
-      </P>
-      {[0.5, 0.05, -0.4].map((y, i) => (
-        <mesh key={y} position={[-1.2 + i * 0.4, 2.5 + y, -4.94]} material={toon("#fff6e9")}>
-          <boxGeometry args={[2.6 - i * 0.6, 0.06, 0.01]} />
-        </mesh>
-      ))}
-      {/* proctor's desk */}
-      <P color="#b98560" position={[0, 0.5, -2.9]} line={0.04}>
-        <boxGeometry args={[2.6, 1.0, 0.7]} />
-      </P>
-      <P color="#8f5f40" position={[0, 1.03, -2.9]} line={0.03}>
-        <boxGeometry args={[2.8, 0.07, 0.85]} />
-      </P>
-      {DESKS.map(([x, z]) => (
-        <Desk key={`${x}${z}`} x={x} z={z} mine={z === 1.8 && x === -1.3 ? "#7fcfb5" : z === 1.8 && x === 1.3 ? "#f7c948" : undefined} />
-      ))}
-      {[-1, 1].map((s) => (
-        <P key={s} color="#f3dcc6" position={[s * 8.1, 1.2, -0.5]} line={0.05}>
-          <boxGeometry args={[0.25, 2.4, 12]} />
-        </P>
-      ))}
-    </group>
-  );
-}
-
-function DrillSet() {
-  return (
-    <group>
-      <P color="#e9c49a" position={[0, -0.2, 0]} line={0.05}>
-        <boxGeometry args={[16, 0.4, 13]} />
-      </P>
-      <P color="#fbeedd" position={[0, 2.6, -5.2]} line={0.05}>
-        <boxGeometry args={[16, 5.6, 0.25]} />
-      </P>
-      {[
-        ["#f7d774", 0.6],
-        ["#e86f5b", 1.05],
-      ].map(([c, y]) => (
-        <P key={c} color={c as string} position={[0, y as number, -5.04]} line={0.02}>
-          <boxGeometry args={[16, 0.3, 0.05]} />
-        </P>
-      ))}
-      {/* big stopwatch on the wall */}
-      <group position={[0, 3.4, -5.0]}>
-        <P color="#fff6e9" rotation={[Math.PI / 2, 0, 0]} line={0.05}>
-          <cylinderGeometry args={[0.9, 0.9, 0.14, 40]} />
-        </P>
-        <P color="#e86f5b" position={[0, 1.05, 0]} line={0.03}>
-          <boxGeometry args={[0.3, 0.25, 0.14]} />
-        </P>
-        <Hand />
-      </group>
-      {/* flip chart with the day's drill */}
-      <group position={[-2.6, 0, -1.5]} rotation={[0, 0.35, 0]}>
-        {[-0.45, 0.45].map((x) => (
-          <P key={x} color="#8f5f40" position={[x, 0.9, 0]} rotation={[0.12, 0, 0]} line={0.02}>
-            <boxGeometry args={[0.07, 1.8, 0.07]} />
-          </P>
-        ))}
-        <P color="#ffffff" position={[0, 1.35, 0.1]} line={0.03}>
-          <boxGeometry args={[1.1, 1.1, 0.04]} />
-        </P>
-        {[0.25, 0.05, -0.15].map((y) => (
-          <mesh key={y} position={[0, 1.35 + y, 0.13]} material={toon("#e86f5b")}>
-            <boxGeometry args={[0.7, 0.05, 0.01]} />
-          </mesh>
-        ))}
-      </group>
-      {/* training cones */}
-      {[-5.5, -4.3, 4.3, 5.5].map((x) => (
-        <P key={x} color="#f2a65a" position={[x, 0.25, 3.2]}>
-          <coneGeometry args={[0.2, 0.5, 14]} />
-        </P>
-      ))}
-      {/* the drill stand */}
-      <group position={[0, 0, 1.1]}>
-        <P color="#f7d774" position={[0, 0.5, 0]} line={0.045}>
-          <boxGeometry args={[2.0, 1.0, 0.5]} />
-        </P>
-        <P color="#fff6e9" position={[0, 1.04, 0]} line={0.03}>
-          <boxGeometry args={[2.2, 0.08, 0.65]} />
-        </P>
-      </group>
-      {[-1, 1].map((s) => (
-        <P key={s} color="#f3dcc6" position={[s * 8.1, 1.2, -0.5]} line={0.05}>
-          <boxGeometry args={[0.25, 2.4, 12]} />
-        </P>
-      ))}
-    </group>
-  );
-}
-
-function Hand() {
-  const ref = useRef<THREE.Mesh>(null);
-  useFrame(({ clock }) => {
-    if (ref.current) ref.current.rotation.z = -clock.elapsedTime * 2;
-  });
-  return (
-    <mesh ref={ref} position={[0, 0, 0.09]} material={toon(INK)}>
-      <boxGeometry args={[0.05, 1.2, 0.02]} />
-    </mesh>
-  );
 }
 
 /** Pulsing floor rings at each spot; hidden while you stand on it. */
@@ -358,8 +208,10 @@ function Cast({
   bubble: React.RefObject<HTMLDivElement | null>;
   buzzAt: number;
 }) {
+  const { profile } = useProfile();
   const me = useRef<CharacterHandle>(null);
   const partner = useRef<CharacterHandle>(null);
+  const partnerLook = usePartnerLook();
   const npc = useRef<CharacterHandle>(null);
   const phase = useRef(0);
   const moving = useRef(0);
@@ -536,8 +388,8 @@ function Cast({
           </mesh>
         )}
       </Character>
-      <Character ref={me} color={color} />
-      <Character ref={partner} color={partnerColor} scale={0.95} />
+      <Character ref={me} color={color} look={profile?.look} />
+      <Character ref={partner} color={partnerColor} scale={0.95} look={partnerLook} />
     </>
   );
 }
@@ -573,22 +425,11 @@ export interface RoomStageProps {
 }
 
 export default function RoomStage({ variant, walk, ...rest }: RoomStageProps) {
+  const [quality, , monitor] = useStageQuality();
   return (
-    <Canvas shadows dpr={[1, 1.75]} gl={{ antialias: true, alpha: true }} camera={{ fov: 38, near: 0.1, far: 80, position: [0, 4.4, 11.6] }}>
-      <hemisphereLight args={["#fff4e4", "#b6a6d9", 1.35]} />
-      <directionalLight
-        position={[5, 10, 7]}
-        intensity={2.0}
-        color="#fff1dc"
-        castShadow
-        shadow-mapSize={[1024, 1024]}
-        shadow-camera-left={-8}
-        shadow-camera-right={8}
-        shadow-camera-top={8}
-        shadow-camera-bottom={-8}
-        shadow-bias={-0.0005}
-        shadow-normalBias={0.03}
-      />
+    <Canvas shadows dpr={quality === "high" ? [1, 1.75] : [1, 1.25]} gl={{ antialias: quality === "low", alpha: true }} camera={{ fov: 38, near: 0.1, far: 80, position: [0, 4.4, 11.6] }}>
+      {monitor}
+      <StageLights half={9} depth={8} quality={quality} />
       {variant === "buzz" && (
         <>
           <Room variant="buzz" />
@@ -613,6 +454,7 @@ export default function RoomStage({ variant, walk, ...rest }: RoomStageProps) {
       <Floor walk={walk} />
       <Rings variant={variant} walk={walk} />
       <Cast variant={variant} walk={walk} {...rest} />
+      <StageFX quality={quality} />
     </Canvas>
   );
 }

@@ -1,18 +1,24 @@
 "use client";
 
+import { usePartnerLook } from "@/lib/team";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Html } from "@react-three/drei";
 import { P } from "../world/P";
 import { Character, type CharacterHandle } from "../world/Character";
 import { BowTie, Glasses } from "../world/JudgeBits";
+import { loadProfile } from "@/lib/profile";
 import { INK, toon } from "../world/toon";
+import "../world/Stage"; // registers <roundedBoxGeometry>
 
 /* A little stage with a judge at a raised bench and your team in front of them.
    "buzz" dresses it as a quiz show with buzzer podiums; "court" as a courtroom with a counsel table.
    The page drives it with three cues: whether the judge is talking, the last reaction, and the last buzz. */
 
-export type Reaction = { kind: "yes" | "no"; at: number } | null;
+/** "yes"/"no" are the old hop and head-shake. "nod", "brow" (one eyebrow up) and "write" (scribbling
+   on the notepad) are the live-listening cues; `sticker` pops a little tag beside the judge. */
+export type Reaction = { kind: "yes" | "no" | "nod" | "brow" | "write"; at: number; sticker?: string } | null;
 
 export interface StageProps {
   variant: "buzz" | "court";
@@ -43,6 +49,9 @@ export function Room({ variant }: { variant: StageProps["variant"] }) {
           {/* wood panelling and a seal over the bench */}
           <P color="#b98560" position={[0, 0.9, -5.04]} line={0.03}>
             <boxGeometry args={[16, 1.8, 0.06]} />
+          </P>
+          <P color="#8f5f40" position={[0, 1.82, -5.0]} line={0.02}>
+            <roundedBoxGeometry args={[16, 0.1, 0.12, 3, 0.03]} />
           </P>
           {[-6, -3, 3, 6].map((x) => (
             <P key={x} color="#a8734f" position={[x, 2.6, -5.02]} line={0.03}>
@@ -77,6 +86,12 @@ export function Room({ variant }: { variant: StageProps["variant"] }) {
               </P>
               <P color={i ? "#8fb8f5" : "#e86f5b"} position={[0.32, 2.4, 0]} line={0.02}>
                 <boxGeometry args={[0.6, 0.42, 0.03]} />
+              </P>
+              <P color="#f7d774" position={[0, 2.84, 0]} line={0.02}>
+                <sphereGeometry args={[0.08, 12, 10]} />
+              </P>
+              <P color="#8f5f40" position={[0, 0.06, 0]} line={0.02}>
+                <cylinderGeometry args={[0.2, 0.25, 0.12, 16]} />
               </P>
             </group>
           ))}
@@ -149,15 +164,35 @@ export function Bench({ variant }: { variant: StageProps["variant"] }) {
       </P>
       {/* the bench / desk front */}
       <P color={court ? "#b98560" : "#8fb8f5"} position={[0, 0.5, -2.35]} line={0.05}>
-        <boxGeometry args={[3.8, 1.0, 0.5]} />
+        <roundedBoxGeometry args={[3.8, 1.0, 0.5, 4, 0.07]} />
       </P>
+      {/* wood panels on the bench front, each with a raised frame */}
+      {[-1.3, 0, 1.3].map((x) => (
+        <group key={x} position={[x, 0.5, -2.08]}>
+          <P color={court ? "#a8734f" : "#7aa3e0"} line={0.02}>
+            <roundedBoxGeometry args={[1.05, 0.7, 0.05, 3, 0.02]} />
+          </P>
+          <P color={court ? "#c99a74" : "#a9c6f5"} position={[0, 0, 0.03]} line={0.015}>
+            <roundedBoxGeometry args={[0.78, 0.44, 0.03, 3, 0.012]} />
+          </P>
+        </group>
+      ))}
       <P color={court ? "#8f5f40" : "#fff6e9"} position={[0, 1.04, -2.4]} line={0.04}>
-        <boxGeometry args={[4.0, 0.08, 0.75]} />
+        <roundedBoxGeometry args={[4.0, 0.08, 0.75, 4, 0.035]} />
       </P>
-      {/* nameplate */}
-      <P color="#fff6e9" position={[0.9, 0.62, -2.08]} line={0.02}>
-        <boxGeometry args={[0.9, 0.26, 0.04]} />
+      {/* brass-ish trim along the top edge */}
+      <P color="#f7d774" position={[0, 0.97, -2.07]} line={0.015}>
+        <roundedBoxGeometry args={[3.9, 0.05, 0.05, 3, 0.02]} />
       </P>
+      {/* nameplate on a little stand */}
+      <group position={[0.95, 1.12, -2.18]} rotation={[-0.25, 0, 0]}>
+        <P color="#f7d774" line={0.02}>
+          <roundedBoxGeometry args={[0.7, 0.2, 0.05, 3, 0.02]} />
+        </P>
+        <P color="#2b2440" position={[0, 0, 0.03]} line={0}>
+          <boxGeometry args={[0.5, 0.04, 0.01]} />
+        </P>
+      </group>
       {court && (
         <group position={[-1.1, 1.13, -2.45]} rotation={[0, 0.4, 0]}>
           {/* gavel and its block */}
@@ -235,6 +270,11 @@ function Cast({ talking, reaction, buzzAt, color, partnerColor, bubble }: Omit<S
   const me = useRef<CharacterHandle>(null);
   const partner = useRef<CharacterHandle>(null);
   const v = useMemo(() => new THREE.Vector3(), []);
+  const myLook = useMemo(() => loadProfile()?.look, []);
+  const partnerLook = usePartnerLook();
+  const pencil = useRef<THREE.Group>(null);
+  const tag = useRef<HTMLDivElement>(null);
+  const tagText = useRef("");
   const { camera, size } = useThree();
 
   useFrame(({ clock }) => {
@@ -249,6 +289,33 @@ function Cast({ talking, reaction, buzzAt, color, partnerColor, bubble }: Omit<S
       if (reaction?.kind === "yes" && since < 0.9) j.root.position.y += Math.abs(Math.sin(since * Math.PI * 2.2)) * 0.25;
       if (reaction?.kind === "no" && since < 0.9) j.root.rotation.y = Math.sin(since * 22) * 0.35 * (1 - since / 0.9);
       if (talking) j.root.rotation.z = Math.sin(t * 7) * 0.03;
+      // live listening: nod along, raise a brow (a lean and tilt), look down and scribble
+      if (reaction?.kind === "nod" && since < 0.8) j.root.rotation.x = Math.sin(since * 13) * 0.13 * (1 - since / 0.8);
+      if (reaction?.kind === "brow" && since < 1.6) {
+        const k = Math.sin(Math.min(1, since / 1.6) * Math.PI);
+        j.root.rotation.z += k * 0.16;
+        j.root.position.y += k * 0.04;
+      }
+      if (reaction?.kind === "write" && since < 2.4) j.root.rotation.x = 0.14 * Math.sin(Math.min(1, since / 2.4) * Math.PI);
+    }
+    if (pencil.current) {
+      const writing = reaction?.kind === "write" && now - reaction.at < 2400;
+      pencil.current.position.set(writing ? Math.sin(t * 30) * 0.06 : 0, 0, writing ? Math.cos(t * 41) * 0.03 : 0);
+      pencil.current.rotation.y = writing ? Math.sin(t * 25) * 0.25 : 0;
+    }
+    // the sticker tag beside the judge: pops in, floats, fades
+    const tg = tag.current;
+    if (tg) {
+      const age = reaction?.sticker ? (now - reaction.at) / 1000 : 99;
+      if (reaction?.sticker && tagText.current !== reaction.sticker) {
+        tagText.current = reaction.sticker;
+        tg.textContent = reaction.sticker;
+      }
+      if (age < 2.2) {
+        const pop = Math.min(1, age / 0.18);
+        tg.style.opacity = String(Math.min(1, (2.2 - age) / 0.5));
+        tg.style.transform = `translateY(${-age * 10}px) scale(${0.6 + 0.4 * pop}) rotate(${-6 + age}deg)`;
+      } else tg.style.opacity = "0";
     }
     // your team faces the bench; you hop when you buzz
     const hop = buzzAt && now - buzzAt < 450 ? Math.sin(((now - buzzAt) / 450) * Math.PI) * 0.22 : 0;
@@ -277,8 +344,27 @@ function Cast({ talking, reaction, buzzAt, color, partnerColor, bubble }: Omit<S
         <Glasses />
         <BowTie />
       </Character>
-      <Character ref={me} color={color} />
-      <Character ref={partner} color={partnerColor} scale={0.95} />
+      {/* the judge's notepad and pencil on the bench */}
+      <group position={[-0.2, 1.1, -2.3]} rotation={[-0.35, 0.15, 0]}>
+        <P color="#fff6e9" line={0.015}>
+          <roundedBoxGeometry args={[0.5, 0.04, 0.38, 2, 0.012]} />
+        </P>
+        <group ref={pencil} position={[0.05, 0.05, 0]}>
+          <P color="#f7d774" rotation={[0, 0.6, Math.PI / 2]} line={0.01}>
+            <cylinderGeometry args={[0.015, 0.015, 0.22, 6]} />
+          </P>
+        </group>
+      </group>
+      <Html position={[JUDGE.x + 1.15, JUDGE.y + 2.3, JUDGE.z]} center zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
+        <div
+          ref={tag}
+          aria-hidden
+          style={{ opacity: 0, whiteSpace: "nowrap" }}
+          className="rounded-full border-[2.5px] border-ink bg-butter px-3 py-1 text-[14px] font-[820] text-ink shadow-[0_3px_0_var(--ink)]"
+        />
+      </Html>
+      <Character ref={me} color={color} look={myLook} />
+      <Character ref={partner} color={partnerColor} scale={0.95} look={partnerLook} />
     </>
   );
 }

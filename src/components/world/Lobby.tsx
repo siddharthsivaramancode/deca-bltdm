@@ -1,7 +1,15 @@
 "use client";
 
-import { partnerIn, publishPose } from "@/lib/team";
+import { partnerIn, publishPose, usePartnerLook } from "@/lib/team";
 import { useMemo, useRef } from "react";
+import { useXP } from "@/lib/xp";
+import { useProfile } from "@/lib/profile";
+import { StageFX, StageLights, useStageQuality } from "./Stage";
+import { RB } from "./lobby/kit";
+import { Hall } from "./lobby/Hall";
+import { Furniture, BASE_OBSTACLES } from "./lobby/Furniture";
+import { StageLayer, stageObstacles } from "./lobby/StageSets";
+import type { Stage } from "@/lib/xp";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ROOMS, type Room, type RoomId } from "@/lib/rooms";
@@ -37,9 +45,6 @@ export interface LobbyLabels {
   me: HTMLDivElement | null;
   partner: HTMLDivElement | null;
 }
-
-const WOOD = "#e9c49a";
-const WALL = "#fbeedd";
 
 /* ---------------- room icons over each door ---------------- */
 
@@ -165,156 +170,56 @@ function Icon({ id, color }: { id: RoomId; color: string }) {
   );
 }
 
-function Door({ room }: { room: Room }) {
+function Door({ room, stage }: { room: Room; stage: Stage }) {
+  const trim = stage === "icdc" ? "#f7c948" : "#fff6e9";
+  const deep = stage === "icdc" ? "#d9a82a" : "#e9d7bd";
   return (
     <group position={[room.x, 0, -4.98]}>
-      {/* frame + coloured door */}
-      <P color="#fff6e9" position={[0, 1.3, 0]} line={0.04}>
-        <boxGeometry args={[1.7, 2.7, 0.16]} />
-      </P>
-      <P color={room.color} position={[0, 1.2, 0.1]} line={0.03}>
-        <boxGeometry args={[1.35, 2.4, 0.08]} />
-      </P>
+      {/* casing, pediment and recess */}
+      <RB size={[1.8, 2.72, 0.16]} r={0.05} color={trim} position={[0, 1.36, 0]} line={0.04} />
+      <RB size={[2.0, 0.16, 0.24]} r={0.05} color={trim} position={[0, 2.74, 0.02]} line={0.03} />
+      <RB size={[1.9, 0.07, 0.28]} r={0.025} color={deep} position={[0, 2.62, 0.02]} line={0} />
+      <RB size={[1.46, 2.5, 0.1]} r={0.03} color="#4a3a52" position={[0, 1.25, 0.06]} line={0} />
+      {/* coloured door slab with raised panels */}
+      <RB size={[1.36, 2.42, 0.08]} r={0.05} color={room.color} position={[0, 1.21, 0.11]} line={0.03} />
+      <RB size={[1.02, 0.95, 0.03]} r={0.03} color={room.color} emissive={room.color} position={[0, 0.8, 0.16]} line={0.015} />
       {/* little window in the door, warm light inside */}
-      <P color="#ffe3a3" emissive="#ffcf6e" position={[0, 1.75, 0.15]} line={0.02}>
-        <circleGeometry args={[0.24, 24]} />
+      <P color="#ffe3a3" emissive="#ffcf6e" position={[0, 1.76, 0.2]} line={0.02}>
+        <circleGeometry args={[0.22, 24]} />
       </P>
-      <P color="#f7c948" position={[0.48, 1.1, 0.18]} line={0.015}>
+      <mesh position={[0, 1.76, 0.21]} material={toon(trim)}>
+        <torusGeometry args={[0.23, 0.02, 6, 24]} />
+      </mesh>
+      {/* handle and kick plate */}
+      <P color="#f7c948" position={[0.5, 1.1, 0.2]} line={0.015}>
         <sphereGeometry args={[0.07, 12, 12]} />
       </P>
-      {/* sign board with the room's icon */}
-      <P color="#fff6e9" position={[0, 3.25, 0.12]} line={0.04}>
-        <boxGeometry args={[1.5, 0.9, 0.1]} />
-      </P>
-      <group position={[0, 3.25, 0.35]}>
+      <RB size={[0.05, 0.3, 0.05]} r={0.02} color="#f7c948" position={[0.5, 1.1, 0.24]} line={0.01} />
+      <RB size={[1.2, 0.2, 0.02]} r={0.01} color="#f7c948" position={[0, 0.25, 0.17]} line={0.01} />
+      {/* sign board with the room's icon, lit from above */}
+      <RB size={[1.5, 0.9, 0.1]} r={0.08} color="#fff6e9" position={[0, 3.3, 0.1]} line={0.04} />
+      <RB size={[1.36, 0.76, 0.04]} r={0.06} color={room.color} position={[0, 3.3, 0.16]} line={0} />
+      <group position={[0, 3.3, 0.38]}>
         <Icon id={room.id} color={room.color} />
       </group>
+      <RB size={[0.7, 0.05, 0.1]} r={0.02} color="#2b2540" position={[0, 3.82, 0.14]} line={0} />
+      <mesh position={[0, 3.79, 0.14]} material={toon("#fff3c4", "#ffd978")}>
+        <boxGeometry args={[0.5, 0.025, 0.05]} />
+      </mesh>
       {/* welcome mat */}
-      <P color={room.color} position={[0, 0.02, 0.75]} line={0.025}>
-        <boxGeometry args={[1.4, 0.04, 0.7]} />
-      </P>
-    </group>
-  );
-}
-
-/* ---------------- the hall ---------------- */
-
-function Hall() {
-  return (
-    <group>
-      <P color={WOOD} position={[0, -0.2, 0]} line={0.05}>
-        <boxGeometry args={[26, 0.4, 10]} />
-      </P>
-      {Array.from({ length: 25 }).map((_, i) => (
-        <mesh key={i} position={[-12 + i, 0.005, 0]} material={toon("#dcb184")}>
-          <boxGeometry args={[0.03, 0.01, 10]} />
-        </mesh>
-      ))}
-      {/* long runner rug along the doors */}
-      <P color="#e86f5b" position={[0, 0.02, -1.6]} line={0.03}>
-        <boxGeometry args={[23, 0.03, 1.6]} />
-      </P>
-      <P color="#f7d774" position={[0, 0.04, -1.6]} line={0}>
-        <boxGeometry args={[22.4, 0.01, 0.12]} />
-      </P>
-      {/* back wall + side walls (cut low so we can see in) */}
-      <P color={WALL} position={[0, 2.4, -5.12]} line={0.05}>
-        <boxGeometry args={[26, 4.8, 0.25]} />
-      </P>
-      <P color="#f6e3cc" position={[0, 0.7, -4.98]} line={0}>
-        <boxGeometry args={[26, 1.2, 0.04]} />
-      </P>
-      <P color="#d9a77c" position={[0, 0.12, -4.96]} line={0.02}>
-        <boxGeometry args={[26, 0.24, 0.06]} />
-      </P>
-      {[-1, 1].map((s) => (
-        <P key={s} color="#f3dcc6" position={[s * 13.12, 1.2, 0]} line={0.05}>
-          <boxGeometry args={[0.25, 2.4, 10.4]} />
-        </P>
-      ))}
-    </group>
-  );
-}
-
-function Decor() {
-  return (
-    <group>
-      {/* benches between doors */}
-      {[-11.4, 11.4].map((x) => (
-        <group key={x} position={[x, 0, 2.6]} rotation={[0, Math.PI / 2, 0]}>
-          <P color="#a6dcc8" position={[0, 0.5, 0]}>
-            <boxGeometry args={[1.8, 0.12, 0.6]} />
-          </P>
-          {[-0.75, 0.75].map((dx) => (
-            <P key={dx} color="#4f8f86" position={[dx, 0.22, 0]} line={0.02}>
-              <boxGeometry args={[0.1, 0.44, 0.5]} />
-            </P>
-          ))}
-        </group>
-      ))}
-      {/* bulletin board: today's case */}
-      <group position={[0, 1.95, -4.94]} scale={0.72}>
-        <P color="#c99a74" line={0.04}>
-          <boxGeometry args={[1.8, 1.2, 0.08]} />
-        </P>
-        {[["#fff6e9", -0.45, 0.15, -0.08], ["#f7d774", 0.35, 0.2, 0.1], ["#f5a9b8", 0.1, -0.25, -0.05]].map(([c, x, y, r], i) => (
-          <P key={i} color={c as string} position={[x as number, y as number, 0.06]} rotation={[0, 0, r as number]} line={0.015}>
-            <boxGeometry args={[0.55, 0.42, 0.02]} />
-          </P>
-        ))}
-      </group>
-      {/* clock */}
-      <group position={[0, 3.3, -4.94]} scale={0.7}>
-        <P color="#fff6e9" rotation={[Math.PI / 2, 0, 0]} line={0.04}>
-          <cylinderGeometry args={[0.45, 0.45, 0.1, 32]} />
-        </P>
-      </group>
-      {/* plants centred in the two wall gaps wide enough for a pot */}
-      {[-6.6, 6.6].map((x, i) => (
-        <group key={x} position={[x, 0, -4.45]}>
-          <P color={i % 2 ? "#f2a65a" : "#c4bdf2"} position={[0, 0.3, 0]}>
-            <cylinderGeometry args={[0.32, 0.26, 0.6, 14]} />
-          </P>
-          {[[0, 0.95, 0, 0.42], [0.25, 1.25, 0.05, 0.3], [-0.22, 1.3, -0.05, 0.3]].map(([px, py, pz, r], j) => (
-            <P key={j} color={j % 2 ? "#6fb488" : "#8cc98a"} position={[px, py, pz]}>
-              <icosahedronGeometry args={[r, 1]} />
-            </P>
-          ))}
-        </group>
-      ))}
-      {/* water cooler */}
-      <group position={[12.2, 0, -0.6]}>
-        <P color="#fff6e9" position={[0, 0.55, 0]}>
-          <boxGeometry args={[0.6, 1.1, 0.6]} />
-        </P>
-        <mesh position={[0, 1.4, 0]}>
-          <cylinderGeometry args={[0.25, 0.25, 0.6, 16]} />
-          <meshToonMaterial color="#8fb8f5" transparent opacity={0.75} />
-        </mesh>
-      </group>
-      {/* welcome mat at spawn */}
-      <P color="#f7d774" position={[0, 0.02, 3.0]} line={0.03}>
-        <cylinderGeometry args={[1.2, 1.2, 0.03, 40]} />
-      </P>
+      <RB size={[1.4, 0.05, 0.7]} r={0.02} color={room.color} position={[0, 0.03, 0.75]} line={0.025} />
+      <RB size={[1.1, 0.055, 0.4]} r={0.02} color="#fff6e9" position={[0, 0.035, 0.75]} line={0} />
     </group>
   );
 }
 
 /* ---------------- movement, camera, labels ---------------- */
 
-const OBSTACLES = [
-  { x: -11.4, z: 2.6, r: 1.0 },
-  { x: 11.4, z: 2.6, r: 1.0 },
-  { x: -6.6, z: -4.45, r: 0.75 },
-  { x: 6.6, z: -4.45, r: 0.75 },
-  { x: 12.2, z: -0.6, r: 0.75 },
-];
-
 /** Keep a point inside the hall and outside the furniture (used for both characters). */
-function keepOut(pt: { x: number; z: number }) {
+function keepOut(pt: { x: number; z: number }, obstacles: { x: number; z: number; r: number }[]) {
   pt.x = THREE.MathUtils.clamp(pt.x, HALL.x0, HALL.x1);
   pt.z = THREE.MathUtils.clamp(pt.z, HALL.z0, HALL.z1);
-  for (const o of OBSTACLES) {
+  for (const o of obstacles) {
     const ox = pt.x - o.x;
     const oz = pt.z - o.z;
     const d = Math.hypot(ox, oz);
@@ -338,7 +243,9 @@ function Controller({
   labels,
   onEnter,
   onNear,
+  obstacles,
 }: {
+  obstacles: { x: number; z: number; r: number }[];
   state: React.MutableRefObject<LobbyState>;
   me: React.RefObject<CharacterHandle | null>;
   partner: React.RefObject<CharacterHandle | null>;
@@ -395,7 +302,7 @@ function Controller({
     s.moving += ((amount > 0.05 ? amount : 0) - s.moving) * (1 - Math.exp(-10 * dt));
 
     // walls and furniture
-    keepOut(s);
+    keepOut(s, obstacles);
 
     // doors
     let near: RoomId | null = null;
@@ -440,7 +347,7 @@ function Controller({
       // trust their spot, but keep it inside the hall and out of the furniture like yours
       goalPt.x = real.x;
       goalPt.z = real.z;
-      keepOut(goalPt);
+      keepOut(goalPt, obstacles);
       if (!wasReal.current) {
         // they just showed up: appear where they actually are, no sliding in from the follower's spot
         p.current.x = goalPt.x;
@@ -506,30 +413,25 @@ export default function Lobby({
 }) {
   const me = useRef<CharacterHandle>(null);
   const partner = useRef<CharacterHandle>(null);
+  const partnerLook = usePartnerLook();
+  const { stage } = useXP();
+  const { profile } = useProfile();
+  const [quality, , monitor] = useStageQuality();
+  const obstacles = useMemo(() => [...BASE_OBSTACLES, ...stageObstacles(stage)], [stage]);
   return (
-    <Canvas shadows dpr={[1, 1.75]} gl={{ antialias: true, alpha: true }} camera={{ fov: 40, near: 0.1, far: 120, position: [0, 8, 12] }} style={{ touchAction: "none" }}>
-      <hemisphereLight args={["#fff4e4", "#b6a6d9", 1.35]} />
-      <directionalLight
-        position={[6, 12, 9]}
-        intensity={2}
-        color="#fff1dc"
-        castShadow
-        shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-14}
-        shadow-camera-right={14}
-        shadow-camera-top={8}
-        shadow-camera-bottom={-8}
-        shadow-bias={-0.0005}
-        shadow-normalBias={0.03}
-      />
-      <Hall />
+    <Canvas shadows={quality !== "low"} dpr={[1, 1.75]} gl={{ antialias: true, alpha: true }} camera={{ fov: 40, near: 0.1, far: 120, position: [0, 8, 12] }} style={{ touchAction: "none" }}>
+      {monitor}
+      <StageLights half={14} depth={8} quality={quality} />
+      <Hall stage={stage} />
       {ROOMS.map((r) => (
-        <Door key={r.id} room={r} />
+        <Door key={r.id} room={r} stage={stage} />
       ))}
-      <Decor />
-      <Character ref={me} color={color} />
-      <Character ref={partner} color={partnerColor} scale={0.94} />
-      <Controller state={state} me={me} partner={partner} labels={labels} onEnter={onEnter} onNear={onNear} />
+      <Furniture stage={stage} />
+      <StageLayer stage={stage} />
+      <Character ref={me} color={color} look={profile?.look} />
+      <Character ref={partner} color={partnerColor} scale={0.94} look={partnerLook} />
+      <Controller state={state} me={me} partner={partner} labels={labels} onEnter={onEnter} onNear={onNear} obstacles={obstacles} />
+      <StageFX quality={quality} />
     </Canvas>
   );
 }

@@ -15,7 +15,10 @@ import { WalkShell } from "./WalkShell";
 import type { Reaction } from "./JudgeStage";
 import { useLevel } from "@/lib/level";
 import { send, useNames, usePairSeat, useTeamEvent } from "@/lib/team";
-import { LiveRound, type RoundResult } from "./LiveRound";
+import { LiveRound, type LiveCue, type RoundResult } from "./LiveRound";
+import { ScoreReveal, type RevealRow } from "./ScoreReveal";
+import { sfx } from "@/lib/sfx";
+import { XP, award, trackDocket } from "@/lib/xp";
 import { useSplit } from "./SplitPlan";
 import { Tournament } from "./Tournament";
 import { Finals } from "./Finals";
@@ -63,6 +66,7 @@ export function Court() {
   const listen = useRef(freshListen());
   const [checks, setChecks] = useState<AnswerCheck[]>([]);
   const [verdict, setVerdict] = useState("");
+  const [reveal, setReveal] = useState<{ rows: RevealRow[]; total: number } | null>(null);
 
   const rows = useMemo(
     () =>
@@ -115,6 +119,12 @@ export function Court() {
     },
     [c, level, names],
   );
+  // live cues from what you say and how long you pause: nods, a raised brow, scribbling, stickers
+  const live = useCallback((cue: LiveCue) => {
+    setReaction({ kind: cue.kind, at: performance.now(), sticker: cue.sticker });
+    if (cue.sticker) sfx("sticker");
+    if (cue.kind === "write") sfx("scribble");
+  }, []);
   const pickQs = useCallback((ls: Line[]) => pickQuestions(c, ls, level, names as Record<Who, string>), [c, level, names]);
 
   const begin = (t?: number) => {
@@ -127,6 +137,7 @@ export function Court() {
     setNod("");
     setJudgeLine(null);
     setResult(null);
+    setReveal(null);
     setPhase("present");
     say();
   };
@@ -173,8 +184,13 @@ export function Court() {
     speak(v);
     setScores(Object.fromEntries(rows.map((row) => [row.id, r.grade.rows[row.id]?.score ?? 0])));
     setSaved(false);
+    const rr: RevealRow[] = rows.map((row) => ({ id: row.id, label: row.label, score: r.grade.rows[row.id]?.score ?? 0, max: row.max, group: row.group }));
+    const tot = rr.reduce((s, x) => s + x.score, 0);
+    setReveal({ rows: rr, total: tot });
+    // a finished round is worth XP, with a bonus for how well it went
+    award(XP.courtRound + Math.round(tot * 0.4), "Court round");
+    trackDocket("court");
     setPhase("score");
-    setTimeout(() => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" }), 300);
   };
 
   const save = () => {
@@ -261,7 +277,7 @@ export function Court() {
       )}
 
       {(phase === "present" || phase === "questions") && (
-        <LiveRound key={startAt} c={c} names={names} pair={pair} startAt={startAt} plan={split.pis} questions={QS} choose={pickQs} onHeard={heard} autoStart onJudge={judge} onPart={(pt) => pt !== "present" && setPhase("questions")} onDone={finished} />
+        <LiveRound key={startAt} c={c} names={names} pair={pair} startAt={startAt} plan={split.pis} questions={QS} choose={pickQs} onHeard={heard} autoStart onJudge={judge} onPart={(pt) => pt !== "present" && setPhase("questions")} onLive={live} onDone={finished} />
       )}
 
       {phase === "score" && <p className="text-[15px] font-[750]">Scoring on the judge&apos;s form…</p>}
@@ -272,6 +288,7 @@ export function Court() {
         <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f5a9b8] px-4 pb-10 pt-4 text-ink md:px-6">
         <div className="mx-auto max-w-3xl">
         <div className="space-y-5">
+          {reveal && <ScoreReveal key={startAt} rows={reveal.rows} total={reveal.total} caseId={c.id} />}
           {verdict && (
             <section className={`${CARD} p-5`}>
               <div className="text-[13px] font-bold text-ink/55">The {c.judge} says</div>

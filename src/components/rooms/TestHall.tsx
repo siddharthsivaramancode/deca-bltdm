@@ -8,6 +8,7 @@ import { AREAS } from "@/lib/data/vocab";
 import { recordAnswer, useMissCounts } from "@/lib/misses";
 import { useProfile } from "@/lib/profile";
 import { loadTests, saveTest, type TestRun } from "@/lib/progress";
+import { award, trackDocket, XP } from "@/lib/xp";
 import type { InstructionalAreaId } from "@/lib/types";
 import Link from "next/link";
 import { BTN, CARD } from "./RoomShell";
@@ -88,6 +89,10 @@ export function TestHall() {
     });
     const run: TestRun = { at: Date.now(), mode, level, right, total: qs.length, byArea };
     saveTest(run);
+    const answered = answers.filter((a) => a !== null).length;
+    award(right * XP.examQuestion + (mode === "full" ? XP.fullExam : XP.quickTest), mode === "full" ? "Finished a full exam" : "Finished a quick test");
+    trackDocket("question", answered);
+    trackDocket("test");
     setHistory(loadTests());
     setPhase("done");
     window.scrollTo({ top: 0 });

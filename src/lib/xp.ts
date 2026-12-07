@@ -102,3 +102,137 @@ export function useXP() {
   const level = Math.floor(s.total / XP_PER_LEVEL) + 1;
   return { total: s.total, level, intoLevel: s.total % XP_PER_LEVEL, stage, streak: streak(), log: s.log };
 }
+
+/* ---------- Streak facts, for trophies ---------- */
+
+/** The longest run of active days ever recorded on this device. */
+export function longestStreak(): number {
+  const days = read<string[]>(STREAK_KEY, []);
+  const nums = [...new Set(days.map((s) => Math.floor(Date.parse(`${s}T12:00:00Z`) / 86_400_000)).filter((n) => Number.isFinite(n)))].sort((a, b) => a - b);
+  let run = 0;
+  let best = 0;
+  nums.forEach((n, i) => {
+    run = i > 0 && n === nums[i - 1] + 1 ? run + 1 : 1;
+    if (run > best) best = run;
+  });
+  return best;
+}
+
+export const totalXP = () => read<XPState>(XP_KEY, { total: 0, log: [] }).total;
+
+/* ---------- The Docket: three small daily tasks ---------- */
+
+/** What a room reports with trackDocket(). */
+export type DocketKind = "question" | "drill" | "test" | "court" | "buzz";
+
+export interface DocketTask {
+  id: string;
+  kind: DocketKind;
+  goal: number;
+  text: string;
+}
+
+const DOCKET_KEY = "verdict.docket.v1";
+const DOCKET_STATS_KEY = "verdict.docket.stats.v1";
+
+interface DocketSave {
+  date: string;
+  progress: Record<string, number>;
+  done: string[];
+  all: boolean;
+}
+interface DocketStats {
+  tasks: number;
+  days: number;
+}
+
+/** The BMA areas the daily focus line rotates through. */
+const FOCUS = ["Operations", "Emotional Intelligence", "Strategic Management", "Communications", "Financial Analysis", "Information Management", "Economics", "Knowledge Management", "Project Management", "Professional Development", "Business Law"];
+
+const hash = (s: string) => {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return h >>> 0;
+};
+const rng = (seed: number) => () => {
+  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+  return seed / 4294967296;
+};
+
+/** Today's three tasks. Same on every device for the same date. */
+export function docketFor(date = today()): { tasks: DocketTask[]; focus: string } {
+  const r = rng(hash(date));
+  const focus = FOCUS[Math.floor(r() * FOCUS.length)];
+  const q = r() < 0.5 ? 20 : 15;
+  const pool: DocketTask[] = [
+    { id: "question", kind: "question", goal: q, text: `Answer ${q} exam questions` },
+    { id: "drill", kind: "drill", goal: 1, text: "Finish one drill" },
+    { id: "test", kind: "test", goal: 1, text: "Finish a quick test" },
+    { id: "court", kind: "court", goal: 1, text: "Do a court round" },
+    { id: "buzz", kind: "buzz", goal: 1, text: "Win a buzzer match" },
+  ];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return { tasks: pool.slice(0, 3), focus };
+}
+
+const emptySave = (): DocketSave => ({ date: today(), progress: {}, done: [], all: false });
+function readDocket(): DocketSave {
+  const s = read<DocketSave>(DOCKET_KEY, emptySave());
+  return s.date === today() ? s : emptySave();
+}
+
+export const docketStats = () => read<DocketStats>(DOCKET_STATS_KEY, { tasks: 0, days: 0 });
+
+/** Call from a room when something counts toward the docket, e.g. trackDocket("court"),
+    trackDocket("buzz"), trackDocket("question", 12). Awards XP when a task or all three finish. */
+export function trackDocket(kind: DocketKind, n = 1) {
+  if (typeof window === "undefined" || n <= 0) return;
+  const s = readDocket();
+  const { tasks } = docketFor(s.date);
+  const stats = docketStats();
+  let changed = false;
+  const newly: DocketTask[] = [];
+  for (const t of tasks) {
+    if (t.kind !== kind || s.done.includes(t.id)) continue;
+    s.progress[t.id] = Math.min(t.goal, (s.progress[t.id] ?? 0) + n);
+    changed = true;
+    if (s.progress[t.id] >= t.goal) {
+      s.done.push(t.id);
+      stats.tasks++;
+      newly.push(t);
+    }
+  }
+  if (!changed) return;
+  const finished = s.done.length === tasks.length && !s.all;
+  if (finished) {
+    s.all = true;
+    stats.days++;
+  }
+  localStorage.setItem(DOCKET_KEY, JSON.stringify(s));
+  localStorage.setItem(DOCKET_STATS_KEY, JSON.stringify(stats));
+  ping();
+  window.dispatchEvent(new CustomEvent("verdict:docket", { detail: { done: s.done.length, all: s.all } }));
+  // award after saving, so the xp event sees the docket already updated
+  if (newly.length) award(XP.docketTask * newly.length, `Docket: ${newly[0].text.toLowerCase()}`);
+  if (finished) award(XP.docketAll, "Docket: all three done");
+}
+
+export function useDocket() {
+  const [, force] = useState(0);
+  useEffect(() => {
+    const f = () => force((x) => x + 1);
+    subs.add(f);
+    return () => void subs.delete(f);
+  }, []);
+  const s = readDocket();
+  const { tasks, focus } = docketFor(s.date);
+  return {
+    focus,
+    all: s.all,
+    doneCount: s.done.length,
+    tasks: tasks.map((t) => ({ ...t, have: s.progress[t.id] ?? 0, done: s.done.includes(t.id) })),
+  };
+}

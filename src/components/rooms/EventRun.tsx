@@ -9,7 +9,10 @@ import { pickQuestions } from "@/lib/judge/brain";
 import { useProfile } from "@/lib/profile";
 import { BTN, CARD } from "./RoomShell";
 import { Timer } from "./Timer";
-import { LiveRound, type RoundResult } from "./LiveRound";
+import { LiveRound, type LiveCue, type RoundResult } from "./LiveRound";
+import { ScoreReveal, type RevealRow } from "./ScoreReveal";
+import { sfx } from "@/lib/sfx";
+import { XP, award, trackDocket } from "@/lib/xp";
 import { SplitPlan, useSplit } from "./SplitPlan";
 
 /* One full competitive round, start to finish: 30 minutes of prep, 15 minutes presenting, the
@@ -47,6 +50,7 @@ export function EventRun({ c, mode, round, onDone }: { c: PracticeCase; mode: "s
   const [notes, setNotes] = useState("");
   const [questions, setQuestions] = useState<string[]>([]);
   const [result, setResult] = useState<RoundResult | null>(null);
+  const [reveal, setReveal] = useState<{ rows: RevealRow[]; total: number } | null>(null);
   const [lvl, setLvl] = useState<Record<string, number>>({});
   const [checks, setChecks] = useState<Set<number>>(new Set());
   const [split] = useSplit(c);
@@ -61,6 +65,10 @@ export function EventRun({ c, mode, round, onDone }: { c: PracticeCase; mode: "s
     [c],
   );
 
+  const live = (cue: LiveCue) => {
+    if (cue.sticker) sfx("sticker");
+    if (cue.kind === "write") sfx("scribble");
+  };
   const present = () => {
     setQuestions(c.questions.slice(0, 2)); // the judge packet's two questions, at every level
     setPhase("present");
@@ -69,6 +77,19 @@ export function EventRun({ c, mode, round, onDone }: { c: PracticeCase; mode: "s
   const finished = (r: RoundResult) => {
     setResult(r);
     setLvl(Object.fromEntries(rows.map((row) => [row.id, levelOf(r.grade.rows[row.id]?.score ?? 0, row.max)])));
+    // the clipboard reveal shows the form as the rules leave it (never-heard indicators capped, a silent partner capped)
+    const cov = new Set(r.grade.covered);
+    const both = r.grade.stats.answered.a && r.grade.stats.answered.b;
+    const rr: RevealRow[] = rows.map((row) => {
+      const g = r.grade.rows[row.id]?.score ?? 0;
+      const cap = row.code && !cov.has(row.code) ? 0 : row.id === "overall" && !both ? 1 : 3;
+      const lv = Math.min(levelOf(g, row.max), cap);
+      return { id: row.id, label: row.label, score: levelOf(g, row.max) === lv ? g : bandMid(lv, row.max), max: row.max, group: row.group };
+    });
+    const tot = rr.reduce((s, x) => s + x.score, 0);
+    setReveal({ rows: rr, total: tot });
+    award(XP.courtRound + Math.round(tot * 0.4), "Role-play round");
+    trackDocket("court");
     setPhase("score");
   };
 
@@ -146,7 +167,7 @@ export function EventRun({ c, mode, round, onDone }: { c: PracticeCase; mode: "s
       {(phase === "present" || phase === "questions") && (
         <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
           <div className={`${CARD} p-5`}>
-            <LiveRound c={c} names={names} plan={split.pis} questions={questions} choose={(ls) => pickQuestions(c, ls, mode, names)} onPart={(pt) => pt !== "present" && setPhase("questions")} onDone={finished} />
+            <LiveRound c={c} names={names} plan={split.pis} questions={questions} choose={(ls) => pickQuestions(c, ls, mode, names)} onPart={(pt) => pt !== "present" && setPhase("questions")} onLive={live} onDone={finished} />
           </div>
           <div className={`${CARD} self-start p-4 text-[13.5px] leading-snug`}>
             <div className="text-[14px] font-[800]">Your plan</div>
@@ -155,6 +176,12 @@ export function EventRun({ c, mode, round, onDone }: { c: PracticeCase; mode: "s
             </p>
             {notes.trim() && <pre className="mt-3 max-h-60 overflow-y-auto whitespace-pre-wrap rounded-xl border-2 border-ink/20 bg-white p-2 font-sans text-[13px]">{notes}</pre>}
           </div>
+        </div>
+      )}
+
+      {phase === "score" && reveal && (
+        <div className="mb-5">
+          <ScoreReveal rows={reveal.rows} total={reveal.total} caseId={c.id} />
         </div>
       )}
 

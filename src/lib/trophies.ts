@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { loadTests, type TestRun } from "./progress";
 import { BLUEPRINT, RUBRIC } from "./data/event";
 import type { InstructionalAreaId } from "./types";
+import { docketStats, longestStreak, totalXP, STAGE_AT, XP_PER_LEVEL } from "./xp";
 
 /* Everything the Trophy Room shows is worked out here from what the other rooms saved on this device.
    Nothing is stored twice: trophies are recomputed from the raw history each time. */
@@ -61,6 +62,9 @@ export interface Weak {
 export interface TrophyData {
   achievements: Achievement[];
   earnedCount: number;
+  /** XP, streak, stage and docket trophies. Kept apart from `achievements` so the 3D case layout is unchanged. */
+  milestones: Achievement[];
+  milestonesEarned: number;
   exams: { at: number; pct: number }[]; // oldest first
   plays: { at: number; total: number }[]; // role-play totals out of 100, oldest first
   projected: { exam: number; rp: number; total: number } | null;
@@ -181,8 +185,27 @@ export function computeTrophies(): TrophyData {
     .sort((a, b) => a.pct - b.pct)
     .slice(0, 3);
 
+  const xp = totalXP();
+  const flame = longestStreak();
+  const ds = docketStats();
+  const M = (id: string, name: string, how: string, earned: boolean, progress?: string): Achievement => ({ id, name, how, earned, progress });
+  const milestones: Achievement[] = [
+    M("xp-level-5", "Level 5", `Reach ${4 * XP_PER_LEVEL} XP.`, xp >= 4 * XP_PER_LEVEL, `${Math.min(xp, 4 * XP_PER_LEVEL)} of ${4 * XP_PER_LEVEL} XP`),
+    M("stage-state", "Welcome to State", `Reach ${STAGE_AT.state} XP and move up to the State stage.`, xp >= STAGE_AT.state, `${Math.min(xp, STAGE_AT.state)} of ${STAGE_AT.state} XP`),
+    M("stage-icdc", "Off to ICDC", `Reach ${STAGE_AT.icdc} XP and move up to the ICDC stage.`, xp >= STAGE_AT.icdc, `${Math.min(xp, STAGE_AT.icdc)} of ${STAGE_AT.icdc} XP`),
+    M("xp-8000", "Eight thousand", "Earn 8000 XP in total.", xp >= 8000, `${Math.min(xp, 8000)} of 8000 XP`),
+    M("flame-3", "Warming up", "Keep the flame going for 3 days in a row.", flame >= 3, `longest ${flame}`),
+    M("flame-7", "Week on fire", "Keep the flame going for 7 days in a row.", flame >= 7, `longest ${flame}`),
+    M("flame-30", "Month of flame", "Keep the flame going for 30 days in a row.", flame >= 30, `longest ${flame}`),
+    M("docket-1", "First task ticked", "Finish a task on the daily Docket.", ds.tasks >= 1, `${Math.min(ds.tasks, 1)} of 1`),
+    M("docket-all", "Clean docket", "Finish all three Docket tasks in one day.", ds.days >= 1, `${Math.min(ds.days, 1)} of 1`),
+    M("docket-5", "Docket regular", "Clear the whole Docket on 5 different days.", ds.days >= 5, `${Math.min(ds.days, 5)} of 5`),
+  ];
+
   return {
     achievements,
+    milestones,
+    milestonesEarned: milestones.filter((m) => m.earned).length,
     earnedCount: achievements.filter((a) => a.earned).length,
     exams,
     plays,

@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Bean } from "./Bean";
+import { LoginScene } from "./LoginScene";
 import { CLOUD, logIn, playAsGuest, sendReset, setNewPassword, signUp, useAccount } from "@/lib/cloud";
-import { COLORS, loadProfile } from "@/lib/profile";
+import { COLORS, loadProfile, type Look } from "@/lib/profile";
+import { sfx } from "@/lib/sfx";
 
 type Mode = "login" | "signup" | "reset";
 
@@ -21,6 +22,10 @@ export function Login() {
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
   const [color, setColor] = useState(COLORS[0]);
+  const [look, setLook] = useState<Partial<Look> | undefined>(undefined);
+  const [opening, setOpening] = useState(false);
+  const [whoosh, setWhoosh] = useState(false);
+  const [reduced, setReduced] = useState(false);
 
   const go = () => {
     const next = new URLSearchParams(location.search).get("next");
@@ -28,10 +33,24 @@ export function Login() {
     router.replace(loadProfile() ? (safe ?? "/world") : "/start");
   };
 
+  /** Success: doors swing open, a quick whoosh, then route. Reduced motion goes straight in. */
+  const enter = () => {
+    if (reduced) return go();
+    setOpening(true);
+    sfx("door");
+    setTimeout(() => {
+      setWhoosh(true);
+      sfx("whoosh");
+    }, 850);
+    setTimeout(go, 1350);
+  };
+
   // opened from a password-reset email; your own colour if you've played here before
   useEffect(() => {
-    const c = loadProfile()?.color;
-    if (c) setColor(c); // eslint-disable-line react-hooks/set-state-in-effect
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches); // eslint-disable-line react-hooks/set-state-in-effect
+    const p = loadProfile();
+    if (p?.color) setColor(p.color);
+    if (p?.look) setLook(p.look);
     if (new URLSearchParams(location.search).get("reset") || location.hash.includes("type=recovery")) setMode("reset");
   }, []);
 
@@ -52,7 +71,7 @@ export function Login() {
       const r = await logIn(email.trim(), password);
       setBusy(false);
       if (r.error) return setError(r.error);
-      return go();
+      return enter();
     }
     if (mode === "signup") {
       const r = await signUp(email.trim(), password);
@@ -63,13 +82,13 @@ export function Login() {
         setPassword("");
         return setNote(`We sent a link to ${email.trim()}. Open it to confirm, then log in here.`);
       }
-      return go();
+      return enter();
     }
     const r = await setNewPassword(password);
     setBusy(false);
     if (r.error) return setError(r.error);
     history.replaceState(null, "", "/login");
-    go();
+    enter();
   };
 
   const forgot = async () => {
@@ -84,7 +103,7 @@ export function Login() {
 
   const guest = () => {
     playAsGuest();
-    go();
+    enter();
   };
 
   const title = mode === "login" ? "Welcome back." : mode === "signup" ? "Make your account." : "Pick a new password.";
@@ -98,14 +117,12 @@ export function Login() {
       <div aria-hidden className="paper-grain pointer-events-none absolute inset-0" />
 
       <div className="relative w-full max-w-md">
-        <div className="mb-2 flex justify-center">
-          <Bean color={color} size={96} wave />
-        </div>
+        <LoginScene color={color} look={look} open={opening} reduced={reduced} />
 
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            if (!busy) submit();
+            if (!busy && !opening) submit();
           }}
           className="rounded-[30px] border-[3px] border-ink bg-cream p-6 shadow-[0_7px_0_var(--ink)] md:p-8"
         >
@@ -197,6 +214,18 @@ export function Login() {
           </button>
         )}
       </div>
+
+      <AnimatePresence>
+        {whoosh && (
+          <motion.div
+            aria-hidden
+            className="fixed inset-0 z-50 bg-butter"
+            initial={{ clipPath: "circle(0% at 50% 60%)" }}
+            animate={{ clipPath: "circle(150% at 50% 60%)" }}
+            transition={{ duration: 0.45, ease: [0.65, 0, 0.35, 1] }}
+          />
+        )}
+      </AnimatePresence>
     </main>
   );
 }

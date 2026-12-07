@@ -5,6 +5,7 @@ import type { PracticeCase } from "@/lib/data/cases";
 import { piTitle } from "@/lib/data/pis";
 import { grade, heardSoFar, type Grade, type Line, type Part, type Who } from "@/lib/grader";
 import { hush, isMuted, setMuted, speak, useListener } from "@/lib/speech";
+import { sfx } from "@/lib/sfx";
 import { send, useTeamEvent, type Seat } from "@/lib/team";
 import type { JudgeQ } from "@/lib/judge/brain";
 import { aiGrade, warmJudge } from "@/lib/judge/ai";
@@ -28,6 +29,13 @@ export interface RoundResult {
   verdict?: string;
 }
 
+export interface LiveCue {
+  kind: "nod" | "brow" | "write";
+  sticker?: string;
+}
+
+const LEGAL = /\b(liabilit\w*|contract\w*|negligen\w*|law|laws|legal\w*|statute\w*|regulat\w*|ethic\w*|complian\w*|copyright\w*|warrant\w*|tort|duty|consent|privacy|lawsuit|sue|sued|permit\w*|licen[sc]\w*|trademark|discriminat\w*|fiduciary|breach)\b/gi;
+const HEDGE = /\b(um+|uh+|i guess|maybe|kind of|sort of|i think maybe)\b/i;
 const MS = 15 * 60_000;
 const fmt = (ms: number) => {
   const s = Math.max(0, Math.ceil(ms / 1000));
@@ -46,6 +54,7 @@ export function LiveRound({
   pair: pairAtStart,
   onJudge,
   onPart,
+  onLive,
   onDone,
 }: {
   /** skip the start screen (the Courtroom already has a "Start presenting" button) */
@@ -65,6 +74,8 @@ export function LiveRound({
   /** what the judge is saying right now, for a speech bubble (null = listening) */
   onJudge?: (text: string | null) => void;
   onPart?: (p: Part) => void;
+  /** live listening cues while you talk or type: the judge nods, raises a brow, scribbles, or pops a sticker */
+  onLive?: (cue: LiveCue) => void;
   onDone: (r: RoundResult) => void;
 }) {
   const [stage, setStage] = useState<"ready" | "talk" | "asking" | "done">("ready");
@@ -89,6 +100,9 @@ export function LiveRound({
     for (const l of lines.slice(reacted.current)) if (l.part === "present") onHeard(l, lines);
     reacted.current = lines.length;
   }, [lines, onHeard]);
+  // cheap live signals: new legal terms, numbers, hedging, a long ramble, and silence
+  const cue = useEffectEvent((c: LiveCue) => onLive?.(c));
+  const sig = useRef({ terms: new Set<string>(), nums: false, last: 0, active: 0, hedged: 0, rambled: 0 });
   const linesRef = useRef<Line[]>([]);
   useEffect(() => {
     linesRef.current = lines;
@@ -116,6 +130,46 @@ export function LiveRound({
     [pair],
   );
   const mic = useListener(add);
+  const liveText = `${mic.interim ?? ""} ${typed}`.trim();
+  useEffect(() => {
+    if (!onLive || stage !== "talk" || !liveText) return;
+    const g = sig.current;
+    const t = Date.now();
+    g.active = t;
+    if (t - g.last < 2200) return;
+    const fresh = [...liveText.matchAll(LEGAL)].map((m) => m[0].toLowerCase()).filter((w) => !g.terms.has(w));
+    const hasNum = /\d/.test(liveText);
+    if (fresh.length) {
+      fresh.forEach((w) => g.terms.add(w));
+      g.last = t;
+      cue({ kind: "nod", sticker: g.terms.size % 2 ? "Good point" : "Yes, that's it" });
+    } else if (hasNum && !g.nums) {
+      g.nums = true;
+      g.last = t;
+      cue({ kind: "write", sticker: "!" });
+    } else if (HEDGE.test(liveText) && t - g.hedged > 20_000) {
+      g.hedged = t;
+      g.last = t;
+      cue({ kind: "brow", sticker: "Be sure" });
+    } else if (liveText.length > 240 && t - g.rambled > 25_000) {
+      g.rambled = t;
+      g.last = t;
+      cue(g.terms.size ? { kind: "write" } : { kind: "brow", sticker: "Cite the law" });
+    }
+  }, [liveText, stage, onLive]);
+  // a long silence while it's your turn to talk
+  useEffect(() => {
+    if (!onLive || stage !== "talk") return;
+    sig.current.active = Date.now();
+    const id = setInterval(() => {
+      const g = sig.current;
+      if (Date.now() - g.active > 14_000) {
+        g.active = Date.now();
+        cue({ kind: "brow", sticker: "Go on..." });
+      }
+    }, 2000);
+    return () => clearInterval(id);
+  }, [stage, part, onLive]);
 
   // the mic is on whenever it's your turn to talk (never while the judge speaks); this survives
   // React mounting things twice in development, which used to kill it at the start
@@ -151,6 +205,7 @@ export function LiveRound({
       ended.current = true;
       if (pair && !fromPartner) send("round:go", { kind: "finish" });
       hush();
+      sfx("gavel");
       onJudge?.("Thank you both for your work today.");
       setStage("done");
       const minutes = (Date.now() - live.current.startedAt) / 60000;
@@ -216,6 +271,8 @@ export function LiveRound({
     setStartedAt(t);
     setNow(t);
     setStage("asking");
+    sfx("door");
+    setTimeout(() => sfx("gavel"), 500);
     const hello = `Hello, thank you both for coming in. I'm the ${c.judge}. I'd like to hear your ideas.`;
     onJudge?.(hello);
     await speak(hello);
@@ -248,6 +305,7 @@ export function LiveRound({
     const p: Part = i === 0 ? "q1" : "q2";
     setPart(p);
     onPart?.(p);
+    sfx("pop");
     setStage("asking"); // the mic turns off while the judge talks
     const text = list[i]?.text ?? "";
     onJudge?.(text);
