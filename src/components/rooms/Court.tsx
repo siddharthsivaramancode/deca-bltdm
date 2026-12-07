@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { BAND_NAMES, RUBRIC, levelOf } from "@/lib/data/event";
-import { stamp } from "@/lib/grader";
+import { stamp, type Line, type Who } from "@/lib/grader";
+import { closing, freshListen, judgeAnswers, pickQuestions, reactTo, type AnswerCheck } from "@/lib/judge/brain";
+import { speak } from "@/lib/speech";
 import { piTitle } from "@/lib/data/pis";
 import { latestExamScore } from "@/lib/progress";
 import { useCurrentCase } from "@/lib/useCase";
@@ -39,7 +41,6 @@ const TIP: Record<string, string> = {
 type Run = { at: number; total: number; scores: Record<string, number>; caseId?: string };
 type Phase = "ready" | "present" | "questions" | "score";
 const KEY = "verdict.court.v1";
-const LISTENING = ["Mm-hm.", "Go on.", "Interesting.", "I'm following.", "Okay…"];
 
 export function Court() {
   const [c, choose] = useCurrentCase();
@@ -57,6 +58,10 @@ export function Court() {
   const [nod, setNod] = useState("");
   const [level] = useLevel();
   const [event, setEvent] = useState<null | "tournament" | "finals">(null);
+  // the judge's brain: what it has acknowledged so far, its questions, and its verdict
+  const listen = useRef(freshListen());
+  const [checks, setChecks] = useState<AnswerCheck[]>([]);
+  const [verdict, setVerdict] = useState("");
 
   const rows = useMemo(
     () =>
@@ -95,20 +100,29 @@ export function Court() {
     return () => clearTimeout(t);
   }, []);
 
-  // while you present, the judge nods along now and then
-  useEffect(() => {
-    if (phase !== "present") return;
-    const n = setInterval(() => {
-      setReaction({ kind: "yes", at: performance.now() });
-      setNod(LISTENING[Math.floor(Math.random() * LISTENING.length)]);
-    }, 22_000);
-    return () => clearInterval(n);
-  }, [phase]);
+  // while you present, every new line goes through the judge's decision tree: it acknowledges
+  // indicators, notes your numbers, frowns at hedging, and at State and ICDC it cuts in
+  const heard = useCallback(
+    (l: Line, all: Line[]) => {
+      const r = reactTo(listen.current, c, all, l, level, names);
+      if (r.mood) setReaction({ kind: r.mood, at: performance.now() });
+      if (r.say) {
+        setNod(r.say);
+        setTalking(true);
+        setTimeout(() => setTalking(false), 1700);
+      }
+    },
+    [c, level, names],
+  );
+  const pickQs = useCallback((ls: Line[]) => pickQuestions(c, ls, level, names as Record<Who, string>), [c, level, names]);
 
   const begin = (t?: number) => {
     const at = t ?? Date.now();
     if (pair && t === undefined) send("court:begin", { t: at, caseId: c.id });
     setStartAt(at);
+    listen.current = freshListen();
+    setChecks([]);
+    setVerdict("");
     setNod("");
     setJudgeLine(null);
     setResult(null);
@@ -141,6 +155,11 @@ export function Court() {
   // the grader's estimate goes straight onto the form; change anything you disagree with
   const finished = (r: RoundResult) => {
     setResult(r);
+    const ch = judgeAnswers(c, r.asked, r.lines);
+    const v = closing(c, r.grade, level, ch);
+    setChecks(ch);
+    setVerdict(v);
+    speak(v);
     setScores(Object.fromEntries(rows.map((row) => [row.id, r.grade.rows[row.id]?.score ?? 0])));
     setSaved(false);
     setPhase("score");
@@ -171,7 +190,7 @@ export function Court() {
     ) : phase === "present" || phase === "questions" ? (
       <p className="text-[16px] font-[750] leading-snug">{judgeLine ?? (nod || "I'm listening. Take me through your plan.")}</p>
     ) : (
-      <p className="text-[16px] font-[700] leading-snug">Thank you both for your work today. Here is my form, filled in from what you said.</p>
+      <p className="text-[16px] font-[700] leading-snug">{verdict || "Thank you both for your work today. Here is my form, filled in from what you said."}</p>
     );
 
   return (
@@ -230,7 +249,7 @@ export function Court() {
       )}
 
       {(phase === "present" || phase === "questions") && (
-        <LiveRound key={startAt} c={c} names={names} pair={pair} startAt={startAt} plan={split.pis} questions={QS} autoStart onJudge={judge} onPart={(pt) => pt !== "present" && setPhase("questions")} onDone={finished} />
+        <LiveRound key={startAt} c={c} names={names} pair={pair} startAt={startAt} plan={split.pis} questions={QS} choose={pickQs} onHeard={heard} autoStart onJudge={judge} onPart={(pt) => pt !== "present" && setPhase("questions")} onDone={finished} />
       )}
 
       {phase === "score" && <p className="text-[15px] font-[750]">Scoring on the judge&apos;s form…</p>}
@@ -241,6 +260,23 @@ export function Court() {
         <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f5a9b8] px-4 pb-10 pt-4 text-ink md:px-6">
         <div className="mx-auto max-w-3xl">
         <div className="space-y-5">
+          {verdict && (
+            <section className={`${CARD} p-5`}>
+              <div className="text-[13px] font-bold text-ink/55">The {c.judge} says</div>
+              <p className="mt-1 text-[16px] font-[750] leading-snug">&ldquo;{verdict}&rdquo;</p>
+              {checks.length > 0 && (
+                <ul className="mt-4 space-y-2.5">
+                  {checks.map((ch, i) => (
+                    <li key={i} className={`rounded-2xl border-[2.5px] border-ink p-3 ${ch.hit ? "bg-mint" : "bg-white"}`}>
+                      <div className="text-[12px] font-bold text-ink/55">Question {i + 1}{ch.q.probe !== "scripted" ? ", picked from what you missed" : ""}</div>
+                      <p className="text-[14.5px] font-[800] leading-snug">&ldquo;{ch.q.text}&rdquo;</p>
+                      <p className="mt-1 text-[13.5px] leading-snug text-ink/75">{ch.note}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
           <section id="form" className={`${CARD} scroll-mt-4 overflow-hidden`}>
             <div className="flex items-center justify-between border-b-[3px] border-ink bg-butter px-5 py-3.5">
               <span className="text-[15px] font-[800]">Evaluation form</span>

@@ -5,6 +5,7 @@ import { meetingLine, type PracticeCase } from "@/lib/data/cases";
 import { BAND_NAMES, RUBRIC, bandLabel, bandMid, levelOf } from "@/lib/data/event";
 import { piTitle } from "@/lib/data/pis";
 import { stamp } from "@/lib/grader";
+import { pickQuestions } from "@/lib/judge/brain";
 import { useProfile } from "@/lib/profile";
 import { BTN, CARD } from "./RoomShell";
 import { Timer } from "./Timer";
@@ -158,7 +159,7 @@ export function EventRun({ c, mode, round, onDone }: { c: PracticeCase; mode: "s
       {(phase === "present" || phase === "questions") && (
         <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
           <div className={`${CARD} p-5`}>
-            <LiveRound c={c} names={names} plan={split.pis} questions={questions} onPart={(pt) => pt !== "present" && setPhase("questions")} onDone={finished} />
+            <LiveRound c={c} names={names} plan={split.pis} questions={questions} choose={(ls) => pickQuestions(c, ls, mode, names)} onPart={(pt) => pt !== "present" && setPhase("questions")} onDone={finished} />
           </div>
           <div className={`${CARD} self-start p-4 text-[13.5px] leading-snug`}>
             <div className="text-[14px] font-[800]">Your plan</div>

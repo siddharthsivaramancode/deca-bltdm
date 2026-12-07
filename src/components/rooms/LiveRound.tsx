@@ -6,6 +6,7 @@ import { piTitle } from "@/lib/data/pis";
 import { grade, heardSoFar, type Grade, type Line, type Part, type Who } from "@/lib/grader";
 import { hush, isMuted, setMuted, speak, useListener } from "@/lib/speech";
 import { send, useTeamEvent, type Seat } from "@/lib/team";
+import type { JudgeQ } from "@/lib/judge/brain";
 import { BTN } from "./RoomShell";
 
 /* The fifteen minutes in front of the judge, for real: you talk, it writes down what you say and
@@ -16,6 +17,8 @@ export interface RoundResult {
   lines: Line[];
   grade: Grade;
   minutes: number;
+  /** the questions the judge actually asked, with what each was probing for */
+  asked: JudgeQ[];
 }
 
 const MS = 15 * 60_000;
@@ -29,6 +32,8 @@ export function LiveRound({
   names,
   plan,
   questions,
+  choose,
+  onHeard,
   autoStart,
   startAt,
   pair: pairAtStart,
@@ -46,6 +51,10 @@ export function LiveRound({
   names: Record<Who, string>;
   plan?: Record<string, Who>;
   questions: string[];
+  /** the judge picks its questions from what it heard (falls back to `questions`) */
+  choose?: (lines: Line[]) => JudgeQ[];
+  /** every new line of the presentation, for the judge's live reactions */
+  onHeard?: (line: Line, all: Line[]) => void;
   /** what the judge is saying right now, for a speech bubble (null = listening) */
   onJudge?: (text: string | null) => void;
   onPart?: (p: Part) => void;
@@ -61,6 +70,18 @@ export function LiveRound({
   const [whoPicked, setWho] = useState<Who>("a");
   const who: Who = pair ?? whoPicked;
   const [lines, setLines] = useState<Line[]>([]);
+  const [qs, setQs] = useState<JudgeQ[]>(() => questions.map((text) => ({ text, probe: "scripted", keys: [] })));
+  const qsRef = useRef(qs);
+  useEffect(() => {
+    qsRef.current = qs;
+  }, [qs]);
+  // the judge hears each new line of the presentation once
+  const reacted = useRef(0);
+  useEffect(() => {
+    if (!onHeard) return;
+    for (const l of lines.slice(reacted.current)) if (l.part === "present") onHeard(l, lines);
+    reacted.current = lines.length;
+  }, [lines, onHeard]);
   const linesRef = useRef<Line[]>([]);
   useEffect(() => {
     linesRef.current = lines;
@@ -155,7 +176,7 @@ export function LiveRound({
       } catch {
         // offline, timed out, or the route was unreachable: keep the script grade
       }
-      onDone({ lines: ls, grade: final, minutes });
+      onDone({ lines: ls, grade: final, minutes, asked: qsRef.current });
     },
     [c, plan, manual, onDone, onJudge, pair, names],
   );
@@ -192,14 +213,27 @@ export function LiveRound({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once
   }, []);
 
-  const ask = async (i: number, fromPartner = false) => {
-    if (pair && !fromPartner) send("round:go", { kind: "ask", i });
+  const ask = async (i: number, fromPartner = false, given?: JudgeQ[]) => {
+    let list = given ?? qsRef.current;
+    // the first question is when the judge decides what to ask, from everything said so far
+    if (i === 0 && !given && choose) {
+      try {
+        const picked = choose(linesRef.current);
+        if (picked.length) list = picked;
+      } catch {
+        // keep the case's own questions
+      }
+    }
+    qsRef.current = list;
+    setQs(list);
+    if (pair && !fromPartner) send("round:go", { kind: "ask", i, qs: list });
     const p: Part = i === 0 ? "q1" : "q2";
     setPart(p);
     onPart?.(p);
     setStage("asking"); // the mic turns off while the judge talks
-    onJudge?.(questions[i]);
-    await speak(questions[i]);
+    const text = list[i]?.text ?? "";
+    onJudge?.(text);
+    await speak(text);
     setStage("talk");
   };
   // your partner's words, their ticks, and their "next" presses
@@ -217,15 +251,15 @@ export function LiveRound({
     });
   });
   useTeamEvent<string[]>("round:ticks", (codes) => pair && setManual(new Set(codes)));
-  useTeamEvent<{ kind: "ask" | "finish"; i?: number }>("round:go", (m) => {
+  useTeamEvent<{ kind: "ask" | "finish"; i?: number; qs?: JudgeQ[] }>("round:go", (m) => {
     if (!pair || stage === "done") return;
-    if (m.kind === "ask") ask(m.i ?? 0, true);
+    if (m.kind === "ask") ask(m.i ?? 0, true, m.qs);
     else setTimeout(() => finish(true), 600); // let their last words land first
   });
 
   const next = () => {
     if (part === "present") ask(0);
-    else if (part === "q1" && questions.length > 1) ask(1);
+    else if (part === "q1" && qs.length > 1) ask(1);
     else finish();
   };
   const toggleTick = (code: string) =>
@@ -276,7 +310,7 @@ export function LiveRound({
       </div>
     );
 
-  const q = part === "present" ? null : questions[part === "q1" ? 0 : 1];
+  const q = part === "present" ? null : qs[part === "q1" ? 0 : 1]?.text;
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -311,7 +345,7 @@ export function LiveRound({
 
       {q && (
         <div className="mt-3 rounded-2xl border-[2.5px] border-ink bg-blush p-3">
-          <div className="text-[12px] font-bold text-ink/55">The judge asks ({part === "q1" ? "1" : "2"} of {questions.length})</div>
+          <div className="text-[12px] font-bold text-ink/55">The judge asks ({part === "q1" ? "1" : "2"} of {qs.length})</div>
           <p className="text-[15.5px] font-[800] leading-snug">&ldquo;{q}&rdquo;</p>
         </div>
       )}
@@ -382,7 +416,7 @@ export function LiveRound({
           <span />
         )}
         <button onClick={next} disabled={stage === "asking"} className={`${BTN} bg-coral py-2 text-[15px] text-cream disabled:opacity-50`}>
-          {part === "present" ? "We're finished. Your questions?" : part === "q1" && questions.length > 1 ? "Answered. Next question" : "Answered. That's all"}
+          {part === "present" ? "We're finished. Your questions?" : part === "q1" && qs.length > 1 ? "Answered. Next question" : "Answered. That's all"}
         </button>
       </div>
     </div>

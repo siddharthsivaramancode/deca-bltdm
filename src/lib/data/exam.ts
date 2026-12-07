@@ -7,6 +7,12 @@ import { BANK_A } from "./bankA";
 import { BANK_B } from "./bankB";
 import { BANK_C } from "./bankC";
 import { BANK_D } from "./bankD";
+import { BANK_E } from "./bankE";
+import { BANK_F } from "./bankF";
+import { BANK_G } from "./bankG";
+import { BANK_H } from "./bankH";
+import { BANK_I } from "./bankI";
+import { BANK_J } from "./bankJ";
 
 /* Builds practice exams in the shape of the BMA cluster exam: questions spread across the
    instructional areas in the blueprint's proportions for your level. Hand-written scenario
@@ -56,7 +62,7 @@ const written: ExamQ[] = QUESTIONS.map((q) => ({
   answer: q.answer,
   why: q.explanation,
 }));
-const BANK: ExamQ[] = [...BANK_A, ...BANK_B, ...BANK_C, ...BANK_D].map((q) => ({ ...q, choices: [...q.choices] }));
+const BANK: ExamQ[] = [...BANK_A, ...BANK_B, ...BANK_C, ...BANK_D, ...BANK_E, ...BANK_F, ...BANK_G, ...BANK_H, ...BANK_I, ...BANK_J].map((q) => ({ ...q, choices: [...q.choices] }));
 written.push(...BANK);
 
 /** Every question an area can supply: written scenarios first, then both vocab directions. */
