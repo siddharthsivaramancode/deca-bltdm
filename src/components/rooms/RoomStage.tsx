@@ -235,6 +235,7 @@ function Cast({
   const lookGoal = useMemo(() => new THREE.Vector3(), []);
   const look = useRef(new THREE.Vector3(0, 1.2, 0));
   const camYaw = useRef(Math.PI);
+  const look2 = useMemo(() => new THREE.Vector3(), []);
   const { camera, size } = useThree();
   const N = NPC[variant];
 
@@ -395,13 +396,23 @@ function Cast({
     /* ---- pin the speech bubble over the NPC's head ---- */
     const el = bubble.current;
     if (el) {
-      v.set(N.pos[0], N.pos[1] + N.head, N.pos[2]).project(camera);
+      v.set(N.pos[0], N.pos[1] + N.head + 0.15, N.pos[2]);
+      const ahead = v.clone().sub(camera.position).dot(camera.getWorldDirection(look2)) > 0.2;
+      v.project(camera);
       const x = (v.x * 0.5 + 0.5) * size.width;
       const y = (-v.y * 0.5 + 0.5) * size.height;
-      const half = Math.min(el.offsetWidth / 2, size.width / 2) + 8;
-      el.style.transform = `translate(${THREE.MathUtils.clamp(x, half, size.width - half)}px, ${Math.max(y, 150)}px) translate(-50%, -100%)`;
-      // first frame is positioned: reveal it (hidden until now so it never flashes at 0,0)
-      el.style.opacity = "1";
+      const close = view !== "top" && !spot;
+      if (close) {
+        // close views: stick exactly over the head; hide when the host is behind you or off screen
+        const onScreen = ahead && x > -40 && x < size.width + 40 && y > 40 && y < size.height;
+        el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
+        el.style.opacity = onScreen ? "1" : "0";
+      } else {
+        const half = Math.min(el.offsetWidth / 2, size.width / 2) + 8;
+        el.style.transform = `translate(${THREE.MathUtils.clamp(x, half, size.width - half)}px, ${Math.max(y, 150)}px) translate(-50%, -100%)`;
+        // first frame is positioned: reveal it (hidden until now so it never flashes at 0,0)
+        el.style.opacity = "1";
+      }
     }
   });
 

@@ -120,8 +120,8 @@ export function closeCam(
     pos.set(s.x + fx * 0.12, head, s.z + fz * 0.12);
     look.set(s.x + fx * 4, head - 0.15, s.z + fz * 4);
   } else if (view === "third") {
-    pos.set(s.x - fx * 3.8, head + 2.0, s.z - fz * 3.8);
-    look.set(s.x + fx * 1.2, head - 1.2, s.z + fz * 1.2);
+    pos.set(s.x - fx * 3.6, head + 1.45, s.z - fz * 3.6);
+    look.set(s.x + fx * 3.5, head - 0.15, s.z + fz * 3.5);
   } else {
     pos.set(s.x + fx * 3.4, head + 0.9, s.z + fz * 3.4);
     look.set(s.x, head - 0.95, s.z);
